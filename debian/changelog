@@ -1,3 +1,11 @@
+nanolx (1:5.0.9.2026ddmm-1nano) unstable; urgency=low
+
+  * New upstream release
+
+    [nanolx-apt-sources]
+      - nanolx-orbit
+        - update zoom vdi to 7.2.10.27220
+
 nanolx (1:5.0.8.20261126-1nano) unstable; urgency=low
 
   * New upstream release
