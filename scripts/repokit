@@ -10,8 +10,8 @@
 #   ${HOME}/.repokit.conf
 #
 
-version="1.8.2"
-reldate="2026/11/13"
+version="1.8.3"
+reldate="2026/12/19"
 
 scriptname=$(basename ${0})
 
@@ -217,7 +217,11 @@ https://wiki.debian.org/sbuild#Setup for more information"
 
 sbuild_get_arch () {
     mapfile -t archs < <(tar --wildcards -O -xf "${1}" './var/lib/dpkg/arch' 2>/dev/null)
-    echo "${archs[0]} (${archs[@]:1})"
+    if [ -z "${archs[@]:1}" ]; then
+        echo "${archs[0]}"
+    else
+        echo "${archs[0]} (${archs[@]:1})"
+    fi
 }
 
 sbuild_get_suite () {
