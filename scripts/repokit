@@ -10,8 +10,8 @@
 #   ${HOME}/.repokit.conf
 #
 
-version="1.8.3"
-reldate="2026/12/19"
+version="1.9.0"
+reldate="2026/12/20"
 
 scriptname=$(basename ${0})
 
@@ -248,8 +248,15 @@ sbuild_list () {
 
 sbuild_update () {
     for tarball in ${HOME}/.cache/sbuild/*.tar.*; do
-        echo "updating $(basename "${tarball}")"
-        mmdebstrap --variant=buildd $(sbuild_get_suite "${tarball}") "${tarball}"
+        local suite="$(sbuild_get_suite "${tarball}")"
+        mmdebstrap --variant=custom \
+            --skip=update,setup,cleanup,tar-in/mknod \
+            --setup-hook="tar-in ${tarball} /" \
+            --customize-hook='chroot "$1" apt-get update' \
+            --customize-hook='chroot "$1" apt-get -y dist-upgrade' \
+            --customize-hook='chroot "$1" apt-get clean' \
+            ${suite} ${tarball}.new.tar && \
+                mv ${tarball}.new.tar ${tarball} || ${tarball}.new.tar
     done
 }
 
