@@ -259,7 +259,7 @@ sbuild_update () {
             --customize-hook='chroot "$1" apt -y clean' \
             --customize-hook='chroot "$1" apt -y autoremove' \
             ${suite} ${tarball}.new.tar && \
-                mv ${tarball}.new.tar ${tarball} || ${tarball}.new.tar
+                mv ${tarball}.new.tar ${tarball} || rm ${tarball}.new.tar
     done
 }
 
