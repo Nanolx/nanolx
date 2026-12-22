@@ -13,6 +13,8 @@
 version="1.9.0"
 reldate="2026/12/20"
 
+LD_PRELOAD=""
+
 scriptname=$(basename ${0})
 
 error () {
@@ -252,9 +254,10 @@ sbuild_update () {
         mmdebstrap --variant=custom \
             --skip=update,setup,cleanup,tar-in/mknod \
             --setup-hook="tar-in ${tarball} /" \
-            --customize-hook='chroot "$1" apt-get update' \
-            --customize-hook='chroot "$1" apt-get -y dist-upgrade' \
-            --customize-hook='chroot "$1" apt-get clean' \
+            --customize-hook='chroot "$1" apt -y update' \
+            --customize-hook='chroot "$1" apt -y dist-upgrade' \
+            --customize-hook='chroot "$1" apt -y clean' \
+            --customize-hook='chroot "$1" apt -y autoremove' \
             ${suite} ${tarball}.new.tar && \
                 mv ${tarball}.new.tar ${tarball} || ${tarball}.new.tar
     done
