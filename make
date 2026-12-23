@@ -32,6 +32,7 @@ dirs=(/etc/dracut.conf.d/
 
 BIN_SCRIPTS=(hugo-push
  nanolx-gtksettings-kde
+ nvlist
  repokit)
 SBIN_SCRIPTS=(nanolx-apt
  nanolx-apt-hook
