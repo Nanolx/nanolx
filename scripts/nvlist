@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""nvlist -- list new software versions (like nvcmp) including the web link.
+
+Shows every entry of the newver file whose version differs from the oldver
+file (i.e. not yet accepted via nvtake), in the nvcmp style
+
+    name oldver -> newver  <url>
+
+plus the web link of the version. The link is taken from the newver entry
+itself (nvchecker stores a `url`/`changelog_url` there when the source
+provides one) or derived from the entry in the configuration file.
+
+The newver/oldver file paths are read from the `__config__` table of the
+standard nvchecker configuration file (~/.config/nvchecker/nvchecker.toml,
+override with -c). If that file (or the `newver` key) does not exist, the
+nvchecker standard data location is used:
+    $XDG_DATA_HOME/nvchecker/newver.json   (default ~/.local/share/nvchecker/newver.json)
+    $XDG_DATA_HOME/nvchecker/oldver.json   (default ~/.local/share/nvchecker/oldver.json)
+"""
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+
+def default_config_file() -> Path:
+    xdg = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
+    return Path(xdg) / "nvchecker" / "nvchecker.toml"
+
+
+def default_data_dir() -> Path:
+    xdg = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
+    return Path(xdg) / "nvchecker"
+
+
+def load_toml(path: Path):
+    try:
+        import tomllib
+    except ModuleNotFoundError:
+        try:
+            import tomli as tomllib
+        except ModuleNotFoundError:
+            tomllib = None
+    if tomllib is not None:
+        with open(path, "rb") as f:
+            return tomllib.load(f)
+    # minimal fallback: only extract the [__config__] table's oldver/newver keys
+    conf = {}
+    in_config = False
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith("["):
+                in_config = line == "[__config__]"
+                continue
+            if in_config and "=" in line:
+                k, _, v = line.partition("=")
+                conf[k.strip()] = v.strip().strip('"').strip("'")
+    return {"__config__": conf} if conf else {}
+
+
+def resolve_ver_files(config_file: Path):
+    """Return (oldver_path, newver_path) following nvchecker's rules."""
+    if config_file.is_file():
+        try:
+            cfg = load_toml(config_file)
+        except Exception as e:
+            print(f"nvlist: cannot parse {config_file}: {e}", file=sys.stderr)
+            sys.exit(2)
+        c = cfg.get("__config__", {})
+        if "newver" in c:
+            base = config_file.parent
+            newver = Path(os.path.expandvars(os.path.expanduser(c["newver"])))
+            if not newver.is_absolute():
+                newver = base / newver
+            oldver = None
+            if "oldver" in c:
+                oldver = Path(os.path.expandvars(os.path.expanduser(c["oldver"])))
+                if not oldver.is_absolute():
+                    oldver = base / oldver
+            return oldver, newver
+    data = default_data_dir()
+    return data / "oldver.json", data / "newver.json"
+
+
+def read_verfile(path: Path):
+    """Read an nvchecker version record file.
+
+    Returns {name: {"version": str, "url": str|None, ...}}.
+    Supports the v2 JSON format ({"version": 2, "data": {...}}), the v1
+    JSON format ({name: version}) and the legacy line format ("name version").
+    """
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return {}
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        out = {}
+        for line in raw.splitlines():
+            line = line.rstrip()
+            if not line:
+                continue
+            name, ver = line.split(None, 1)
+            out[name] = {"version": ver.strip()}
+        return out
+    if isinstance(data, dict) and data.get("version") == 2 and isinstance(data.get("data"), dict):
+        data = data["data"]
+    out = {}
+    for name, val in data.items():
+        if isinstance(val, dict):
+            entry = dict(val)
+            entry.setdefault("version", "")
+        else:
+            entry = {"version": str(val)}
+        out[name] = entry
+    return out
+
+
+def derive_link(name, conf_entries, newver):
+    """Derive a web link for a version from its nvchecker config entry."""
+    conf = conf_entries.get(name)
+    if not conf:
+        return None
+    if conf.get("url"):
+        return conf["url"]
+    src = conf.get("source", "")
+    v = newver
+    if src == "github" and conf.get("github"):
+        repo = conf["github"]
+        if conf.get("use_max_tag") or conf.get("use_latest_release") or conf.get("use_max_release"):
+            return f"https://github.com/{repo}/releases/tag/{v}"
+        return f"https://github.com/{repo}/releases"
+    if src == "gitea" and conf.get("gitea"):
+        host = conf.get("host", "gitea.com")
+        repo = conf["gitea"]
+        if conf.get("use_max_tag"):
+            return f"https://{host}/{repo}/releases/tag/{v}"
+        if conf.get("use_latest_release") or conf.get("use_max_release"):
+            return f"https://{host}/{repo}/releases"
+        return f"https://{host}/{repo}"
+    if src == "git" and conf.get("git"):
+        return conf["git"]
+    if src == "gitlab" and conf.get("gitlab"):
+        host_proj = conf["gitlab"]
+        host, _, proj = host_proj.partition("/")
+        base = f"https://{host}/{proj}"
+        if conf.get("use_max_tag"):
+            return f"{base}/-/tags/{v}"
+        return base
+    if src == "bitbucket" and conf.get("bitbucket"):
+        return f"https://bitbucket.org/{conf['bitbucket']}"
+    if src == "pypi" and conf.get("pypi"):
+        return f"https://pypi.org/project/{conf['pypi']}/{v}/"
+    if src == "aur" and conf.get("aur"):
+        return f"https://aur.archlinux.org/packages/{conf['aur']}"
+    if src == "cratesio" and conf.get("cratesio"):
+        return f"https://crates.io/crates/{conf['cratesio']}/{v}"
+    if src == "repology" and conf.get("repology"):
+        return f"https://repology.org/project/{conf['repology']}/versions"
+    return None
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="List new versions (like nvcmp) including the web link."
+    )
+    parser.add_argument(
+        "-c", "--file", metavar="FILE", type=Path, default=default_config_file(),
+        help=f"nvchecker configuration file [default: {default_config_file()}]",
+    )
+    parser.add_argument(
+        "-j", "--json", action="store_true",
+        help="output a JSON array of {name, oldver, newver, url}",
+    )
+    parser.add_argument(
+        "--color", choices=("auto", "always", "never"), default="auto",
+        help="colorize old version red, new version green, link yellow (default: auto, "
+             "only on a terminal and unless NO_COLOR is set)",
+    )
+    args = parser.parse_args()
+
+    if args.color == "always":
+        use_color = True
+    elif args.color == "never":
+        use_color = False
+    else:
+        use_color = sys.stdout.isatty() and "NO_COLOR" not in os.environ
+
+    def paint(code, s):
+        return f"\033[{code}m{s}\033[0m" if use_color and s else s
+
+    oldver_path, newver_path = resolve_ver_files(args.file)
+
+    oldvers = read_verfile(oldver_path) if oldver_path else {}
+    newvers = read_verfile(newver_path)
+
+    conf_entries = {}
+    if args.file.is_file():
+        try:
+            cfg = load_toml(args.file)
+            conf_entries = {k: v for k, v in cfg.items() if k != "__config__" and isinstance(v, dict)}
+        except Exception:
+            conf_entries = {}
+
+    results = []
+    for name in sorted(newvers):
+        new = newvers[name]
+        new_ver = new.get("version", "")
+        old = oldvers.get(name)
+        old_ver = old.get("version") if old else None
+        if old_ver == new_ver:
+            continue  # already accepted via nvtake or unchanged
+        url = new.get("url") or new.get("changelog_url") or derive_link(name, conf_entries, new_ver)
+        results.append({
+            "name": name,
+            "oldver": old_ver,
+            "newver": new_ver,
+            "url": url,
+        })
+
+    if args.json:
+        print(json.dumps(results, indent=2, ensure_ascii=False))
+    else:
+        for r in results:
+            old = r["oldver"] if r["oldver"] is not None else "None"
+            link = r["url"] if r["url"] else "-"
+            print(f'{r["name"]} {paint("31", old)} -> {paint("32", r["newver"])}  {paint("33", link)}')
+
+
+if __name__ == "__main__":
+    main()

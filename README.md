@@ -173,9 +173,11 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
         - mscorefonts (old Microsoft Fonts, free to use, still required by some old applications/games)
 4. `nanolx-citrix-config`
     1. `nanolx-ctx`      see [Citrix](#citrix) below
-5. `nanolx-net`
+5. `nanolx-devel-cli`
+    1. `nvlist`        script written by `Mistral` which works like `nvmcp`, but prints the URL of the update aswell, honours `nvchecker` settings.
+6. `nanolx-net`
     1. `hugo-push`     simple script to build a `hugo` website and push it to webspace using lftp, uses a configuration file.
-6. `nanolx-yubikey`
+7. `nanolx-yubikey`
     1. `nanolx-pam-yubikey`  script to enable password-less logins when a recognized `Yubikey` is plugged in, using **PAM**, currently hooked-into **PAM** modules:
         - login
         - sddm
@@ -186,9 +188,9 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
         - kde
 
         optionally, the script can tell `logind` to lock the session, as soon as the `Yubikey` is plugged out.
-7. `nanolx-themes`
+8. `nanolx-themes`
     1. `nanolx-refind`   simple script to manage `rEFInd` bootloader themes, supports showing installed themes, setting theme, showing current theme in use or reverting to default, aswell as ensuring `refind` stays default when `grub` or `shim` got updated.
-8. `nanolx-x11`
+9. `nanolx-x11`
     1. `nanolx-gtksettings-kde`     This scripts reads KDE's theme, icon, font, toolbar settings and creates Gtk3 (through ini file) and Gtk4 (through gsettings) configuration, as close as possible. Note that Adwaita apps may ignore some settings, additionally you may apply those settings to **root** aswell (imagine opening `Synaptic` at night without beeing blinded).
 
 ## Themes

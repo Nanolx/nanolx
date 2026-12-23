@@ -369,6 +369,7 @@ Depends:
  libtool,
  gdb,
  git-delta,
+ nvchecker,
 Recommends:
  lintian,
  codespell,

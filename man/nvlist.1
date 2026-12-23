@@ -1,0 +1,78 @@
+.TH NVLIST 1 "2026-12-23" "nvlist" "User Commands"
+.SH NAME
+nvlist \- list new software versions (like nvcmp) including the web link
+.SH SYNOPSIS
+.B nvlist
+[\fB\-c\fR \fIFILE\fR] [\fB\-j\fR] [\fB\-\-color\fR=\fIauto|always|never\fR]
+.SH DESCRIPTION
+.B nvlist
+compares the nvchecker newver file with the oldver file and prints every
+version that differs (i.e. not yet accepted via
+.BR nvtake ),
+in the
+.B nvcmp
+style
+.RS
+.PP
+\fIname oldver -> newver  url\fR
+.PP
+.RE
+plus the web link of the version. The link is taken from the
+.B url
+/
+.B changelog_url
+field stored in the newver entry, or derived from the entry in the
+configuration file (supported sources include github, gitea, git, gitlab,
+bitbucket, pypi, aur, cratesio, repology and sources with a
+.B url
+option such as regex/htmlparser/jq/httpheader).
+.SH OPTIONS
+.TP
+.BR \-c ", " \-\-file " \fIFILE\fR"
+nvchecker configuration file to read the version record file paths from.
+Default:
+.IR ~/.config/nvchecker/nvchecker.toml .
+.TP
+.BR \-j ", " \-\-json
+Output a JSON array of {name, oldver, newver, url} instead of text.
+.TP
+.BR \-\-color " \fIauto|always|never\fR"
+Colorize the old version red, the new version green and the link yellow.
+Default \fBauto\fR: colors only on a terminal and unless
+.B NO_COLOR
+is set.
+.SH FILES
+.TP
+.I ~/.config/nvchecker/nvchecker.toml
+Standard nvchecker configuration. The
+.B [__config__]
+table keys
+.B oldver
+and
+.B newver
+specify the version record files; relative paths are resolved relative to
+the configuration file, \fB~\fR and environment variables are expanded.
+.TP
+.IR $XDG_DATA_HOME/nvchecker/newver.json " and " oldver.json
+Fallback (nvchecker standard data location, default
+.IR ~/.local/share/nvchecker/ )
+used when the configuration file does not exist or defines no
+.BR newver .
+Both files may be v2 JSON ({"version": 2, "data": {...}}), v1 JSON
+({name: version}) or legacy line format ("name version").
+.SH EXAMPLES
+.TP
+.B nvlist
+List all not yet accepted new versions with links.
+.TP
+.B nvlist -c ~/nvchecker.toml --color always
+Use a custom config and force colored output.
+.TP
+.B nvlist -j | jq -r '.[] | [.name, .newver, .url] | @tsv'
+Machine-readable output.
+.SH SEE ALSO
+.BR nvchecker (1),
+.BR nvcmp (1),
+.BR nvtake (1)
+.SH AUTHOR
+Written for the nvchecker workflow; maintained in Nanolx/mistral-shelf.
