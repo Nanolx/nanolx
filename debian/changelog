@@ -4,6 +4,7 @@ nanolx (1:5.0.9.2026ddmm-1nano) unstable; urgency=low
 
     [nanolx-base]
       - updated conkyrc
+      - more red accent color for cockpit branding
 
     [nanolx-apt-tools]
       - nanolx-orbit

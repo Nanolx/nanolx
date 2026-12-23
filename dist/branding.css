@@ -1,9 +1,21 @@
 :root {
+    --pf-t--global--color--status--info--default: #a80030 !important;
+    --pf-t--global--color--accent--default: #a80030 !important;
     --pf-t--global--color--brand--default: #a80030 !important;
-    --pf-global--palette--red--100: #a80030 !important;
+    --pf-t--global--color--brand--hover: #a80030 !important;
+}
 
-    --ct-color-host-accent: #207cd8 !important;
-    --pf-global--active-color--100: #207cd8 !important;
+#login-button {
+    border-color: #a80030 !important;
+    background-color: #a80030 !important;
+    outline-color: #a80030 !important;
+}
+
+*:hover, *:focus,
+.pf-alert, .pf-v6-c-alert,
+.pf-c-alert.pf-m-info, .pf-v6-c-alert.pf-m-info {
+    outline-color: #a80030 !important;
+    border-color: #a80030 !important;
 }
 
 #badge {
