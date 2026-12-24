@@ -2,9 +2,13 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
 
   * New upstream release
 
+    [nanolx-base]
+      - bundle the correct bashstyle-ng_vendor.ini configuration
+
     [nanolx-devel-cli]
       - nvlist
         - add '--last-update' whichs prints when 'nvchecker' was run last
+        - minor change to the 'nvlist' completion
 
 nanolx (1:5.0.9.20261223-1nano) unstable; urgency=low
 
