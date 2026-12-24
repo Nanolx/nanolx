@@ -19,10 +19,7 @@ _nvlist() {
             ;;
     esac
 
-    if [[ "${cur}" == -* ]]; then
-        COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
-        return 0
-    fi
+    COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
 }
 
 complete -F _nvlist nvlist
