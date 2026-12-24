@@ -6,7 +6,7 @@ _nvlist() {
     COMPREPLY=()
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
-    opts="-c --file -j --json --color -h --help"
+    opts="-c --file -j --json --last-update --color -h --help"
 
     case "${prev}" in
         -c|--file)

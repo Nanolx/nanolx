@@ -3,7 +3,7 @@
 nvlist \- list new software versions (like nvcmp) including the web link
 .SH SYNOPSIS
 .B nvlist
-[\fB\-c\fR \fIFILE\fR] [\fB\-j\fR] [\fB\-\-color\fR=\fIauto|always|never\fR]
+[\fB\-c\fR \fIFILE\fR] [\fB\-j\fR] [\fB\-\-last\-update\fR] [\fB\-\-color\fR=\fIauto|always|never\fR]
 .SH DESCRIPTION
 .B nvlist
 compares the nvchecker newver file with the oldver file and prints every
@@ -35,6 +35,11 @@ Default:
 .TP
 .BR \-j ", " \-\-json
 Output a JSON array of {name, oldver, newver, url} instead of text.
+.TP
+.B \-\-last\-update
+Additionally print the time of the last update (mtime of the newver file) as
+\fBlast update: hour:minute:second day.month.year\fR, e.g.
+\fBlast update: 10:20:39 23.12.2026\fR.
 .TP
 .BR \-\-color " \fIauto|always|never\fR"
 Colorize the old version red, the new version green and the link yellow.

@@ -22,6 +22,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 
@@ -177,6 +178,11 @@ def main() -> None:
         help="output a JSON array of {name, oldver, newver, url}",
     )
     parser.add_argument(
+        "--last-update", action="store_true",
+        help="print the time of the last update (mtime of the newver file) "
+             "as 'last update: hour:minute:second day.month.year'",
+    )
+    parser.add_argument(
         "--color", choices=("auto", "always", "never"), default="auto",
         help="colorize old version red, new version green, link yellow (default: auto, "
              "only on a terminal and unless NO_COLOR is set)",
@@ -194,6 +200,14 @@ def main() -> None:
         return f"\033[{code}m{s}\033[0m" if use_color and s else s
 
     oldver_path, newver_path = resolve_ver_files(args.file)
+
+    if args.last_update and not args.json:
+        try:
+            mtime = newver_path.stat().st_mtime
+            stamp = datetime.fromtimestamp(mtime).strftime("%H:%M:%S %d.%m.%Y")
+            print(f"last update: {stamp}")
+        except FileNotFoundError:
+            print("last update: never (newver file does not exist)")
 
     oldvers = read_verfile(oldver_path) if oldver_path else {}
     newvers = read_verfile(newver_path)
