@@ -7,33 +7,45 @@
 # Various functions to aid maintanance of an apt repo and building packages
 #
 # See /usr/share/nanolx/repokit.conf for example configuration. Save that file as
-#   ${HOME}/.repokit.conf
+#   ${HOME}/.config/repokit/repokit.conf
+# (a legacy ${HOME}/.repokit.conf is detected and moved there automatically)
 #
 
-version="1.9.0"
-reldate="2026/12/20"
+set -euo pipefail
 
-LD_PRELOAD=""
+version="2.0.0"
+reldate="2026/12/25"
 
-scriptname=$(basename ${0})
+# suppress libgtk-nocsd0.so warnings in sbuild logs
+export LD_PRELOAD=""
+
+scriptname=$(basename "${0}")
 
 error () {
-    echo -e "${@}"
+    printf '%b\n' "$*"
     exit 1
 }
 
-if [[ -f ${HOME}/.${scriptname}.conf ]]; then
-        source "${HOME}/.${scriptname}.conf"
-else    error "no ${HOME}/.${scriptname}.conf exists (see /usr/share/nanolx/${scriptname}.conf for example)"
+config_dir="${HOME}/.config/repokit"
+config_file="${config_dir}/${scriptname}.conf"
+legacy_config_file="${HOME}/.${scriptname}.conf"
+
+if [[ -f "${config_file}" ]]; then
+        source "${config_file}"
+elif [[ -f "${legacy_config_file}" ]]; then
+        mkdir -p "${config_dir}"
+        mv "${legacy_config_file}" "${config_file}"
+        echo "moved legacy configuration ${legacy_config_file} to ${config_file}"
+        source "${config_file}"
+else    error "no ${config_file} exists (see /usr/share/nanolx/${scriptname}.conf for example)"
 fi
 
 debhelper_prepare () {
     if [[ -d "${PWD}/debian" ]]; then
-        error "debian packaging scripts already exist in ${PWD}
-you may want to use ${scriptname} release instead."
+        error "debian packaging scripts already exist in ${PWD}\nyou may want to use ${scriptname} release instead."
     fi
 
-    get_package_name_and_ver $(basename "${PWD}") package version
+    get_package_name_and_ver "$(basename "${PWD}")" package version
     dh_make -s -e "${REPOKIT_MAIL}" --copyright "${@}" -p "${package}"_"${version}" || exit 1
 
     if [ -d "${PWD}/debian" ]; then
@@ -64,12 +76,16 @@ get_package_name_and_ver () {
         xversion="${1##*-}"
     fi
 
-    [ -z "${xpackage}" ] && error "could not determine package name, stop."
-    [ -z "${xversion}" ] && error "could not determine package version, stop."
+    if [[ -z "${xpackage}" ]]; then
+        error "could not determine package name, stop."
+    fi
+    if [[ -z "${xversion}" ]]; then
+        error "could not determine package version, stop."
+    fi
 }
 
 debhelper_get_scripts () {
-    get_package_name_and_ver $(basename "${PWD}") package version
+    get_package_name_and_ver "$(basename "${PWD}")" package version
 
     if [[ ! -d "${REPOKIT_BUILD_SCRIPTS}/${package}" ]]; then
         error "no packaging scripts for ${package} found"
@@ -91,16 +107,17 @@ debhelper_add_release () {
     local revision=1
     local rev_text="New upstream release"
 
-    get_package_name_and_ver $(basename "${PWD}") package version
+    get_package_name_and_ver "$(basename "${PWD}")" package version
 
     if [[ -s "${PWD}/debian/changelog" ]]; then
-        local first_line=$(head -n 1 "${PWD}/debian/changelog")
-        local regex="^${package} \((([0-9]+:)?)(.+)-([0-9]+)${REPOKIT_REV}\)"
+        local first_line epoch changelog_upstream changelog_revision
+        first_line=$(head -n 1 "${PWD}/debian/changelog")
+        local regex="^${package} \\((([0-9]+:)?)(.+)-([0-9]+)${REPOKIT_REV}\\)"
 
        if [[ "${first_line}" =~ ${regex} ]]; then
             epoch="${BASH_REMATCH[1]}"
-            local changelog_upstream="${BASH_REMATCH[3]}"
-            local changelog_revision="${BASH_REMATCH[4]}"
+            changelog_upstream="${BASH_REMATCH[3]}"
+            changelog_revision="${BASH_REMATCH[4]}"
 
             version="${epoch}${version}"
 
@@ -124,35 +141,38 @@ debhelper_put_scripts () {
         error "No debian packagings scripts in ${PWD}, stop."
     fi
 
-    get_package_name_and_ver $(basename "${PWD}") package version
+    get_package_name_and_ver "$(basename "${PWD}")" package version
 
-    if [[ -d ${REPOKIT_BUILD_SCRIPTS}/__deprecated/${package} ]]; then
-        rm -rf ${REPOKIT_BUILD_SCRIPTS}/__deprecated/${package}
+    local status="[update]"
+
+    if [[ -d "${REPOKIT_BUILD_SCRIPTS}/__deprecated/${package}" ]]; then
+        rm -rf "${REPOKIT_BUILD_SCRIPTS}/__deprecated/${package}"
         status="[reimport]"
-    elif [[ ! -d ${REPOKIT_BUILD_SCRIPTS}/${package} ]]; then
+    elif [[ ! -d "${REPOKIT_BUILD_SCRIPTS}/${package}" ]]; then
         mkdir -p "${REPOKIT_BUILD_SCRIPTS}/${package}"
         status="[new]"
     else
-        local first_line=$(head -n 1 "${REPOKIT_BUILD_SCRIPTS}/${package}/changelog")
-        local regex="^${package} \((([0-9]+:)?)(.+)-([0-9]+)${REPOKIT_REV}\)"
+        local first_line epoch changelog_upstream
+        first_line=$(head -n 1 "${REPOKIT_BUILD_SCRIPTS}/${package}/changelog")
+        local regex="^${package} \\((([0-9]+:)?)(.+)-([0-9]+)${REPOKIT_REV}\\)"
 
         if [[ "${first_line}" =~ ${regex} ]]; then
-            local epoch="${BASH_REMATCH[1]}"
-            local changelog_upstream="${BASH_REMATCH[3]}"
+            epoch="${BASH_REMATCH[1]}"
+            changelog_upstream="${BASH_REMATCH[3]}"
             if [[ "${version}" == "${epoch}${changelog_upstream}" ]]; then
                 status="[rebuild]"
-            else
-                status="[update]"
             fi
         fi
     fi
 
     "${PWD}/debian/rules" clean &>/dev/null
 
-    rsync -a --delete "${PWD}/debian/" "${REPOKIT_BUILD_SCRIPTS}/${package}"
-    cd "${REPOKIT_BUILD_SCRIPTS}"
-    git add -A "${package}"
-    git commit -a -m "${package} ${status} ${version}"
+    rsync -a --delete "${PWD}/debian/" "${REPOKIT_BUILD_SCRIPTS}/${package}/"
+    (
+        cd "${REPOKIT_BUILD_SCRIPTS}"
+        git add -A "${package}"
+        git diff --cached --quiet || git commit -m "${package} ${status} ${version}"
+    )
 }
 
 reprepro_add () {
@@ -169,25 +189,123 @@ reprepro_remove () {
         fi
 }
 
-ftp_push () {
-    if [ -f ${HOME}/.${scriptname}.pw ]; then
-        REPOKIT_FTP_PW=$(gpg --decrypt ${HOME}/.${scriptname}.pw) || REPOKIT_FTP_PW=""
+ftp_cert_dir="${config_dir}/ftp-certs"
+
+ftp_get_cert () {
+    echo | openssl s_client -connect "${REPOKIT_FTP_SRV}:21" -starttls ftp 2>/dev/null \
+        | openssl x509 -outform PEM
+}
+
+ftp_get_cert_info () {
+    echo | openssl s_client -connect "${REPOKIT_FTP_SRV}:21" -starttls ftp 2>/dev/null \
+        | openssl x509 -noout -subject -issuer -dates -fingerprint -sha256
+}
+
+ftp_build_ca_bundle () {
+    local bundle="${1}"
+    mkdir -p "$(dirname "${bundle}")"
+    if [[ -f /etc/ssl/certs/ca-certificates.crt ]]; then
+        cat /etc/ssl/certs/ca-certificates.crt "${ftp_cert_dir}"/*.crt > "${bundle}"
     else
-        error "No GPG encrypted password file (${HOME}/.${scriptname}.pw) found"
+        cat "${ftp_cert_dir}"/*.crt > "${bundle}"
+    fi
+}
+
+ftp_trust_cert_interactive () {
+    local bundle="${1}"
+    local cert_file="${ftp_cert_dir}/${REPOKIT_FTP_SRV}.crt"
+
+    mkdir -p "${ftp_cert_dir}"
+
+    local cert info
+    cert=$(ftp_get_cert) || error "could not retrieve certificate from ${REPOKIT_FTP_SRV}"
+    info=$(ftp_get_cert_info) || error "could not retrieve certificate info from ${REPOKIT_FTP_SRV}"
+
+    echo "FTP server certificate for ${REPOKIT_FTP_SRV}:"
+    echo "${info}"
+    echo ""
+    read -rp "Trust this certificate for future connections (stored per-user in ${cert_file})? [y/N] " answer
+    if [[ "${answer}" =~ ^[Yy]$ ]]; then
+        local fp_line
+        fp_line=$(printf '%s\n' "${info}" | grep -i 'fingerprint') || error "could not extract certificate fingerprint"
+        printf '%s\n' "${cert}" > "${cert_file}"
+        printf '%s\n' "${fp_line}" > "${cert_file}.sha256"
+        ftp_build_ca_bundle "${bundle}"
+        echo "certificate saved and trusted: ${cert_file}"
+    else
+        error "certificate not trusted, aborting ftp push"
+    fi
+}
+
+ftp_verify_cert () {
+    local bundle="${1}"
+    local cert_file="${ftp_cert_dir}/${REPOKIT_FTP_SRV}.crt"
+    local stored_fp current_fp
+
+    stored_fp=$(grep -i 'fingerprint' "${cert_file}.sha256" 2>/dev/null || true)
+    current_fp=$(ftp_get_cert_info | grep -i 'fingerprint' || true)
+
+    if [[ -z "${current_fp}" ]]; then
+        error "could not retrieve certificate fingerprint from ${REPOKIT_FTP_SRV}"
     fi
 
-    for dir in pool dists logs; do
-        lftp -c "set ssl:check-hostname no; \
-                open ftp://${REPOKIT_FTP_USR}:${REPOKIT_FTP_PW}@${REPOKIT_FTP_SRV}; \
-                mirror -R -L --delete ${REPOKIT_PATH}/${dir}/ /${REPOKIT_FTP_DIR}/${dir}/"
-    done
+    if [[ "${stored_fp}" != "${current_fp}" ]]; then
+        echo "WARNING: certificate fingerprint for ${REPOKIT_FTP_SRV} changed!"
+        echo "stored:  ${stored_fp}"
+        echo "current: ${current_fp}"
+        ftp_trust_cert_interactive "${bundle}"
+    fi
+}
+
+ftp_push () {
+    local pw_file="${config_dir}/${scriptname}.pw"
+    local legacy_pw_file="${HOME}/.${scriptname}.pw"
+
+    if [[ ! -f "${pw_file}" && -f "${legacy_pw_file}" ]]; then
+        mkdir -p "${config_dir}"
+        mv "${legacy_pw_file}" "${pw_file}"
+        echo "moved legacy password file ${legacy_pw_file} to ${pw_file}"
+    fi
+
+    if [[ -f "${pw_file}" ]]; then
+        REPOKIT_FTP_PW=$(gpg --decrypt "${pw_file}") || REPOKIT_FTP_PW=""
+    else
+        error "No GPG encrypted password file (${pw_file}) found"
+    fi
+
+    local ca_bundle="${REPOKIT_FTP_CA_FILE:-${ftp_cert_dir}/ca-bundle.crt}"
+    local cert_file="${ftp_cert_dir}/${REPOKIT_FTP_SRV}.crt"
+
+    if [[ -f "${cert_file}" ]]; then
+        ftp_verify_cert "${ca_bundle}"
+    else
+        ftp_trust_cert_interactive "${ca_bundle}"
+    fi
+
+    local check_hostname="yes"
+    case "${REPOKIT_FTP_CHECK_HOSTNAME:-true}" in
+        false|False|FALSE|no|No|NO|0) check_hostname="no" ;;
+    esac
+    if [[ "${check_hostname}" == "no" ]]; then
+        echo "WARNING: FTP hostname check disabled (REPOKIT_FTP_CHECK_HOSTNAME=false); relying on CA verification + pinned certificate fingerprint only"
+    fi
+
+    {
+        echo "set ssl:verify-certificate yes"
+        echo "set ssl:ca-file ${ca_bundle}"
+        echo "set ssl:check-hostname ${check_hostname}"
+        echo "open ftp://${REPOKIT_FTP_USR}:${REPOKIT_FTP_PW}@${REPOKIT_FTP_SRV}"
+        for dir in pool dists logs; do
+            echo "mirror -R -L --delete ${REPOKIT_PATH}/${dir}/ /${REPOKIT_FTP_DIR}/${dir}/"
+        done
+    } | lftp
 }
 
 user_add_subids () {
     if ! grep -q "${USER}" /etc/subuid; then
         echo "user ${USER} doesn't have sub UIDs/sub GIDs, adding"
         echo "(sudo may ask for password)"
-        MAX_ID=$(awk -F: '{print $2}' /etc/subuid 2>/dev/null | sort -n | tail -n 1)
+        MAX_ID=$(awk -F: '{print $2}' /etc/subuid 2>/dev/null | sort -n | tail -n 1 || true)
         START_ID=$(( ${MAX_ID:-100000} + 65536 ))
         END_ID=$(( START_ID + 65535 ))
         sudo usermod --add-subuids ${START_ID}-${END_ID} \
@@ -218,8 +336,11 @@ https://wiki.debian.org/sbuild#Setup for more information"
 }
 
 sbuild_get_arch () {
+    local archs=()
     mapfile -t archs < <(tar --wildcards -O -xf "${1}" './var/lib/dpkg/arch' 2>/dev/null)
-    if [ -z "${archs[@]:1}" ]; then
+    if [[ ${#archs[@]} -eq 0 ]]; then
+        echo "unknown"
+    elif [[ -z "${archs[@]:1}" ]]; then
         echo "${archs[0]}"
     else
         echo "${archs[0]} (${archs[@]:1})"
@@ -235,8 +356,8 @@ sbuild_get_suite () {
 }
 
 sbuild_list () {
-    i=0
-    for tarball in ${HOME}/.cache/sbuild/*.tar.*; do
+    local i=0 tarball
+    for tarball in "${HOME}/.cache/sbuild/"*.tar.*; do
         ((i++))
         echo ""
         echo "[${i}] $(basename "${tarball}")"
@@ -249,17 +370,21 @@ sbuild_list () {
 }
 
 sbuild_update () {
-    for tarball in ${HOME}/.cache/sbuild/*.tar.*; do
-        local suite="$(sbuild_get_suite "${tarball}")"
-        mmdebstrap --variant=custom \
+    local tarball suite
+    for tarball in "${HOME}/.cache/sbuild/"*.tar.*; do
+        suite="$(sbuild_get_suite "${tarball}")"
+        if mmdebstrap --variant=custom \
             --skip=update,setup,cleanup,tar-in/mknod \
             --setup-hook="tar-in ${tarball} /" \
             --customize-hook='chroot "$1" apt -y update' \
             --customize-hook='chroot "$1" apt -y dist-upgrade' \
             --customize-hook='chroot "$1" apt -y clean' \
             --customize-hook='chroot "$1" apt -y autoremove' \
-            ${suite} ${tarball}.new.tar && \
-                mv ${tarball}.new.tar ${tarball} || rm ${tarball}.new.tar
+            "${suite}" "${tarball}.new.tar"; then
+            mv "${tarball}.new.tar" "${tarball}"
+        else
+            rm -f "${tarball}.new.tar"
+        fi
     done
 }
 
@@ -267,7 +392,7 @@ sbuild_cross () {
     if [[ "${1}" == *.dsc ]]; then
         for arch in ${REPOKIT_CROSS//,/ }; do
             sbuild --host=${arch} \
-                --dist ${REPOKIT_CROSS_DIST} \
+                --dist "${REPOKIT_CROSS_DIST}" \
                 ${REPOKIT_SBUILD_FLAGS} \
                 "${1}"
         done
@@ -286,16 +411,17 @@ debhelper_build_orig () {
 }
 
 source_dist () {
-    if [[ -d ${1} ]]; then
+    if [[ -d "${1}" ]]; then
         dir=$(readlink -m "${1}")
 
+        local comp compexe compsuf tarname tardir
         for comp in "${REPOKIT_DIST_COMPRESSOR[@]}"; do
             compexe=${comp/*:}
             compsuf=${comp/:*}
 
             tarname="$(basename "${1}")"
             tardir="$(dirname "${1}")"
-            tar cf "${dir}".tar -C "${tardir}" "${tarname}"
+            tar cf "${dir}.tar" -C "${tardir}" "${tarname}"
             ${compexe} "${REPOKIT_LEVL_COMPRESSOR}" "${dir}.tar"
 
             [[ ${REPOKIT_SHA256} == True ]] && \
@@ -307,8 +433,10 @@ source_dist () {
     fi
 }
 
-cmdarg="${1}"
-shift
+cmdarg="${1:-}"
+if [[ $# -gt 0 ]]; then
+    shift
+fi
 
 case ${cmdarg} in
     prepare )   debhelper_prepare "${@}" ;;
@@ -345,7 +473,7 @@ case ${cmdarg} in
             debhelper_build_orig "$(readlink -m "${arg}")"
         done
     ;;
-        dist )
+    dist )
         for arg in "${@}"; do
             source_dist "${arg}"
         done
@@ -363,7 +491,7 @@ case ${cmdarg} in
 licensed under the GNU General Public License v3 (or newer)
 
 ${scriptname} is my personal wrapper script for reprepro with config file support and
-many features. ${scriptname} expects a configuration file \${HOME}/.${scriptname}.conf -
+many features. ${scriptname} expects a configuration file \${HOME}/.config/repokit/${scriptname}.conf -
 see /usr/share/nanolx/${scriptname}.conf for example configuration.
 
 Options
@@ -385,6 +513,9 @@ clean       ---         clean package build directory
 add         .changes    add package to repository
 remove      package     remove package from repository
 ftp         ---         push local apt repo to remote using lftp
+                        (server certificate is verified per-user; on first use
+                         you are asked to trust it, stored in
+                         \${HOME}/.config/repokit/ftp-certs/)
 
 ** cross building **
 screate     ---         create tarball for sbuild

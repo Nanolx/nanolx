@@ -10,6 +10,25 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
         - add '--last-update' whichs prints when 'nvchecker' was run last
         - minor change to the 'nvlist' completion
 
+    [nanolx-apt-tools]
+      - repokit 2.0.0
+        - code review by Mistral
+          - enable `set -euo pipefail`, robust error(), consistent quoting
+          - move config to ~/.config/repokit/repokit.conf and GPG password file
+            to ~/.config/repokit/repokit.pw; legacy ~/.repokit.{conf,pw} are
+            detected and moved automatically
+          - debhelper put: subshell for git ops, guarded commit
+        - FTP push improvements by Mistral
+          - replace `ssl:check-hostname no` with per-user certificate workflow -
+            interactive trust on first use, SHA256 fingerprint pinning with
+            re-check on every run, per-user CA bundle under
+            ~/.config/repokit/ftp-certs/ (override: REPOKIT_FTP_CA_FILE)
+          - new REPOKIT_FTP_CHECK_HOSTNAME option (default true); false disables
+            only the hostname comparison while CA verification and fingerprint
+            pinning stay active
+          - pass FTP password via stdin pipe to lftp instead of command line
+        - updated man page
+
 nanolx (1:5.0.9.20261223-1nano) unstable; urgency=low
 
   * New upstream release

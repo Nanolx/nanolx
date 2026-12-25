@@ -1,4 +1,4 @@
-.TH repokit 1 "2026 Aug 15"
+.TH repokit 1 "2026 Dec 25"
 .SH NAME
 repokit
 .SH SYNOPSIS
@@ -8,18 +8,20 @@ repokit [prepare \fIlicense\fP] [get] [release] [put] [build] [clean]
 
 .SH DESCRIPTION          \" Section Header - required - don't modify
 repokit is my personal wrapper script for reprepro with config file support and
-many features. repokit expects a configuration file \fI$HOME/.repokit.conf\fP
-to be provided.
+many features. repokit expects a configuration file \fI$HOME/.config/repokit/repokit.conf\fP
+to be provided (a legacy \fI$HOME/.repokit.conf\fP is detected and moved there
+automatically).
 
 This configuration for example stores your apt repository location, which suite
 to use, which compression (for \fBorig\fP and \fBdist\fP) or, if you use a git
-repository to manage your packaging scripts, it's local location. Finally, if
+repository to manage your packaging scripts, its local location. Finally, if
 you have gnu-ftpsync installed and you're using a managed home page, rather than
 an actual server for publishing your apt repository, the configuration parameters
-for your ftp account are stored as well, the password for ftp is stored in a
-GPG encrytped file \fI$HOME/.repokit.pw\fP and unlocked when required.
+for your ftp account are stored as well; the password for ftp is stored in a
+GPG encrypted file \fI$HOME/.config/repokit/repokit.pw\fP (a legacy
+\fI$HOME/.repokit.pw\fP is moved there automatically) and unlocked when required.
 
-An example configuration with explainations is found at
+An example configuration with explanations is found at
 \fI/usr/share/nanolx/repokit.conf\fP.
 
 repokit knows the following options:
@@ -37,7 +39,7 @@ afterwards you can use this command to add a new, empty changelog entry to
 \fIdebian/changelog\fP which determines the package version from the directory
 .TP
 .B put
-once your packaging scripts are updated for the new relase, you can use this
+once your packaging scripts are updated for the new release, you can use this
 command to git commit them to your git repository you use to store your build
 scripts
 .TP
@@ -46,8 +48,9 @@ build debian binary packages
 .TP
 .B clean
 clean the debian build directory
-B add \fI.changes\fP
-add binary packages to reprepro repository, using it's .changes file
+.TP
+.B add \fI.changes\fP
+add binary packages to reprepro repository, using its .changes file
 
 if REPOKIT_FTP_AUTO=true in your repokit.conf the ftp push will be started if
 repokit add was successful
@@ -60,6 +63,17 @@ repokit remove was successful
 .TP
 .B ftp
 push your apt repository to your webspace using ftp
+
+the FTP server certificate is verified on every run: on first use the
+certificate (subject, issuer, validity, SHA256 fingerprint) is shown and, after
+your confirmation, stored per-user in \fI$HOME/.config/repokit/ftp-certs/\fP.
+The stored fingerprint is re-checked on every run; a mismatch triggers a new
+confirmation prompt. The certificate is verified against a per-user CA bundle
+\fI$HOME/.config/repokit/ftp-certs/ca-bundle.crt\fP (override with
+\fIREPOKIT_FTP_CA_FILE\fP in the configuration). Hostname verification is
+enabled by default and can be disabled with \fIREPOKIT_FTP_CHECK_HOSTNAME=false\fP
+if the server certificate's CN/SAN does not cover the configured host name; CA
+verification and the pinned fingerprint remain active in that case.
 .TP
 .B screate
 create tarball for sbuild
@@ -71,7 +85,7 @@ update tarball for sbuild
 list available unshare chroots
 .TP
 .B scross \fI.dsc\fP
-corss build package using sbuild
+cross build package using sbuild
 .TP
 .B orig \fIsourcedir\fP
 create an .orig tarball from given source directory
@@ -87,10 +101,19 @@ example repokit configuration file
 .TP
 .B /usr/share/nanolx/config.pl
 example sbuild configuration file
+.TP
+.B $HOME/.config/repokit/repokit.conf
+repokit configuration file
+.TP
+.B $HOME/.config/repokit/repokit.pw
+GPG encrypted ftp password file
+.TP
+.B $HOME/.config/repokit/ftp-certs/
+per-user trusted FTP server certificates, pinned fingerprints and CA bundle
 .PP
 
 .SH AUTHORS
 .TP 10
 Christopher Roy Bratusek
-nano@jpbjerlin.de
+nano@jpberlin.de
 .PP
