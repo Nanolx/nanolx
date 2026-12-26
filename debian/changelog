@@ -4,8 +4,80 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
 
     [nanolx-base]
       - bundle the correct bashstyle-ng_vendor.ini configuration
+      - make script (code review by Mistral)
+        - enable `set -euo pipefail`
+        - build generated files in a temporary directory instead of polluting
+          the source tree
+        - create destination directories in install(), so standalone targets
+          (./make utils, ./make scripts, ...) work without a prior ./make install
+        - record every installed file in <prefix>/share/nanolx/installed-files
+        - new `./make uninstall` target removes exactly the recorded files and
+          prunes empty directories
+      - utilities imported from BashStyle-NG (version 11.6):
+        - basefile      variant of basename for files
+        - batchrename   batch rename files in NAME-NNN.SUFFIX scheme, with additional options
+        - box           create a box around text
+        - camelcase     camelcase transform string
+        - check         additional test functions (like check if value is integer, float or boolean true/false)
+        - convasc       convert ascii char to numerical equivalents
+        - convbin       convert binaries to other numerical equivalents
+        - convdec       convert decimals to other numerical equivalents
+        - convhex       convert hexadecimals to other numerical equivalents
+        - convoct       convert octals to other numerical equivalents
+        - convtemp      convert between °C, °F and °K
+        - crypt         crypt input string by shift 13 (also known as Caesar's code)
+        - deadlink      find dead links
+        - empty         find empty files
+        - list          various ls variants
+        - loop          search for file inside colon-separated list of directories
+        - map           run a command on given files or directories
+        - nanolx-help   util to display fancy, colorful help messages
+        - nseq          print a sequence of numbers from X to Y of same width
+        - power         calculate powers of numbers
+        - progressbar   display a progressbar while given PID is running, with five visual styles
+        - radical       calculate square root of a number
+        - random        print random numbers or strings, with several options
+        - randomfile    run a command on a random file
+        - round         round number
+        - ruler         print a numbered ruler on the terminal
+        - sufffix       fix suffix for files (uses mimetype database)
+        - treefind      tree-ified variant of find
+        - xmlpager      pager for xml files with highlighted text
+      - all utilities ship bash completion and man pages (by Mistral)
+      - code review by Mistral:
+        - convtemp: fix Celsius to Kelvin conversion (was 237.15 instead of 273.15)
+        - convtemp: fix Kelvin to Fahrenheit conversion erroring out bc (comma decimal)
+        - check: only allow 0x syntax for hex numbers, so strings containing
+          a-fA-F are no longer misinterpreted as numbers
+        - randomfile: fix `-z` being a no-op
+        - nanolx-help
+          - version no longer parsed from /usr/lib/os-release; rendered from
+            utils/nanolx-help.in by make like the other .in files
+          - removed obsolete BashStyle-NG variables from all utilities' help calls
+
+    [nanolx-admin]
+      - utilities imported from BashStyle-NG (version 11.6):
+        - ngroups       show groups current or given user is not part of
+        - psgrep        find process by name, like pgrep, but prints more information
+        - systemkit     show various system information, e.g. cpu load, battery, used/free RAM
+        - treeps        tree-ified variant of ps
+      - all utilities ship bash completion and man pages (by Mistral)
+      - systemkit (code review by Mistral)
+        - battery: fix forgotten call to acpi
+        - freespace%: fix wrong call to undefined function
+
+    [nanolx-devel-android]
+      - utilities imported from BashStyle-NG (version 11.6):
+        - apkdump       grab apk infos using aapt
+      - all utilities ship bash completion and man pages (by Mistral)
 
     [nanolx-devel-cli]
+      - utilities imported from BashStyle-NG (version 11.6):
+        - gitkit        various companion functions for git
+      - all utilities ship bash completion and man pages (by Mistral)
+      - gitkit (code review by Mistral)
+        - bz2/xz/zip: use current HEAD instead of forcing master
+        - tagc: fix renamed tag losing its description
       - nvlist
         - add '--last-update' whichs prints when 'nvchecker' was run last
         - minor change to the 'nvlist' completion
@@ -28,6 +100,20 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
             pinning stay active
           - pass FTP password via stdin pipe to lftp instead of command line
         - updated man page
+
+    [nanolx-net]
+      - hugo-push 0.1.0 (by Mistral, analog to repokit 2.0.0)
+        - move config to ~/.config/hugo-push/hugo-push.conf and GPG password file
+          to ~/.config/hugo-push/hugo-push.pw; legacy ~/.hugo-push.{conf,pw} are
+          detected and moved automatically
+        - imported improved FTP certificate handling from repokit 2.0.0: interactive
+          trust on first use, SHA256 fingerprint pinning with re-check on every run,
+          per-user CA bundle under ~/.config/hugo-push/ftp-certs/
+          (override: HUGO_FTP_CA_FILE)
+        - new HUGO_FTP_CHECK_HOSTNAME option (default true); false disables only
+          the hostname comparison while CA verification and fingerprint pinning
+          stay active
+        - pass FTP password via stdin pipe to lftp instead of command line
 
 nanolx (1:5.0.9.20261223-1nano) unstable; urgency=low
 
