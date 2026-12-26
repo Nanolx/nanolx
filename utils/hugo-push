@@ -5,40 +5,159 @@
 # License: GNU GPL v3+
 #
 # See /usr/share/nanolx/hugo-push.conf for example configuration. Save that file as
-#   ${HOME}/.hugo-push.conf
+#   ${HOME}/.config/hugo-push/hugo-push.conf
+# (a legacy ${HOME}/.hugo-push.conf is detected and moved there automatically)
 #
 
-version="0.0.1"
-reldate="2026/07/29"
+set -euo pipefail
 
-scriptname=$(basename ${0})
+version="0.1.0"
+reldate="2026/12/26"
 
-if [[ -f ${HOME}/.${scriptname}.conf ]]; then
-        source "${HOME}/.${scriptname}.conf"
-else    echo "no ${HOME}/.${scriptname}.conf exists"
+scriptname=$(basename "${0}")
+
+error () {
+    printf '%b\n' "$*" >&2
     exit 1
+}
+
+config_dir="${HOME}/.config/hugo-push"
+config_file="${config_dir}/${scriptname}.conf"
+legacy_config_file="${HOME}/.${scriptname}.conf"
+
+if [[ -f "${config_file}" ]]; then
+        source "${config_file}"
+elif [[ -f "${legacy_config_file}" ]]; then
+        mkdir -p "${config_dir}"
+        mv "${legacy_config_file}" "${config_file}"
+        echo "moved legacy configuration ${legacy_config_file} to ${config_file}"
+        source "${config_file}"
+else    error "no ${config_file} exists (see /usr/share/nanolx/${scriptname}.conf for example)"
 fi
+
+ftp_cert_dir="${config_dir}/ftp-certs"
+
+ftp_get_cert () {
+    echo | openssl s_client -connect "${HUGO_FTP_SRV}:21" -starttls ftp 2>/dev/null \
+        | openssl x509 -outform PEM
+}
+
+ftp_get_cert_info () {
+    echo | openssl s_client -connect "${HUGO_FTP_SRV}:21" -starttls ftp 2>/dev/null \
+        | openssl x509 -noout -subject -issuer -dates -fingerprint -sha256
+}
+
+ftp_build_ca_bundle () {
+    local bundle="${1}"
+    mkdir -p "$(dirname "${bundle}")"
+    if [[ -f /etc/ssl/certs/ca-certificates.crt ]]; then
+        cat /etc/ssl/certs/ca-certificates.crt "${ftp_cert_dir}"/*.crt > "${bundle}"
+    else
+        cat "${ftp_cert_dir}"/*.crt > "${bundle}"
+    fi
+}
+
+ftp_trust_cert_interactive () {
+    local bundle="${1}"
+    local cert_file="${ftp_cert_dir}/${HUGO_FTP_SRV}.crt"
+
+    mkdir -p "${ftp_cert_dir}"
+
+    local cert info
+    cert=$(ftp_get_cert) || error "could not retrieve certificate from ${HUGO_FTP_SRV}"
+    info=$(ftp_get_cert_info) || error "could not retrieve certificate info from ${HUGO_FTP_SRV}"
+
+    echo "FTP server certificate for ${HUGO_FTP_SRV}:"
+    echo "${info}"
+    echo ""
+    read -rp "Trust this certificate for future connections (stored per-user in ${cert_file})? [y/N] " answer
+    if [[ "${answer}" =~ ^[Yy]$ ]]; then
+        local fp_line
+        fp_line=$(printf '%s\n' "${info}" | grep -i 'fingerprint') || error "could not extract certificate fingerprint"
+        printf '%s\n' "${cert}" > "${cert_file}"
+        printf '%s\n' "${fp_line}" > "${cert_file}.sha256"
+        ftp_build_ca_bundle "${bundle}"
+        echo "certificate saved and trusted: ${cert_file}"
+    else
+        error "certificate not trusted, aborting ftp push"
+    fi
+}
+
+ftp_verify_cert () {
+    local bundle="${1}"
+    local cert_file="${ftp_cert_dir}/${HUGO_FTP_SRV}.crt"
+    local stored_fp current_fp
+
+    stored_fp=$(grep -i 'fingerprint' "${cert_file}.sha256" 2>/dev/null || true)
+    current_fp=$(ftp_get_cert_info | grep -i 'fingerprint' || true)
+
+    if [[ -z "${current_fp}" ]]; then
+        error "could not retrieve certificate fingerprint from ${HUGO_FTP_SRV}"
+    fi
+
+    if [[ "${stored_fp}" != "${current_fp}" ]]; then
+        echo "WARNING: certificate fingerprint for ${HUGO_FTP_SRV} changed!"
+        echo "stored:  ${stored_fp}"
+        echo "current: ${current_fp}"
+        ftp_trust_cert_interactive "${bundle}"
+    fi
+}
+
+ftp_push () {
+    local pw_file="${config_dir}/${scriptname}.pw"
+    local legacy_pw_file="${HOME}/.${scriptname}.pw"
+
+    if [[ ! -f "${pw_file}" && -f "${legacy_pw_file}" ]]; then
+        mkdir -p "${config_dir}"
+        mv "${legacy_pw_file}" "${pw_file}"
+        echo "moved legacy password file ${legacy_pw_file} to ${pw_file}"
+    fi
+
+    if [[ -f "${pw_file}" ]]; then
+        HUGO_FTP_PW=$(gpg --decrypt "${pw_file}") || HUGO_FTP_PW=""
+    else
+        error "No GPG encrypted password file (${pw_file}) found"
+    fi
+
+    local ca_bundle="${HUGO_FTP_CA_FILE:-${ftp_cert_dir}/ca-bundle.crt}"
+    local cert_file="${ftp_cert_dir}/${HUGO_FTP_SRV}.crt"
+
+    if [[ -f "${cert_file}" ]]; then
+        ftp_verify_cert "${ca_bundle}"
+    else
+        ftp_trust_cert_interactive "${ca_bundle}"
+    fi
+
+    local check_hostname="yes"
+    case "${HUGO_FTP_CHECK_HOSTNAME:-true}" in
+        false|False|FALSE|no|No|NO|0) check_hostname="no" ;;
+    esac
+    if [[ "${check_hostname}" == "no" ]]; then
+        echo "WARNING: FTP hostname check disabled (HUGO_FTP_CHECK_HOSTNAME=false); relying on CA verification + pinned certificate fingerprint only" >&2
+    fi
+
+    {
+        echo "set ssl:verify-certificate yes"
+        echo "set ssl:ca-file ${ca_bundle}"
+        echo "set ssl:check-hostname ${check_hostname}"
+        echo "open ftp://${HUGO_FTP_USR}:${HUGO_FTP_PW}@${HUGO_FTP_SRV}"
+        echo "mirror -R -L ${HUGO_PATH}/public/ /${HUGO_FTP_DIR}"
+    } | lftp
+}
 
 case "${@}" in
    "" )
         if [ -d "${HUGO_PATH}" ]; then
             cd "${HUGO_PATH}"
-            hugo || exit 1
-            if [ -f ${HOME}/.${scriptname}.pw ]; then
-                HUGO_FTP_PW=$(gpg --decrypt ${HOME}/.${scriptname}.pw) || HUGO_FTP_PW=""
-            else    error "No GPG encrypted password file (${HOME}/.${scriptname}.pw) found"
-            fi
-
-            lftp -c "set ssl:check-hostname no; \
-                    open ftp://${HUGO_FTP_USR}:${HUGO_FTP_PW}@${HUGO_FTP_SRV}; \
-                    mirror -R -L ${HUGO_PATH}/public/ /${HUGO_FTP_DIR}"
+            hugo || error "hugo build failed"
+            ftp_push
         else
-            echo "no hugo repository at ${HUGO_PATH}"
+            error "no hugo repository at ${HUGO_PATH}"
         fi
     ;;
 
     version)
-        echo "$(basename ${0}) ${version} (${reldate})"
+        echo "${scriptname} ${version} (${reldate})"
     ;;
 
     -h | --help | * )
@@ -50,7 +169,7 @@ licensed under the GNU General Public License v3 (or newer)
 
 builds hugo website and uploads it to webspace using ftp, requires lftp and
 
-    ${HOME}/.${scriptname}.conf
+    ${config_dir}/${scriptname}.conf
 
 see
 
