@@ -20,14 +20,14 @@ kde_font_to_gtk() {
 }
 
 print_results () {
-    echo "color-scheme:       ${gtk_color_scheme}
+    echo "$(eval_gettext "color-scheme:       ${gtk_color_scheme}
 gtk-theme:          ${kde_gtk_theme}
 icon-theme:         ${kde_icon_theme}
 font:               ${gtk_font}
 fixed font:         ${gtk_font_mono}
 toolbar style:      ${gtk_toolbar_style}
 cursor style:       ${kde_cursor_theme}
-cursor size:        ${kde_cursor_size}"
+cursor size:        ${kde_cursor_size}")"
 }
 
 apply_results_settingsini () {
@@ -209,10 +209,10 @@ gsettings_apply_kde_values () {
     fi
 
     if ${dry_run}; then
-        echo "read settings from KDE for Gtk:"
+        echo "$(eval_gettext "read settings from KDE for Gtk:")"
         print_results
     else
-        echo "applying KDE settings to GTK:"
+        echo "$(eval_gettext "applying KDE settings to GTK:")"
         print_results
         apply_results ${root}
     fi

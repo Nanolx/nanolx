@@ -55,7 +55,7 @@ case "${1}" in
                             '
                         )
                         {
-                            echo -e "  • ${GREEN}${pkg}${RESET} (${CYAN}${VERSION}${RESET})"
+                            echo -e "$(eval_gettext "  • ${GREEN}${pkg}${RESET} (${CYAN}${VERSION}${RESET})")"
                             echo -e "    ${BLUE}↳${RESET} ${DESC}"
                             echo ""
                         } | tee >(ansifilter >> "${LOGTMP}")
@@ -77,10 +77,10 @@ case "${1}" in
     ;;
     clear )
         if [ -f "${LOGFILE}" ]; then
-            echo "removing history of newly added packages"
+            echo "$(eval_gettext "removing history of newly added packages")"
             rm "${LOGFILE}"
         else
-            echo "no history of newly added packages exists"
+            echo "$(eval_gettext "no history of newly added packages exists")"
         fi
     ;;
     show )

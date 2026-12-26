@@ -20,15 +20,14 @@ nvchecker standard data location is used:
 
 import argparse
 import gettext
-
-gettext.bindtextdomain("nanolx-utils", "/usr/share/locale")
-gettext.textdomain("nanolx-utils")
 import json
 import os
 import sys
 from datetime import datetime
 from pathlib import Path
 
+lang = gettext.translation('nanolx-utils', fallback=True)
+lang.install(names=['_'])
 
 def default_config_file() -> Path:
     xdg = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
@@ -72,7 +71,7 @@ def resolve_ver_files(config_file: Path):
         try:
             cfg = load_toml(config_file)
         except Exception as e:
-            print(f"nvlist: cannot parse {config_file}: {e}", file=sys.stderr)
+            print(_("nvlist: cannot parse %(file)s: %(err)s") % {"file": config_file, "err": e}, file=sys.stderr)
             sys.exit(2)
         c = cfg.get("__config__", {})
         if "newver" in c:
@@ -171,25 +170,25 @@ def derive_link(name, conf_entries, newver):
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="List new versions (like nvcmp) including the web link."
+        description=_("List new versions (like nvcmp) including the web link.")
     )
     parser.add_argument(
         "-c", "--file", metavar="FILE", type=Path, default=default_config_file(),
-        help=f"nvchecker configuration file [default: {default_config_file()}]",
+        help=_("nvchecker configuration file [default: %(default)s]") % {"default": default_config_file()},
     )
     parser.add_argument(
         "-j", "--json", action="store_true",
-        help="output a JSON array of {name, oldver, newver, url}",
+        help=_("output a JSON array of {name, oldver, newver, url}"),
     )
     parser.add_argument(
         "--last-update", action="store_true",
-        help="print the time of the last update (mtime of the newver file) "
-             "as 'last update: hour:minute:second day.month.year'",
+        help=_("print the time of the last update (mtime of the newver file) "
+             "as 'last update: hour:minute:second day.month.year'"),
     )
     parser.add_argument(
         "--color", choices=("auto", "always", "never"), default="auto",
-        help="colorize old version red, new version green, link yellow (default: auto, "
-             "only on a terminal and unless NO_COLOR is set)",
+        help=_("colorize old version red, new version green, link yellow (default: auto, "
+             "only on a terminal and unless NO_COLOR is set)"),
     )
     args = parser.parse_args()
 
@@ -209,9 +208,9 @@ def main() -> None:
         try:
             mtime = newver_path.stat().st_mtime
             stamp = datetime.fromtimestamp(mtime).strftime("%H:%M:%S %d.%m.%Y")
-            print(f"last update: {stamp}")
+            print(_("last update: %(stamp)s") % {"stamp": stamp})
         except FileNotFoundError:
-            print("last update: never (newver file does not exist)")
+            print(_("last update: never (newver file does not exist)"))
 
     oldvers = read_verfile(oldver_path) if oldver_path else {}
     newvers = read_verfile(newver_path)

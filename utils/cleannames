@@ -34,6 +34,10 @@ import argparse
 import os
 import sys
 from pathlib import Path
+import gettext
+
+lang = gettext.translation('nanolx-utils', fallback=True)
+lang.install(names=['_'])
 
 WINDOWS_INVALID = set('<>:"/\\|?*')
 RESERVED = ({"CON", "PRN", "AUX", "NUL"}

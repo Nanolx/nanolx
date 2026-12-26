@@ -67,23 +67,23 @@ case ${1} in
     ;;
 
     check )
-        echo "running Citrix Workspace system compatibility check"
+        echo "$(eval_gettext "running Citrix Workspace system compatibility check")"
         "${ICAROOT}/util/workspacecheck.sh" &>/dev/null
-        echo "see /tmp/logfile.txt for results"
+        echo "$(eval_gettext "see /tmp/logfile.txt for results")"
     ;;
 
     load-webkit )
         if check_modern_citrix; then
-            echo "Citrix tech preview 26.04.0+ works with webkit 4.1, no need to install 4.0"
+            echo "$(eval_gettext "Citrix tech preview 26.04.0+ works with webkit 4.1, no need to install 4.0")"
         else
-            echo "installing webkit bundled with citrix"
+            echo "$(eval_gettext "installing webkit bundled with citrix")"
             tar -xf "${citrix_webkit}" -C / --strip-components=1
         fi
     ;;
 
     unload-webkit )
         if [ -f /usr/lib/x86_64-linux-gnu/libwebkit2gtk-4.0.so.37.56.4 ]; then
-            echo "uninstalling webkit bundled with citrix"
+            echo "$(eval_gettext "uninstalling webkit bundled with citrix")"
             for dir in ${webkit_dirs[@]}; do
                 rm -rf "${dir}"
             done
@@ -91,15 +91,15 @@ case ${1} in
                 rm -f "${file}"
             done
         else
-            echo "Citrix webkit not installed, doing nothing"
+            echo "$(eval_gettext "Citrix webkit not installed, doing nothing")"
         fi
     ;;
 
     system-certs )
         if [ -L "${ICAROOT}/keystore/cacerts" ]; then
-            echo "already using system's ssl certificates for citrix"
+            echo "$(eval_gettext "already using system's ssl certificates for citrix")"
         else
-            echo "using system's ssl certificates for citrix"
+            echo "$(eval_gettext "using system's ssl certificates for citrix")"
             # remove previous _orig, this is required, if citrix was updated,
             # else mv will do nothing and thus we keep using citrix certs
             rm -rf "${ICAROOT}/keystore/cacerts_orig"
@@ -111,17 +111,17 @@ case ${1} in
 
     citrix-certs )
         if [ -L "${ICAROOT}/keystore/cacerts" ]; then
-            echo "using citrix' ssl certificates for citrix"
+            echo "$(eval_gettext "using citrix' ssl certificates for citrix")"
             rm "${ICAROOT}/keystore/cacerts"
             mv "${ICAROOT}/keystore/cacerts_orig" "${ICAROOT}/keystore/cacerts"
             "${ICAROOT}/util/ctx_rehash" >/dev/null
         else
-           echo "already using citrix' ssl certificates for citrix"
+           echo "$(eval_gettext "already using citrix' ssl certificates for citrix")"
         fi
     ;;
 
     disable-scdlog )
-        echo "disable citrix smartcard logging"
+        echo "$(eval_gettext "disable citrix smartcard logging")"
         # check which line contains <key>TracingEnabled</key>
         line=$(awk '/<key>TracingEnabled/ {print FNR}' \
                 "${ICAROOT}/config/AuthManConfig.xml")
@@ -131,7 +131,7 @@ case ${1} in
     ;;
 
     enable-scdlog )
-        echo "enable citrix smartcard logging"
+        echo "$(eval_gettext "enable citrix smartcard logging")"
         # check which line contains <key>TracingEnabled</key>
         line=$(awk '/<key>TracingEnabled/ {print FNR}' \
                 "${ICAROOT}/config/AuthManConfig.xml")
@@ -142,12 +142,12 @@ case ${1} in
 
     enable-padummy )
         if check_modern_citrix; then
-            echo "recent Citrix works with pipewire, nothing to do"
+            echo "$(eval_gettext "recent Citrix works with pipewire, nothing to do")"
         else
             if [ -f "/usr/bin/pulseaudio" ]; then
-                echo "pulseaudio is installed, doing nothing"
+                echo "$(eval_gettext "pulseaudio is installed, doing nothing")"
             else
-                echo "installing pulseaudio dummy"
+                echo "$(eval_gettext "installing pulseaudio dummy")"
                 ln -sf /usr/share/nanolx/pulseaudio-dummy /usr/bin/pulseaudio
                 chmod +x /usr/bin/pulseaudio
             fi
@@ -156,28 +156,28 @@ case ${1} in
 
     disable-padummy )
         if [ -L "/usr/bin/pulseaudio" ]; then
-            echo "removing pulseaudio dummy"
+            echo "$(eval_gettext "removing pulseaudio dummy")"
             rm /usr/bin/pulseaudio
         else
-            echo "pulseaudio dummy not in use, doing nothing"
+            echo "$(eval_gettext "pulseaudio dummy not in use, doing nothing")"
         fi
     ;;
 
     enable-teams )
-        echo "enabling teams optimizations"
+        echo "$(eval_gettext "enabling teams optimizations")"
         mkdir -p /var/.config/citrix/hdx_rtc_engine
         cp /usr/share/nanolx/citrix_hdx_config.json \
             /var/.config/citrix/hdx_rtc_engine/config.json
     ;;
 
     disable-teams )
-        echo "disabling teams optimizations"
+        echo "$(eval_gettext "disabling teams optimizations")"
         rm /var/.config/citrix/hdx_rtc_engine/config.json
     ;;
 
     restrict-local )
-        echo "restrict citrix remote access to local system"
-        echo "see https://return42.github.io/handsOn/citrix/index.html#konfiguration"
+        echo "$(eval_gettext "restrict citrix remote access to local system")"
+        echo "$(eval_gettext "see https://return42.github.io/handsOn/citrix/index.html#konfiguration")"
         sed -i \
             -e 's/CREnabled=.*/CREnabled=Off/' \
             -e 's/CDMAllowed=.*/CDMAllowed=Off/' \
@@ -185,13 +185,13 @@ case ${1} in
             -e 's/ClientManagement=.*/ClientManagement=Off/' \
             -e 's/ClientComm=.*/ClientComm=Off/' \
             "${ICAROOT}/config/wfclient.template"
-        echo "Note: you may want to copy ${ICAROOT}/config/wfclient.template to
-existing user's HOME/.ICAClient/wfclient.ini to force apply changes"
+        echo "$(eval_gettext "Note: you may want to copy ${ICAROOT}/config/wfclient.template to
+existing user's HOME/.ICAClient/wfclient.ini to force apply changes")"
     ;;
 
     allow-local )
-        echo "allow citrix remote access to local system"
-        echo "see https://return42.github.io/handsOn/citrix/index.html#konfiguration"
+        echo "$(eval_gettext "allow citrix remote access to local system")"
+        echo "$(eval_gettext "see https://return42.github.io/handsOn/citrix/index.html#konfiguration")"
         sed \
             -e 's/CREnabled=.*/CREnabled=On/' \
             -e 's/CDMAllowed=.*/CDMAllowed=On/' \
@@ -199,8 +199,8 @@ existing user's HOME/.ICAClient/wfclient.ini to force apply changes"
             -e 's/ClientManagement=.*/ClientManagement=On/' \
             -e 's/ClientComm=.*/ClientComm=On/' \
             -i "${ICAROOT}/config/wfclient.template"
-        echo "Note: you may want to copy ${ICAROOT}/config/wfclient.template to
-existing user's HOME/.ICAClient/wfclient.ini to force apply changes"
+        echo "$(eval_gettext "Note: you may want to copy ${ICAROOT}/config/wfclient.template to
+existing user's HOME/.ICAClient/wfclient.ini to force apply changes")"
     ;;
 
     zoom-smartvb-on )
@@ -215,20 +215,20 @@ existing user's HOME/.ICAClient/wfclient.ini to force apply changes"
         if grep -q "^SMARTVB" /etc/zoomvdi/ZoomMedia.ini; then
             sed -e 's/^SMARTVB=.*/SMARTVB=0/' -i /etc/zoomvdi/ZoomMedia.ini
         else
-            echo "Zoom smart virtual backgrounds not enabled"
+            echo "$(eval_gettext "Zoom smart virtual backgrounds not enabled")"
         fi
     ;;
 
     zoom-hwaccel-on )
         for zoomconf in /home/*/.config/zoomus.conf; do
-            echo "Enabling CefGpu in ${zoomconf}"
+            echo "$(eval_gettext "Enabling CefGpu in ${zoomconf}")"
             sed -e 's/^enableCefGpu=.*/enableCefGpu=true/' -i ${zoomconf}
         done
     ;;
 
     zoom-hwaccel-off )
         for zoomconf in /home/*/.config/zoomus.conf; do
-            echo "Disableing CefGpu in ${zoomconf}"
+            echo "$(eval_gettext "Disableing CefGpu in ${zoomconf}")"
             sed -e 's/^enableCefGpu=.*/enableCefGpu=false/' -i ${zoomconf}
         done
     ;;
@@ -236,119 +236,119 @@ existing user's HOME/.ICAClient/wfclient.ini to force apply changes"
     register-zoom )
         if ! grep -q "ZoomMedia.*On" ${ICAROOT}/config/module.ini; then
             if [ -f /var/lib/dpkg/info/zoomvdi-universal-plugin.postinst ]; then
-                echo "running zoomvdi-universal-plugin postinstall script"
+                echo "$(eval_gettext "running zoomvdi-universal-plugin postinstall script")"
                 /var/lib/dpkg/info/zoomvdi-universal-plugin.postinst
             else
-                echo "zoomvdi-universal-plugin ist not installed"
+                echo "$(eval_gettext "zoomvdi-universal-plugin ist not installed")"
             fi
         else
-            echo "ZoomMedia Plugin active, doing nothing"
+            echo "$(eval_gettext "ZoomMedia Plugin active, doing nothing")"
         fi
     ;;
 
     register-webex )
         if ! grep -q "CiscoTeamsVirtualChannel.*On" ${ICAROOT}/config/module.ini; then
             if [ -f /var/lib/dpkg/info/cisco-webex-vdi.postinst ]; then
-                echo "running cisco-webex-vdi postinstall script"
+                echo "$(eval_gettext "running cisco-webex-vdi postinstall script")"
                 /var/lib/dpkg/info/cisco-webex-vdi.postinst
             else
-                echo "cisco-webex-vdi ist not installed"
+                echo "$(eval_gettext "cisco-webex-vdi ist not installed")"
             fi
         else
-            echo "CiscoTeamsVirtualChannel Plugin active, doing nothing"
+            echo "$(eval_gettext "CiscoTeamsVirtualChannel Plugin active, doing nothing")"
         fi
     ;;
 
     status )
         echo "${scriptname} status report"
-        echo "citrix version:                   ${ICA_VER_P}"
+        echo "$(eval_gettext "citrix version:                   ${ICA_VER_P}")"
 
         if check_modern_citrix; then
-            echo "citrix channel:                   GCC 11 (linked against modern libraries)"
+            echo "$(eval_gettext "citrix channel:                   GCC 11 (linked against modern libraries)")"
         else
-            echo "citrix channel:                   GCC 8 (linked against legacy libraries)"
+            echo "$(eval_gettext "citrix channel:                   GCC 8 (linked against legacy libraries)")"
             if [ -f /usr/lib/x86_64-linux-gnu/libwebkit2gtk-4.0.so.37.56.4 ]; then
-                echo "citrix webkit2gtk-4.0 status:     installed"
+                echo "$(eval_gettext "citrix webkit2gtk-4.0 status:     installed")"
             else
-                echo "citrix webkit2gtk-4.0 status:     not installed"
+                echo "$(eval_gettext "citrix webkit2gtk-4.0 status:     not installed")"
             fi
         fi
 
         if [ -L "${ICAROOT}/keystore/cacerts" ]; then
-            echo "citrix certificate storage:       system certificates"
+            echo "$(eval_gettext "citrix certificate storage:       system certificates")"
         else
-            echo "citrix certificate storage:       citrix stock"
+            echo "$(eval_gettext "citrix certificate storage:       citrix stock")"
         fi
 
         if grep -q "Ceip=Enable|DisableHeartBeat=False" "${ICAROOT}/config/module.ini"; then
-            echo "citrix telemetry:                 enabled"
+            echo "$(eval_gettext "citrix telemetry:                 enabled")"
         else
-            echo "citrix telemetry:                 disabled"
+            echo "$(eval_gettext "citrix telemetry:                 disabled")"
         fi
 
         if grep -q "CREnabled=On|CDMAllowed=On|ClientPrinterQueue=On|ClientManagement=On|ClientComm=On" "${ICAROOT}/config/wfclient.template"; then
-            echo "citrix access to local machine:   allowed"
+            echo "$(eval_gettext "citrix access to local machine:   allowed")"
         else
-            echo "citrix access to local machine:   restricted"
+            echo "$(eval_gettext "citrix access to local machine:   restricted")"
         fi
 
         line=$(awk '/<key>TracingEnabled/ {print FNR}' \
                 "${ICAROOT}/config/AuthManConfig.xml")
         line=$((line+1))
         if sed -n "${line}p" "${ICAROOT}/config/AuthManConfig.xml" | grep -q true; then
-            echo "citrix scd logging:               enabled"
+            echo "$(eval_gettext "citrix scd logging:               enabled")"
         else
-            echo "citrix scd logging:               disabled"
+            echo "$(eval_gettext "citrix scd logging:               disabled")"
         fi
 
         if check_modern_citrix; then
-            echo "citrix pulseaduio compat hack:    not required"
+            echo "$(eval_gettext "citrix pulseaduio compat hack:    not required")"
         elif [ -L "/usr/bin/pulseaudio" ]; then
-            echo "citrix pulseaudio compat hack:    enabled"
+            echo "$(eval_gettext "citrix pulseaudio compat hack:    enabled")"
         else
-            echo "citrix pulseaudio compat hack:    disabled"
+            echo "$(eval_gettext "citrix pulseaudio compat hack:    disabled")"
         fi
 
         if ! grep -q "ZoomMedia.*On" ${ICAROOT}/config/module.ini; then
             if [ -f /var/lib/dpkg/info/zoomvdi-universal-plugin.postinst ]; then
-                echo "zoom vdi plugin:                  installed, not active"
+                echo "$(eval_gettext "zoom vdi plugin:                  installed, not active")"
             else
-                echo "zoom vdi plugin:                  not installed"
+                echo "$(eval_gettext "zoom vdi plugin:                  not installed")"
             fi
         else
-            echo "zoom vdi plugin:                  installed, active"
+            echo "$(eval_gettext "zoom vdi plugin:                  installed, active")"
         fi
 
         if grep -q "SMARTVB=1" /etc/zoomvdi/ZoomMedia.ini; then
-            echo "zoom smart virtual backgrounds:   enabled"
+            echo "$(eval_gettext "zoom smart virtual backgrounds:   enabled")"
         else
-            echo "zoom smart virtual backgrounds:   disabled"
+            echo "$(eval_gettext "zoom smart virtual backgrounds:   disabled")"
         fi
 
-        echo "zoom hardware acceleration (experimental, per user):"
+        echo "$(eval_gettext "zoom hardware acceleration (experimental, per user):")"
         for zoomconf in /home/*/.config/zoomus.conf; do
             username=$(basename "$(dirname "$(dirname "$zoomconf")")")
             if grep -q "enableCefGpu.*true" ${zoomconf}; then
-                echo "  for user ${username}:                 enabled"
+                echo "$(eval_gettext "  for user ${username}:                 enabled")"
             else
-                echo "  for user ${username}:                 disabled"
+                echo "$(eval_gettext "  for user ${username}:                 disabled")"
             fi
         done
 
          if ! grep -q "CiscoTeamsVirtualChannel.*On" ${ICAROOT}/config/module.ini; then
             if [ -f /var/lib/dpkg/info/cisco-webex-vdi.postinst ]; then
-                echo "webex vdi plugin:                 installed, not active"
+                echo "$(eval_gettext "webex vdi plugin:                 installed, not active")"
             else
-                echo "webex vdi plugin:                 not installed"
+                echo "$(eval_gettext "webex vdi plugin:                 not installed")"
             fi
         else
-            echo "webex vdi plugin:                 installed, active"
+            echo "$(eval_gettext "webex vdi plugin:                 installed, active")"
         fi
 
         if [ -e /var/.config/citrix/hdx_rtc_engine/config.json ]; then
-            echo "teams vdi:                        installed, active"
+            echo "$(eval_gettext "teams vdi:                        installed, active")"
         else
-            echo "teams vdi:                        installed, inactive"
+            echo "$(eval_gettext "teams vdi:                        installed, inactive")"
         fi
     ;;
 

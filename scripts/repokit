@@ -38,14 +38,14 @@ if [[ -f "${config_file}" ]]; then
 elif [[ -f "${legacy_config_file}" ]]; then
         mkdir -p "${config_dir}"
         mv "${legacy_config_file}" "${config_file}"
-        echo "moved legacy configuration ${legacy_config_file} to ${config_file}"
+        echo "$(eval_gettext "moved legacy configuration ${legacy_config_file} to ${config_file}")"
         source "${config_file}"
 else    error "no ${config_file} exists (see /usr/share/nanolx/${scriptname}.conf for example)"
 fi
 
 debhelper_prepare () {
     if [[ -d "${PWD}/debian" ]]; then
-        error "debian packaging scripts already exist in ${PWD}\nyou may want to use ${scriptname} release instead."
+        error "$(eval_gettext "debian packaging scripts already exist in ${PWD}\nyou may want to use ${scriptname} release instead.")"
     fi
 
     get_package_name_and_ver "$(basename "${PWD}")" package version
@@ -80,10 +80,10 @@ get_package_name_and_ver () {
     fi
 
     if [[ -z "${xpackage}" ]]; then
-        error "could not determine package name, stop."
+        error "$(eval_gettext "could not determine package name, stop.")"
     fi
     if [[ -z "${xversion}" ]]; then
-        error "could not determine package version, stop."
+        error "$(eval_gettext "could not determine package version, stop.")"
     fi
 }
 
@@ -91,7 +91,7 @@ debhelper_get_scripts () {
     get_package_name_and_ver "$(basename "${PWD}")" package version
 
     if [[ ! -d "${REPOKIT_BUILD_SCRIPTS}/${package}" ]]; then
-        error "no packaging scripts for ${package} found"
+        error "$(eval_gettext "no packaging scripts for ${package} found")"
     fi
 
     [[ -d "${PWD}/debian" ]] && rm -rf "${PWD}/debian"
@@ -104,7 +104,7 @@ debhelper_get_scripts () {
 
 debhelper_add_release () {
     if [[ ! -d "${PWD}/debian" ]]; then
-        error "No debian packagings scripts in ${PWD}, stop."
+        error "$(eval_gettext "No debian packagings scripts in ${PWD}, stop.")"
     fi
 
     local revision=1
@@ -141,7 +141,7 @@ debhelper_add_release () {
 
 debhelper_put_scripts () {
     if [[ ! -d "${PWD}/debian" ]]; then
-        error "No debian packagings scripts in ${PWD}, stop."
+        error "$(eval_gettext "No debian packagings scripts in ${PWD}, stop.")"
     fi
 
     get_package_name_and_ver "$(basename "${PWD}")" package version
@@ -224,19 +224,19 @@ ftp_trust_cert_interactive () {
     cert=$(ftp_get_cert) || error "could not retrieve certificate from ${REPOKIT_FTP_SRV}"
     info=$(ftp_get_cert_info) || error "could not retrieve certificate info from ${REPOKIT_FTP_SRV}"
 
-    echo "FTP server certificate for ${REPOKIT_FTP_SRV}:"
+    echo "$(eval_gettext "FTP server certificate for ${REPOKIT_FTP_SRV}:")"
     echo "${info}"
     echo ""
-    read -rp "Trust this certificate for future connections (stored per-user in ${cert_file})? [y/N] " answer
+    read -rp "$(eval_gettext "Trust this certificate for future connections (stored per-user in ${cert_file})? [y/N] ")" answer
     if [[ "${answer}" =~ ^[Yy]$ ]]; then
         local fp_line
         fp_line=$(printf '%s\n' "${info}" | grep -i 'fingerprint') || error "could not extract certificate fingerprint"
         printf '%s\n' "${cert}" > "${cert_file}"
         printf '%s\n' "${fp_line}" > "${cert_file}.sha256"
         ftp_build_ca_bundle "${bundle}"
-        echo "certificate saved and trusted: ${cert_file}"
+        echo "$(eval_gettext "certificate saved and trusted: ${cert_file}")"
     else
-        error "certificate not trusted, aborting ftp push"
+        error "$(eval_gettext "certificate not trusted, aborting ftp push")"
     fi
 }
 
@@ -249,13 +249,13 @@ ftp_verify_cert () {
     current_fp=$(ftp_get_cert_info | grep -i 'fingerprint' || true)
 
     if [[ -z "${current_fp}" ]]; then
-        error "could not retrieve certificate fingerprint from ${REPOKIT_FTP_SRV}"
+        error "$(eval_gettext "could not retrieve certificate fingerprint from ${REPOKIT_FTP_SRV}")"
     fi
 
     if [[ "${stored_fp}" != "${current_fp}" ]]; then
-        echo "WARNING: certificate fingerprint for ${REPOKIT_FTP_SRV} changed!"
-        echo "stored:  ${stored_fp}"
-        echo "current: ${current_fp}"
+        echo "$(eval_gettext "WARNING: certificate fingerprint for ${REPOKIT_FTP_SRV} changed!")"
+        echo "$(eval_gettext "stored:  ${stored_fp}")"
+        echo "$(eval_gettext "current: ${current_fp}")"
         ftp_trust_cert_interactive "${bundle}"
     fi
 }
@@ -267,13 +267,13 @@ ftp_push () {
     if [[ ! -f "${pw_file}" && -f "${legacy_pw_file}" ]]; then
         mkdir -p "${config_dir}"
         mv "${legacy_pw_file}" "${pw_file}"
-        echo "moved legacy password file ${legacy_pw_file} to ${pw_file}"
+        echo "$(eval_gettext "moved legacy password file ${legacy_pw_file} to ${pw_file}")"
     fi
 
     if [[ -f "${pw_file}" ]]; then
         REPOKIT_FTP_PW=$(gpg --decrypt "${pw_file}") || REPOKIT_FTP_PW=""
     else
-        error "No GPG encrypted password file (${pw_file}) found"
+        error "$(eval_gettext "No GPG encrypted password file (${pw_file}) found")"
     fi
 
     local ca_bundle="${REPOKIT_FTP_CA_FILE:-${ftp_cert_dir}/ca-bundle.crt}"
@@ -290,24 +290,24 @@ ftp_push () {
         false|False|FALSE|no|No|NO|0) check_hostname="no" ;;
     esac
     if [[ "${check_hostname}" == "no" ]]; then
-        echo "WARNING: FTP hostname check disabled (REPOKIT_FTP_CHECK_HOSTNAME=false); relying on CA verification + pinned certificate fingerprint only"
+        echo "$(eval_gettext "WARNING: FTP hostname check disabled (REPOKIT_FTP_CHECK_HOSTNAME=false); relying on CA verification + pinned certificate fingerprint only")"
     fi
 
     {
-        echo "set ssl:verify-certificate yes"
-        echo "set ssl:ca-file ${ca_bundle}"
-        echo "set ssl:check-hostname ${check_hostname}"
-        echo "open ftp://${REPOKIT_FTP_USR}:${REPOKIT_FTP_PW}@${REPOKIT_FTP_SRV}"
+        echo "$(eval_gettext "set ssl:verify-certificate yes")"
+        echo "$(eval_gettext "set ssl:ca-file ${ca_bundle}")"
+        echo "$(eval_gettext "set ssl:check-hostname ${check_hostname}")"
+        echo "$(eval_gettext "open ftp://${REPOKIT_FTP_USR}:${REPOKIT_FTP_PW}@${REPOKIT_FTP_SRV}")"
         for dir in pool dists logs; do
-            echo "mirror -R -L --delete ${REPOKIT_PATH}/${dir}/ /${REPOKIT_FTP_DIR}/${dir}/"
+            echo "$(eval_gettext "mirror -R -L --delete ${REPOKIT_PATH}/${dir}/ /${REPOKIT_FTP_DIR}/${dir}/")"
         done
     } | lftp
 }
 
 user_add_subids () {
     if ! grep -q "${USER}" /etc/subuid; then
-        echo "user ${USER} doesn't have sub UIDs/sub GIDs, adding"
-        echo "(sudo may ask for password)"
+        echo "$(eval_gettext "user ${USER} doesn't have sub UIDs/sub GIDs, adding")"
+        echo "$(eval_gettext "(sudo may ask for password)")"
         MAX_ID=$(awk -F: '{print $2}' /etc/subuid 2>/dev/null | sort -n | tail -n 1 || true)
         START_ID=$(( ${MAX_ID:-100000} + 65536 ))
         END_ID=$(( START_ID + 65535 ))
@@ -332,9 +332,9 @@ sbuild_bootstrap () {
          https://deb.debian.org/debian
 
     if [ ! -f "${HOME}/.config/sbuild/config.pl" ]; then
-        echo "no sbuild configuration file at ${HOME}/.config/sbuild/config.pl found
+        echo "$(eval_gettext "no sbuild configuration file at ${HOME}/.config/sbuild/config.pl found
 see /usr/share/nanolx/config.pl for example file and
-https://wiki.debian.org/sbuild#Setup for more information"
+https://wiki.debian.org/sbuild#Setup for more information")"
     fi
 }
 
