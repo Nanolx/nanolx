@@ -1,22 +1,26 @@
 nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
 
   * New upstream release
+    [general]
+      - make script changes by Mistral
+        code review:
+          - enable `set -euo pipefail`
+          - build generated files in a temporary directory instead of polluting
+            the source tree
+          - create destination directories in install(), so standalone targets
+            (./make utils, ./make scripts, ...) work without a prior ./make install
+          - record every installed file in <prefix>/share/nanolx/installed-files
+          - new `./make uninstall` target removes exactly the recorded files and
+            prunes empty directories
+        - new utility cleannames (private shell script, reviewed and ported to Python by Mistral)
+          - cleans up file or directory names for Windows compatibility
+          - cleans up file for directory names when those aren't correct UTF-8
+            - e.g.: japanese filenames get scrambled by some unpacking tools
+        - imported from BashStyle-NG:
+          - infrastructure for handling translations for scripts and utils
 
     [nanolx-base]
       - bundle the correct bashstyle-ng_vendor.ini configuration
-      - make script (code review by Mistral)
-        - enable `set -euo pipefail`
-        - build generated files in a temporary directory instead of polluting
-          the source tree
-        - create destination directories in install(), so standalone targets
-          (./make utils, ./make scripts, ...) work without a prior ./make install
-        - record every installed file in <prefix>/share/nanolx/installed-files
-        - new `./make uninstall` target removes exactly the recorded files and
-          prunes empty directories
-      - new utility cleannames (private shell script, reviewed and ported to Python by Mistral)
-        - cleans up file or directory names for Windows compatibility
-        - cleans up file for directory names when those aren't correct UTF-8
-          - e.g.: japanese filenames get scrambled by some unpacking tools
       - utilities imported from BashStyle-NG (version 11.6):
         - basefile      variant of basename for files
         - batchrename   batch rename files in NAME-NNN.SUFFIX scheme, with additional options

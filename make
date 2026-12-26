@@ -20,6 +20,10 @@ else
 fi
 codename=Solstice
 
+APP_LANGUAGES="de"
+LOCALEDIR="${PREFIX}/share/locale"
+I18N_DOMAINS=(nanolx-utils nanolx-scripts)
+
 dirs=(/etc/dracut.conf.d/
  /etc/fastfetch/
  /etc/kmscon/
@@ -231,6 +235,74 @@ install_release () {
     done
 }
 
+generate_pot () {
+    local -a util_sources=()
+    local util
+    mkdir -p "${CWD}/i18n"
+
+    # nvlist is python and extracted separately (not at all, currently)
+    for util in "${CWD}/utils"/*; do
+        [[ "$(basename "${util}")" == "nvlist" ]] && continue
+        util_sources+=("${util}")
+    done
+
+    xgettext -o "${CWD}/i18n/nanolx-utils.pot" -L shell --from-code=utf-8 "${util_sources[@]}" 2>/dev/null \
+        || { echo "xgettext failed for utils (is gettext installed?)" >&2; exit 1; }
+    xgettext -o "${CWD}/i18n/nanolx-scripts.pot" -L shell --from-code=utf-8 "${CWD}"/scripts/* 2>/dev/null \
+        || { echo "xgettext failed for scripts (is gettext installed?)" >&2; exit 1; }
+}
+
+update_po () {
+    local lang domain
+    if [[ ! -f ${CWD}/i18n/nanolx-utils.pot || ! -f ${CWD}/i18n/nanolx-scripts.pot ]]; then
+        echo "run './make pot' first!" >&2
+        exit 1
+    fi
+    for lang in ${APP_LANGUAGES}; do
+        mkdir -p "${CWD}/i18n/${lang}"
+        for domain in "${I18N_DOMAINS[@]}"; do
+            if [[ -f ${CWD}/i18n/${lang}/${domain}.po ]]; then
+                msgmerge -q -o "${CWD}/i18n/${lang}/${domain}.po" \
+                    "${CWD}/i18n/${lang}/${domain}.po" "${CWD}/i18n/${domain}.pot" >/dev/null \
+                    || { echo "msgmerge failed for ${lang}/${domain}" >&2; exit 1; }
+            else
+                cp "${CWD}/i18n/${domain}.pot" "${CWD}/i18n/${lang}/${domain}.po"
+            fi
+        done
+    done
+}
+
+generate_mo () {
+    local lang domain
+    local domains=("$@")
+    (( ${#domains[@]} == 0 )) && domains=("${I18N_DOMAINS[@]}")
+    if ! command -v msgfmt >/dev/null; then
+        echo "warning: msgfmt not found (gettext not installed?), skipping translations" >&2
+        return 0
+    fi
+    for lang in ${APP_LANGUAGES}; do
+        mkdir -p "${WORKDIR}/${lang}"
+        for domain in "${domains[@]}"; do
+            msgfmt --output-file="${WORKDIR}/${lang}/${domain}.mo" \
+                "${CWD}/i18n/${lang}/${domain}.po" \
+                || { echo "msgfmt failed for ${lang}/${domain}" >&2; exit 1; }
+        done
+    done
+}
+
+install_i18n () {
+    local lang domain
+    local domains=("$@")
+    (( ${#domains[@]} == 0 )) && domains=("${I18N_DOMAINS[@]}")
+    generate_mo "${domains[@]}"
+    for lang in ${APP_LANGUAGES}; do
+        for domain in "${domains[@]}"; do
+            [[ -f "${WORKDIR}/${lang}/${domain}.mo" ]] || continue
+            install data "${WORKDIR}/${lang}/${domain}.mo" "${LOCALEDIR}/${lang}/LC_MESSAGES/"
+        done
+    done
+}
+
 uninstall () {
     if [ ! -f "${MANIFEST}" ]; then
         echo "no install manifest found at ${MANIFEST} - nothing to uninstall" >&2
@@ -264,6 +336,7 @@ case "${1}" in
         install_skel
         install_apt
         install_dist
+        install_i18n
         finalize_manifest
     ;;
     install-release)
@@ -280,11 +353,20 @@ case "${1}" in
     scripts)
         install_scripts
         install_scripts_conf
+        install_i18n nanolx-scripts
         finalize_manifest
     ;;
     utils)
         install_utils
+        install_i18n nanolx-utils
         finalize_manifest
+    ;;
+
+    pot)
+        generate_pot
+    ;;
+    po)
+        update_po
     ;;
     clean )
         # remove legacy generated files from older versions of this script
@@ -293,6 +375,7 @@ case "${1}" in
         rm -f "${CWD}/dist/issue.net"
         rm -f "${CWD}/dist/os-release"
         rm -f "${CWD}/dist/kcm-about-distrorc"
+        rm -f "${CWD}"/i18n/*/*.mo
     ;;
     * )
         echo "
@@ -306,6 +389,8 @@ usage:
 [./]make updateconf - only update system administration scripts configuration
 [./]make utils      - only install shell utilities (incl. manpages + completions)
 [./]make uninstall  - uninstall everything recorded in ${PREFIX}/share/nanolx/installed-files
+[./]make pot        - generate i18n/*.pot translation templates
+[./]make po         - update i18n/<lang>/*.po from the templates (run pot first)
 "
     ;;
 esac
