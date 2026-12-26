@@ -186,7 +186,7 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
 
 ## Utilities
 
-`Nanolx` includes a set of general shell utilities. Their manpages (`man <util>`) and bash completions are provided in the [mistral-shelf](https://github.com/Nanolx/mistral-shelf) repository under `nanolx/` and are installed by `./make utils` when present.
+`Nanolx` includes a set of general shell utilities, all ship their own manpage (man <scriptname>) and bash completion.
 
 **Note:** These have been part of `BashStyle-NG` until version 11.6, but moved to `Nanolx` as of version `BashStyle-NG` 11.7, respectively `Nanolx` 5.1.0.
 
