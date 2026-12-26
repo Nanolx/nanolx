@@ -14,9 +14,8 @@ export TEXTDOMAIN="nanolx-utils"
 
 case ${1} in
     -h | --help )
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
             -l "GNU GPL v3" -n "treefind" -s "$(eval_gettext "tree-ified variant of find")"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o "$(eval_gettext "none:|--")"
     ;;
 

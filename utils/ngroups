@@ -16,9 +16,8 @@ export TEXTDOMAIN="nanolx-utils"
 
 case ${1} in
     --help | -h)
-        nanolx-help -a "gniourf_gniourf" -e "" -h "http://www.commandlinefu.com/"\
+        nanolx-help\
                 -l "Public Domain" -n "ngroups" -s "$(eval_gettext "Show groups current or given user is not part of")"\
-                -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
                 -o "$(eval_gettext "user:|(optional) user to check (only if root)")"
     ;;
 

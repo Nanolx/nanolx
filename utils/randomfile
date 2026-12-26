@@ -62,9 +62,8 @@ _randomfunc() {
 }
 
 _randomfile_help () {
-    nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+    nanolx-help\
         -l "GNU GPL v3" -n "randomfile" -s $"run a command on a random file"\
-        -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
         -o $"command:|command to run for file"\
         -o $"--:|end of command"\
         -o $"files:|list of possible files"\

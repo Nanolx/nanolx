@@ -14,9 +14,8 @@ export TEXTDOMAIN="nanolx-utils"
 
 case ${1} in
     --help | -h | "")
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
                 -l "GNU GPL v3" -n "random" -s $"print random numbers or strings"\
-                -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
                 -o $"-s:length|print string containing all printable chars except space"\
                 -o $"-0:length|print random number of given length"\
                 -o $"-r:(lowest) highest|print random number in range lowest (or 0) and highest"\

@@ -33,8 +33,8 @@ find_empty () {
 
 case ${1} in
     --help | -h)
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
-            -l "GNU GPL v3" -n "empty" -s "$(eval_gettext "find empty files")" -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
+        nanolx-help\
+            -l "GNU GPL v3" -n "empty" -s "$(eval_gettext "find empty files")"\
             -o "$(eval_gettext "type:[f] [d]|(optional) find [f]iles or [d]irectories only")"\
             -o "$(eval_gettext "directory:|(optional) find empty files in directory (or current)")"
     ;;

@@ -16,9 +16,8 @@ export TEXTDOMAIN="nanolx-utils"
 
 case ${1} in
     --help | -h | "")
-        nanolx-help -a "downdiagonal" -e "" -h "http://www.commandlinefu.com/"\
+        nanolx-help\
             -l "Public Domain" -n "map" -s "$(eval_gettext "run a command on given files or directories")"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o "$(eval_gettext "command:|command to map")"\
             -o "$(eval_gettext " -- :|end of command")"\
             -o "$(eval_gettext "files:|list of files or directories")"

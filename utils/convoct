@@ -29,9 +29,8 @@ octal $2 = ascii    $(convoct asc "${2}")"
     ;;
 
     *)
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
             -l "GNU GPL v3" -n "convoct" -s "$(eval_gettext "convert octal to other numerical equivalents")"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o "$(eval_gettext "asc:|convert octal to ascii equivalent")"\
             -o "$(eval_gettext "b32:|convert octal to base32 equivalent")"\
             -o "$(eval_gettext "b64:|convert octal to base64 equivalent")"\

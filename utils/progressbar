@@ -169,9 +169,8 @@ case ${1} in
     ;;
 
     * )
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
                 -l "GNU GPL v3" -n "progressbar" -s "$(eval_gettext "display a progressbar while given PID is running")"\
-                -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
                 -o "$(eval_gettext "type:bar spin spinner spanner working|visual appearance of progressbar")"\
                 -o "$(eval_gettext "pid:|process id")"
     ;;

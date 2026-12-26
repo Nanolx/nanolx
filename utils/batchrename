@@ -79,10 +79,9 @@ rename_files () {
 }
 
 _help () {
-    nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" \
-        -h "https://www.nanolx.org/" -l "GNU GPL v3" -n "batchrename" \
+    nanolx-help \
+ -l "GNU GPL v3" -n "batchrename" \
         -s "$(eval_gettext "batch rename files in NAME-NNN.SUFFIX scheme")"\
-        -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
         -o "$(eval_gettext "v:|verbose output")"\
         -o "$(eval_gettext "r:|reverse filename to NNN-NAME.SUFFIX scheme")"\
         -o "$(eval_gettext "sort:MODE|sort files by MODE, which is one of")"\

@@ -16,9 +16,8 @@ check P xmlindent xmlpager || exit 1
 
 case ${1} in
     -h | --help | "" )
-        nanolx-help -a "hackerb9" -e "" -h "http://www.commandlinefu.com/"\
+        nanolx-help\
             -l "GNU GPL v3" -n "xmlpager" -s "$(eval_gettext "pager for xml files with highlighted text")"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o "$(eval_gettext "file:|xml file to read")"
     ;;
 

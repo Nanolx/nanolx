@@ -326,9 +326,8 @@ case ${1} in
     ;;
 
     *)
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
             -l "GNU GPL v3" -n "gitkit" -s "$(eval_gettext "various companion functions for Git")"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o "$(eval_gettext "action:|print the current action in a Git repo")"\
             -o "$(eval_gettext "branch:|print the current branch in a Git repo")"\
             -o "$(eval_gettext "bz2:|create bz2 archive from a Git repo")"\

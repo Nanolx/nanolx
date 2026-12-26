@@ -240,9 +240,8 @@ case ${1} in
         ;;
 
     *)
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
             -l "GNU GPL v3" -n "systemkit" -s "$(eval_gettext "show various system information")"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o "$(eval_gettext "battery:|show battery load state using acpi")"\
             -o "$(eval_gettext "cpuload:|show cpu load")"\
             -o "$(eval_gettext "externalip:ipv4/ipv6|show your PCs external ip (default is ipv4)")"\

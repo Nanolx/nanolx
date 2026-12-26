@@ -135,9 +135,8 @@ case ${1} in
     m)  check P "dig" "'check m'" && is_mail "${2}" ;;
 
     *)
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
                 -l "GNU GPL v3" -n "check" -s "$(eval_gettext "additional test functions")"\
-                -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
                 -o "$(eval_gettext "n:4 [4[,.]4]|check if arg is any number")"\
                 -o "$(eval_gettext "i:4|check if arg is integer")"\
                 -o "$(eval_gettext "f:4[,.]4|check if arg is float")"\

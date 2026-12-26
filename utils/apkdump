@@ -35,9 +35,8 @@ case ${opt} in
     ;;
 
     *)
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
             -l "GNU GPL v3" -n "apkdump" -s "$(eval_gettext "grab apk infos using aapt")" \
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o "$(eval_gettext "name:apk|get package name of apk")"\
             -o "$(eval_gettext "version:apk|get human-readable version of apk")"\
             -o "$(eval_gettext "versioncode:apk|get version code of apk")"\

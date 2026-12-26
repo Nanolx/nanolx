@@ -29,9 +29,8 @@ ascii $2 = base64   $(convasc b64 "${2}")"
     ;;
 
     *)
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
             -l "GNU GPL v3" -n "convasc" -s "$(eval_gettext "convert ascii char to numerical equivalents")"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o "$(eval_gettext "bin:|convert ascii to binary equivalent")"\
             -o "$(eval_gettext "b32:|convert ascii to base32 equivalent")"\
             -o "$(eval_gettext "b64:|convert ascii to base64 equivalent")"\

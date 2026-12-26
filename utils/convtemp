@@ -38,9 +38,8 @@ case ${1} in
     ;;
 
     *)
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
             -l "GNU GPL v3" -n "convtemp" -s "$(eval_gettext "convert between °C, °F and °K")"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o "$(eval_gettext "cf:number|convert °C to °F")"\
             -o "$(eval_gettext "ck:number|convert °C to °K")"\
             -o "$(eval_gettext "fc:number|convert °F to °C")"\

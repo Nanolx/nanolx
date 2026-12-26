@@ -33,9 +33,8 @@ case "${opt}" in
     ;;
 
     "" | * )
-        nanolx-help -a "Christopher Roy Bratusek" -e "nano@jpberlin.de" -h "https://www.nanolx.org/"\
+        nanolx-help\
             -l "GNU GPL v3" -n "camelcase" -s $"camelcase transform string"\
-            -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
             -o $"-w:test_string-a b|uppercase string elements (Test String A B)"\
             -o $"-c:test_string-a b|camelcase string (TestStringAB)"
     ;;

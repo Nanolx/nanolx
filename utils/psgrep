@@ -14,9 +14,8 @@ export TEXTDOMAIN="nanolx-utils"
 
 case ${1} in
     --help | -h | "")
-        nanolx-help -a "flatcap" -e "" -h "http://www.commandlinefu.com/"\
+        nanolx-help\
                 -l "Public Domain" -n "psgrep" -s "$(eval_gettext "find process by name")"\
-                -v "${BSNG_VERSION}" -y "${BSNG_YEAR}"\
                 -o "$(eval_gettext "name:|find process by name")"
     ;;
 
