@@ -12,15 +12,16 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
           - record every installed file in <prefix>/share/nanolx/installed-files
           - new `./make uninstall` target removes exactly the recorded files and
             prunes empty directories
-        - new utility cleannames (private shell script, reviewed and ported to Python by Mistral)
-          - cleans up file or directory names for Windows compatibility
-          - cleans up file for directory names when those aren't correct UTF-8
-            - e.g.: japanese filenames get scrambled by some unpacking tools
         - imported from BashStyle-NG:
           - infrastructure for handling translations for scripts and utils
+      - made all scripts not imported from BashStyle-NG translatable, aswell
 
     [nanolx-base]
       - bundle the correct bashstyle-ng_vendor.ini configuration
+      - new utility cleannames (private shell script, reviewed and ported to Python by Mistral)
+        - cleans up file or directory names for Windows compatibility
+        - cleans up file for directory names when those aren't correct UTF-8
+          - e.g.: japanese filenames get scrambled by some unpacking tools
       - utilities imported from BashStyle-NG (version 11.6):
         - basefile      variant of basename for files
         - batchrename   batch rename files in NAME-NNN.SUFFIX scheme, with additional options
