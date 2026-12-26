@@ -19,6 +19,10 @@ nvchecker standard data location is used:
 """
 
 import argparse
+import gettext
+
+gettext.bindtextdomain("nanolx-utils", "/usr/share/locale")
+gettext.textdomain("nanolx-utils")
 import json
 import os
 import sys

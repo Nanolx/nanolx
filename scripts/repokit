@@ -1,4 +1,7 @@
 #!/bin/bash
+
+. gettext.sh
+export TEXTDOMAIN="nanolx-scripts"
 #
 # © 2015 - 2026 Christopher Roy Bratušek <nano@jpberlin.de>
 #

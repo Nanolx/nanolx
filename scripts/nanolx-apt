@@ -1,5 +1,8 @@
 #!/bin/bash
 
+. gettext.sh
+export TEXTDOMAIN="nanolx-scripts"
+
 version="3.1.1"
 reldate="2026/10/13"
 

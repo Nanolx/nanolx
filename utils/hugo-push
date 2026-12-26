@@ -11,6 +11,9 @@
 
 set -euo pipefail
 
+. gettext.sh
+export TEXTDOMAIN="nanolx-utils"
+
 version="0.1.0"
 reldate="2026/12/26"
 
