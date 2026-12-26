@@ -1,7 +1,7 @@
 #!/bin/bash
 #########################################################
 #                                                       #
-# This is BashStyle-NG                                  #
+# This is Nanolx                                        #
 #                                                       #
 # Licensed under GNU GENERAL PUBLIC LICENSE v3          #
 #                                                       #
@@ -11,24 +11,6 @@
 
 . gettext.sh
 export TEXTDOMAIN="nanolx-utils"
-
-gitkit_ssh_add () {
-    if check bt "$(bashstyle --ini-get git_ssh_remember)"; then
-       eval git_ssh_keyfile="$(bashstyle --ini-get git_ssh_keyfile)"
-       if [[ "${git_ssh_keyfile,,}" != yubi* ]]; then
-            if check P "ssh-add" "remembering SSH password"; then
-
-                local git_ssh_timeout="$(bashstyle --ini-get git_ssh_timeout)"
-                local ssh_add_keys="$(ssh-add -l | gawk '{print $3}')"
-
-                if [[ "${ssh_add_keys}" != *${git_ssh_keyfile}* ]]; then
-                    echo -e "$(eval_gettext "\n${egreen}[0] ssh-add ${git_ssh_keyfile}\n")"
-                    ssh-add -t "${git_ssh_timeout}" "${git_ssh_keyfile}"
-                fi
-            fi
-        fi
-    fi
-}
 
 is_gitrepo () {
     git rev-parse 2>/dev/null \
@@ -230,8 +212,6 @@ case ${1} in
     ;;
 
     push)
-        gitkit_ssh_add
-
         echo -e "$(eval_gettext "\n${eblue}[1] push to upstream\n")"
         git push
 
@@ -255,8 +235,6 @@ case ${1} in
         if [ -n "$(git tag -l "${tag}")" ]; then
             echo "$(eval_gettext "tag ${tag} already exists!")"
         else
-            gitkit_ssh_add
-
             echo -e "$(eval_gettext "\n${eblue}[1] create local tag ${tag}\n")"
             git tag -a "${@}" || exit 1
 
@@ -272,8 +250,6 @@ case ${1} in
         if [ -z "$(git tag -l "${1}")" ]; then
             echo "$(eval_gettext "tag ${tag} does not exist!")"
         else
-            gitkit_ssh_add
-
             echo -e "$(eval_gettext "\n${eblue}[1] remove local tag ${tag}\n")"
             git tag -d "${1}" || exit 1
 
