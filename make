@@ -236,18 +236,25 @@ install_release () {
 }
 
 generate_pot () {
-    local -a util_sources=()
+    local -a util_sources=() py_sources=()
     local util
     mkdir -p "${CWD}/i18n"
 
-    # nvlist is python and extracted separately (not at all, currently)
+    # python utils (nvlist, cleannames) are extracted with the python parser below
     for util in "${CWD}/utils"/*; do
-        [[ "$(basename "${util}")" == "nvlist" ]] && continue
-        util_sources+=("${util}")
+        case "$(basename "${util}")" in
+            nvlist|cleannames) py_sources+=("${util}") ;;
+            *)                util_sources+=("${util}") ;;
+        esac
     done
 
     xgettext -o "${CWD}/i18n/nanolx-utils.pot" -L shell --from-code=utf-8 "${util_sources[@]}" 2>/dev/null \
         || { echo "xgettext failed for utils (is gettext installed?)" >&2; exit 1; }
+    if (( ${#py_sources[@]} > 0 )); then
+        xgettext -L python --from-code=utf-8 --keyword=_ --join-existing \
+            -o "${CWD}/i18n/nanolx-utils.pot" "${py_sources[@]}" 2>/dev/null \
+            || { echo "xgettext failed for python utils (is gettext installed?)" >&2; exit 1; }
+    fi
     xgettext -o "${CWD}/i18n/nanolx-scripts.pot" -L shell --from-code=utf-8 "${CWD}"/scripts/* 2>/dev/null \
         || { echo "xgettext failed for scripts (is gettext installed?)" >&2; exit 1; }
 }
