@@ -1,0 +1,2 @@
+# bash completion for nanolx-help
+complete -W "-n -s -o -l -a -e -h -v -y" nanolx-help

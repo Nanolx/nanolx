@@ -1,0 +1,2 @@
+# bash completion for radical
+complete -W "-h --help" radical

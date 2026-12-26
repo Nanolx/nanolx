@@ -1,0 +1,84 @@
+.TH SYSTEMKIT 1 "2026-12-26" "systemkit" "User Commands"
+.SH NAME
+systemkit \- show various system information
+.SH SYNOPSIS
+.B systemkit
+\fICOMMAND\fR [\fIARGS\fR...]
+.SH DESCRIPTION
+.B systemkit
+prints various system information. All RAM values are in MB, percentages
+where noted.
+.SH COMMANDS
+.TP
+.B battery
+show battery load state using acpi (requires acpi)
+.TP
+.B cpuload
+show current cpu load in percent
+.TP
+.BR externalip " [ipv4|ipv6]"
+show the external IP (default ipv4, requires curl)
+.TP
+.BR internalip " [ipv4|ipv6] [interface]"
+show the internal IP of an interface (default route interface if omitted)
+.TP
+.B usedram " / " B freeram " / " B totalram
+used / free / total RAM
+.TP
+.B usedram% " / " B freeram%
+used / free RAM in percent
+.TP
+.BR dirsize " [directory]"
+size of all items in a directory (or pwd)
+.TP
+.BR usedspace " / " B freespace " / " B totalspace " " \fIMOUNT\fR
+used / free / total space on a mountpoint
+.TP
+.BR usedspace% " / " B freespace% " " \fIMOUNT\fR
+used / free space on a mountpoint in percent
+.TP
+.B cpu
+show cpu model and MHz
+.TP
+.B kernel
+show kernel release, version and machine
+.TP
+.B partitions
+show mounted partitions (device, type, mount, used, free, total)
+.TP
+.B pci
+show PCI device information (requires lspci)
+.TP
+.B usb
+show USB device information (requires lsusb)
+.TP
+.B bios
+show SMBIOS/DMI info (root or via sudo, requires dmidecode)
+.TP
+.BR load1 " / " load5 " / " load15
+show load average for 1 / 5 / 15 minutes
+.TP
+.B tty
+show current TTY device node
+.TP
+.B uptime
+show uptime in days/hours/minutes/seconds format
+.TP
+.B processes
+show number of running processes
+.TP
+.BR cof " / " cod " / " coi " [directory]"
+count all files / directories / items in a directory (or pwd)
+.TP
+.BR cvf " / " cvd " / " cvi " [directory]"
+count visible (non-hidden) files / directories / items
+.TP
+.BR chf " / " chd " / " chi " [directory]"
+count hidden files / directories / items
+.SH EXAMPLES
+.TP
+.B systemkit cpuload
+.TP
+.B systemkit usedram%
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

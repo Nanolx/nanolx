@@ -1,0 +1,35 @@
+.TH BASEFILE 1 "2026-12-26" "basefile" "User Commands"
+.SH NAME
+basefile \- variant of basename for files
+.SH SYNOPSIS
+.B basefile
+{\fBext\fR|\fBname\fR|\fBnoext\fR|\fBpath\fR} \fIFILE\fR
+.SH DESCRIPTION
+.B basefile
+prints parts of a file path, similar to
+.BR basename (1),
+but can also extract the extension or strip it.
+.SH OPTIONS
+.TP
+.BR ext ", " e
+output extension of file
+.TP
+.BR name ", " n
+output filename without path
+.TP
+.BR noext ", " N
+output filename without path and extension
+.TP
+.BR path ", " p
+output path of file
+.SH EXAMPLES
+.TP
+.B basefile ext /home/user/archive.tar.gz
+Prints "gz".
+.TP
+.B basefile noext /home/user/archive.tar.gz
+Prints "archive.tar".
+.SH SEE ALSO
+.BR basename (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

@@ -1,0 +1,2 @@
+# bash completion for sufffix
+complete -W "-v --verbose -h --help" -o filenames sufffix

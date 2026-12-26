@@ -1,0 +1,23 @@
+.TH CAMELCASE 1 "2026-12-26" "camelcase" "User Commands"
+.SH NAME
+camelcase \- camelcase transform string
+.SH SYNOPSIS
+.B camelcase
+{\fB\-w\fR|\fB\-c\fR} \fISTRING\fR...
+.SH DESCRIPTION
+.B camelcase
+transforms the given string(s) to upper-case words or camelCase.
+Input is lower-cased first.
+.SH OPTIONS
+.TP
+.BR \-w ", " \-W
+uppercase string elements (e.g. "test string" -> "Test String")
+.TP
+.BR \-c ", " \-C
+camelcase string (e.g. "test string" -> "TestString")
+.SH EXAMPLES
+.TP
+.B camelcase -c test_string-a b
+Prints "TestStringAB".
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

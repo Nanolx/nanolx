@@ -1,0 +1,24 @@
+.TH SUFFFIX 1 "2026-12-26" "sufffix" "User Commands"
+.SH NAME
+sufffix \- fix suffix for files (uses mimetype database)
+.SH SYNOPSIS
+.B sufffix
+[\fB\-v\fR|\fB\-\-verbose\fR] \fIFILE\fR...
+.SH DESCRIPTION
+.B sufffix
+renames each given file to the suffix matching its MIME type according to
+.IR /etc/mime.types .
+Files whose suffix already matches, files with unknown type and name clashes
+are skipped.
+.SH OPTIONS
+.TP
+.BR \-v ", " \-\-verbose
+verbose output
+.SH EXAMPLES
+.TP
+.B sufffix -v myfile.txt
+Renames myfile.txt if its detected type maps to a different suffix.
+.SH SEE ALSO
+.BR file (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

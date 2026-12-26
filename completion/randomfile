@@ -1,0 +1,2 @@
+# bash completion for randomfile
+complete -W "-z --zero -p --print -n --count -f --first -L --last -i --item -l --length -c --clear -- -h --help" -o filenames randomfile

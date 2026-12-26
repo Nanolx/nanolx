@@ -1,0 +1,18 @@
+.TH CRYPT 1 "2026-12-26" "crypt" "User Commands"
+.SH NAME
+crypt \- crypt input string by shift 13 (also known as Caesar's code)
+.SH SYNOPSIS
+.B crypt
+\fITEXT\fR...
+.SH DESCRIPTION
+.B crypt
+applies ROT13 to the given text. Since ROT13 is its own inverse, the same
+command encrypts and decrypts.
+.SH EXAMPLES
+.TP
+.B crypt "Hello World"
+Prints "Uryyb Jbeyq".
+.SH SEE ALSO
+.BR tr (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

@@ -1,0 +1,5 @@
+# bash completion for psgrep
+_psgrep() {
+    COMPREPLY=( $(compgen -W "$(ps ax -o comm= 2>/dev/null | sort -u) -h --help" -- "${COMP_WORDS[COMP_CWORD]}") )
+}
+complete -F _psgrep psgrep

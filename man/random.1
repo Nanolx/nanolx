@@ -1,0 +1,44 @@
+.TH RANDOM 1 "2026-12-26" "random" "User Commands"
+.SH NAME
+random \- print random numbers or strings
+.SH SYNOPSIS
+.B random
+{\fB\-s\fR|\fB\-0\fR|\fB\-a\fR|\fB\-l\fR|\fB\-u\fR|\fB\-x\fR|\fB\-a0\fR} [\fILENGTH\fR] | \fB\-r\fR [\fILOWEST\fR] \fIHIGHEST\fR
+.SH DESCRIPTION
+.B random
+prints random strings or numbers generated from
+.I /dev/urandom.
+.SH OPTIONS
+.TP
+.BR \-s ", " \-\-special
+string of all printable characters except space (default length 16)
+.TP
+.BR \-0 ", " \-\-numerical
+string of random digits (default length 16)
+.TP
+.BR \-a ", " \-\-alpha
+string of mixed-case letters only (default length 16)
+.TP
+.BR \-l ", " \-\-alphalow
+string of lower-case letters only (default length 16)
+.TP
+.BR \-u ", " \-\-alphaup
+string of upper-case letters only (default length 16)
+.TP
+.BR \-x ", " \-\-hexadecimal
+string of hexadecimal digits (default length 16)
+.TP
+.BR \-a0 ", " \-\-alphanumerical
+alpha-numeric string, mixed-case (default length 16)
+.TP
+.BR \-r ", " \-\-numericalrange
+random number in range; with one argument: 0 to HIGHEST, with two: LOWEST to HIGHEST
+.SH EXAMPLES
+.TP
+.B random -a0 32
+Print a 32 character alpha-numeric string.
+.TP
+.B random -r 1 6
+Print a random dice roll.
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

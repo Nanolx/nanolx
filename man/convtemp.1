@@ -1,0 +1,38 @@
+.TH CONVTEMP 1 "2026-12-26" "convtemp" "User Commands"
+.SH NAME
+convtemp \- convert between °C, °F and °K
+.SH SYNOPSIS
+.B convtemp
+{\fBcf\fR|\fBck\fR|\fBfc\fR|\fBfk\fR|\fBkc\fR|\fBkf\fR} \fINUMBER\fR
+.SH DESCRIPTION
+.B convtemp
+converts a temperature between Celsius, Fahrenheit and Kelvin (2 decimal
+places). Requires
+.BR bc (1).
+.SH OPTIONS
+.TP
+.BR cf ", " cel-fah
+convert °C to °F
+.TP
+.BR ck ", " cel-kel
+convert °C to °K
+.TP
+.BR fc ", " fah-cel
+convert °F to °C
+.TP
+.BR fk ", " fah-kel
+convert °F to °K
+.TP
+.BR kc ", " kel-cel
+convert °K to °C
+.TP
+.BR kf ", " kel-fah
+convert °K to °F
+.SH EXAMPLES
+.TP
+.B convtemp cf 100
+Prints "212.00".
+.SH SEE ALSO
+.BR bc (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

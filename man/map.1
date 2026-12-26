@@ -1,0 +1,22 @@
+.TH MAP 1 "2026-12-26" "map" "User Commands"
+.SH NAME
+map \- run a command on given files or directories
+.SH SYNOPSIS
+.B map
+\fICOMMAND\fR... \fB\-\-\fR \fIFILES\fR...
+.SH DESCRIPTION
+.B map
+runs
+.I COMMAND
+once for each given file or directory, passing it as the last argument.
+The command and the file list are separated by a literal
+.BR \-\- .
+.SH EXAMPLES
+.TP
+.B map echo -- *.txt
+Prints each .txt file.
+.TP
+.B map chmod 644 -- file1 file2
+Runs "chmod 644 file1" and "chmod 644 file2".
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

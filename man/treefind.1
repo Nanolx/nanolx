@@ -1,0 +1,21 @@
+.TH TREEFIND 1 "2026-12-26" "treefind" "User Commands"
+.SH NAME
+treefind \- tree-ified variant of find
+.SH SYNOPSIS
+.B treefind
+[\fIFIND-ARGS\fR...]
+.SH DESCRIPTION
+.B treefind
+runs
+.B find
+with the given arguments and formats the output as a tree
+(|--- and +--- prefixes).
+.SH EXAMPLES
+.TP
+.B treefind . -name "*.mp3"
+List all mp3 files below the current directory as a tree.
+.SH SEE ALSO
+.BR find (1),
+.BR tree (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

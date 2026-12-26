@@ -1,0 +1,21 @@
+.TH PSGREP 1 "2026-12-26" "psgrep" "User Commands"
+.SH NAME
+psgrep \- find process by name, like pgrep, but prints more information
+.SH SYNOPSIS
+.B psgrep
+\fINAME\fR
+.SH DESCRIPTION
+.B psgrep
+searches the full process list (ps aux) for a process whose command line
+matches
+.IR NAME
+and prints the whole matching line(s), including the header.
+.SH EXAMPLES
+.TP
+.B psgrep firefox
+Show full ps lines of all firefox processes.
+.SH SEE ALSO
+.BR pgrep (1),
+.BR ps (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

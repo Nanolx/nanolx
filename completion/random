@@ -1,0 +1,2 @@
+# bash completion for random
+complete -W "-s --special -0 --numerical -r --numericalrange -a --alpha -l --alphalow -u --alphaup -x --hexadecimal -a0 --alphanumerical -h --help" random

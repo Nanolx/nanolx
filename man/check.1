@@ -1,0 +1,66 @@
+.TH CHECK 1 "2026-12-26" "check" "User Commands"
+.SH NAME
+check \- additional test functions
+.SH SYNOPSIS
+.B check
+\fITEST\fR \fIVALUE\fR [\fIVALUE2\fR]
+.SH DESCRIPTION
+.B check
+provides additional test functions usable in shell scripts. It returns exit
+status 0 when the test succeeds, 1 otherwise.
+.SH TESTS
+.TP
+.BR n " " \fIVALUE\fR
+check if value is any number (int, float, hex or octal)
+.TP
+.BR i " " \fIVALUE\fR
+check if value is an integer
+.TP
+.BR f " " \fIVALUE\fR
+check if value is a float
+.TP
+.BR h " " \fIVALUE\fR
+check if value is hexadecimal
+.TP
+.BR o " " \fIVALUE\fR
+check if value is octal
+.TP
+.BR hc " " \fIVALUE\fR
+check if value is a valid hex color ([#]RGB or [#]RRGGBB)
+.TP
+.BR s " " \fIVALUE\fR
+check if value is a string (not a number)
+.TP
+.BR p " " \fIVALUE\fR
+check if value contains a non-hex special character
+.TP
+.BR c " " \fIVALUE1\fR " " \fIVALUE2\fR
+check if VALUE1 contains VALUE2
+.TP
+.BR sw " " \fIVALUE1\fR " " \fIVALUE2\fR
+check if VALUE1 starts with VALUE2
+.TP
+.BR ew " " \fIVALUE1\fR " " \fIVALUE2\fR
+check if VALUE1 ends with VALUE2
+.TP
+.BR b " " \fIVALUE\fR
+check if value is a boolean (true/false/0/1)
+.TP
+.BR bt " " \fIVALUE\fR
+check if value is boolean true (true/1)
+.TP
+.BR bf " " \fIVALUE\fR
+check if value is boolean false (false/0)
+.TP
+.BR P " " \fIDEP\fR " " \fIPROG\fR
+check if dependency DEP of program PROG exists in PATH
+.TP
+.BR m " " \fIADDRESS\fR
+check if value is a valid, reachable mail address (requires dig)
+.SH EXAMPLES
+.TP
+.B check i 42 && echo integer
+.TP
+.B check bt "${VAR}" || exit 1
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

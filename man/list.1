@@ -1,0 +1,44 @@
+.TH LIST 1 "2026-12-26" "list" "User Commands"
+.SH NAME
+list \- various ls variants
+.SH SYNOPSIS
+.B list
+{\fB\-s\fR|\fB\-g\fR|\fB\-v\fR|\fB\-d\fR|\fB\-V\fR|\fB\-D\fR|\fB\-p\fR|\fB\-o\fR} [\fITARGET\fR...]
+.SH DESCRIPTION
+.B list
+provides various preconfigured
+.BR ls (1)/stat variants. Without targets the current directory is used.
+.SH OPTIONS
+.TP
+.BR \-s ", " single
+one-column ls, directories first
+.TP
+.BR \-g ", " group
+show group for files in directory
+.TP
+.BR \-v ", " verbose
+detailed ls without hidden files
+.TP
+.BR \-d ", " detailed
+detailed ls including hidden files
+.TP
+.BR \-V ", " voctal
+detailed stat without hidden files (octal perms)
+.TP
+.BR \-D ", " doctal
+detailed stat including hidden files (octal perms)
+.TP
+.BR \-p ", " perm
+show plain and octal permissions for files
+.TP
+.BR \-o ", " owner
+show owner for files in directory
+.SH EXAMPLES
+.TP
+.B list -d /etc
+Detailed listing of /etc including hidden files.
+.SH SEE ALSO
+.BR ls (1),
+.BR stat (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

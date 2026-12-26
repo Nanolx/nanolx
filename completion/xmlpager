@@ -1,0 +1,2 @@
+# bash completion for xmlpager
+complete -W "-h --help" -o filenames xmlpager

@@ -1,0 +1,22 @@
+.TH NGROUPS 1 "2026-12-26" "ngroups" "User Commands"
+.SH NAME
+ngroups \- show groups the current or given user is not part of
+.SH SYNOPSIS
+.B ngroups
+[\fIUSER\fR]
+.SH DESCRIPTION
+.B ngroups
+prints all groups listed in
+.I /etc/group
+that the current user (or
+.I USER
+when run as root) is NOT a member of.
+.SH EXAMPLES
+.TP
+.B sudo ngroups alice
+Show groups alice is not part of.
+.SH SEE ALSO
+.BR groups (1),
+.BR getent (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

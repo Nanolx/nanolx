@@ -1,0 +1,26 @@
+.TH NSEQ 1 "2026-12-26" "nseq" "User Commands"
+.SH NAME
+nseq \- print a sequence of numbers from X to Y of same width
+.SH SYNOPSIS
+.B nseq
+\fILOWEST\fR \fIHIGHEST\fR [\fISEPARATOR\fR]
+.SH DESCRIPTION
+.B nseq
+prints a sequence of numbers from
+.I LOWEST
+to
+.IR HIGHEST ,
+zero-padded to the same width (like
+.B "seq \-w" ).
+An optional field separator can be given as third argument.
+.SH EXAMPLES
+.TP
+.B nseq 1 10
+Prints 01 to 10, one per line.
+.TP
+.B nseq 1 100 ","
+Prints 001,002,...,100 separated by commas.
+.SH SEE ALSO
+.BR seq (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

@@ -1,0 +1,2 @@
+# bash completion for apkdump
+complete -W "name n version v versioncode c perms p -h --help" -o filenames apkdump

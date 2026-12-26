@@ -1,0 +1,2 @@
+# bash completion for convhex
+complete -W "asc ascii b32 base32 b64 base64 bin binary dec decimal oct octal all" convhex

@@ -1,0 +1,2 @@
+# bash completion for convoct
+complete -W "asc ascii b32 base32 b64 base64 bin binary dec decimal hex hexadecimal all" convoct

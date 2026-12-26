@@ -1,0 +1,25 @@
+.TH BOX 1 "2026-12-26" "box" "User Commands"
+.SH NAME
+box \- create a box around text
+.SH SYNOPSIS
+.B box
+\fITEXT\fR [\fICHAR\fR]
+.SH DESCRIPTION
+.B box
+prints
+.I TEXT
+surrounded by a border made of
+.IR CHAR .
+.SH OPTIONS
+.TP
+.I TEXT
+quoted text to place inside the box
+.TP
+.I CHAR
+character used for the border (only the first character is used). Default: "#"
+.SH EXAMPLES
+.TP
+.B box "Hello World" '*'
+Prints a box around "Hello World" using '*' as border character.
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

@@ -1,0 +1,2 @@
+# bash completion for ruler
+complete -W "-h --help" ruler

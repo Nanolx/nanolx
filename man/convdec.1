@@ -1,0 +1,24 @@
+.TH CONVDEC 1 "2026-12-26" "convdec" "User Commands"
+.SH NAME
+convdec \- convert decimals to other numerical equivalents
+.SH SYNOPSIS
+.B convdec
+{\fBasc\fR|\fBb32\fR|\fBb64\fR|\fBbin\fR|\fBhex\fR|\fBoct\fR|\fBall\fR} \fIDECIMAL\fR
+.SH DESCRIPTION
+.B convdec
+converts a decimal number to its other numerical equivalents: ascii (asc),
+base32 (b32), base64 (b64), binary (bin), hexadecimal (hex), octal (oct)
+or all of them (all). Requires
+.BR bc (1).
+.SH EXAMPLES
+.TP
+.B convdec hex 65
+Prints "41" .
+.SH SEE ALSO
+.BR convasc (1),
+.BR convbin (1),
+.BR convhex (1),
+.BR convoct (1),
+.BR bc (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

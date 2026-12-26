@@ -1,0 +1,2 @@
+# bash completion for convtemp
+complete -W "cf cel-fah ck cel-kel fc fah-cel fk fah-kel kc kel-cel kf kel-fah" convtemp

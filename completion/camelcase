@@ -1,0 +1,2 @@
+# bash completion for camelcase
+complete -W "-w -W -c -C -h --help" camelcase

@@ -1,0 +1,2 @@
+# bash completion for gitkit
+complete -W "action branch bz2 xz zip ghcu ghcloneuser ghco ghcloneorg ghlu ghlistuser ghlo ghlistorg glcu glcloneuser glco glcloneorg gllu gllistuser gllo gllistorg export funmsg openweb web revision revno undelete push taga tagd tagr tagc" gitkit

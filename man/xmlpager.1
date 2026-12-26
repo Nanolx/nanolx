@@ -1,0 +1,23 @@
+.TH XMLPAGER 1 "2026-12-26" "xmlpager" "User Commands"
+.SH NAME
+xmlpager \- pager for xml files with highlighted text
+.SH SYNOPSIS
+.B xmlpager
+\fIFILE\fR...
+.SH DESCRIPTION
+.B xmlpager
+indents each given xml file with
+.BR xmlindent (1)
+and displays it in
+.BR less (1)
+with syntax highlighting: tags in red, attributes in green, comments in
+yellow, the xml declaration in blue. Requires xmlindent.
+.SH EXAMPLES
+.TP
+.B xmlpager config.xml
+View config.xml highlighted.
+.SH SEE ALSO
+.BR xmlindent (1),
+.BR less (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

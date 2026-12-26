@@ -1,0 +1,2 @@
+# bash completion for list
+complete -W "-s single -g group -v verbose -d detailed -V voctal -D doctal -p perm -o owner -h --help" -o filenames list

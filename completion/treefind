@@ -1,0 +1,13 @@
+# bash completion for treefind
+_treefind() {
+    local cur
+    COMPREPLY=()
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    if [[ "${cur}" == -* ]]; then
+        COMPREPLY=( $(compgen -W "-name -type -maxdepth -mindepth -xtype -empty -print -exec -o -a" -- "${cur}") )
+    else
+        COMPREPLY=( $(compgen -f -- "${cur}") )
+    fi
+}
+
+complete -F _treefind treefind

@@ -1,0 +1,2 @@
+# bash completion for crypt
+complete -W "-h --help" crypt

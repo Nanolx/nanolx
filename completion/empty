@@ -1,0 +1,2 @@
+# bash completion for empty
+complete -W "f d -h --help" -o directories empty

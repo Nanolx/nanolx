@@ -1,0 +1,24 @@
+.TH CONVOCT 1 "2026-12-26" "convoct" "User Commands"
+.SH NAME
+convoct \- convert octals to other numerical equivalents
+.SH SYNOPSIS
+.B convoct
+{\fBasc\fR|\fBb32\fR|\fBb64\fR|\fBbin\fR|\fBdec\fR|\fBhex\fR|\fBall\fR} \fIOCTAL\fR
+.SH DESCRIPTION
+.B convoct
+converts an octal number to its other numerical equivalents: ascii (asc),
+base32 (b32), base64 (b64), binary (bin), decimal (dec), hexadecimal (hex)
+or all of them (all). Requires
+.BR bc (1).
+.SH EXAMPLES
+.TP
+.B convoct dec 101
+Prints "65".
+.SH SEE ALSO
+.BR convasc (1),
+.BR convbin (1),
+.BR convdec (1),
+.BR convhex (1),
+.BR bc (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

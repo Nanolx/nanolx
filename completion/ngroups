@@ -1,0 +1,5 @@
+# bash completion for ngroups
+_nanogroups() {
+    COMPREPLY=( $(compgen -W "$(cut -d: -f1 /etc/passwd 2>/dev/null) -h --help" -- "${COMP_WORDS[COMP_CWORD]}") )
+}
+complete -F _nanogroups ngroups

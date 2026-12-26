@@ -1,0 +1,36 @@
+.TH PROGRESSBAR 1 "2026-12-26" "progressbar" "User Commands"
+.SH NAME
+progressbar \- display a progress indicator while a given PID is running
+.SH SYNOPSIS
+.B progressbar
+{\fBspin\fR|\fBspanner\fR|\fBspinner\fR|\fBworking\fR|\fBbar\fR} \fIPID\fR [\fISTRING\fR]
+.SH DESCRIPTION
+.B progressbar
+shows an animated indicator for as long as the process with the given
+.I PID
+exists (i.e. while
+.BI /proc/PID
+is present). Five visual styles are available.
+.SH OPTIONS
+.TP
+.I TYPE
+one of:
+.BR spin ,
+.BR spanner ,
+.BR spinner ,
+.BR working ,
+.B bar
+.TP
+.I PID
+process id to watch
+.TP
+.I STRING
+(only for
+.BR bar )
+the moving string inside the bar, default "+     "
+.SH EXAMPLES
+.TP
+.B progressbar bar $(pgrep -n firefox) &
+Show a moving bar while the newest firefox process runs.
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

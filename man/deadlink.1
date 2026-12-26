@@ -1,0 +1,20 @@
+.TH DEADLINK 1 "2026-12-26" "deadlink" "User Commands"
+.SH NAME
+deadlink \- find dead links
+.SH SYNOPSIS
+.B deadlink
+[\fIDIRECTORY\fR]
+.SH DESCRIPTION
+.B deadlink
+finds symbolic links whose target does not exist, starting at
+.I DIRECTORY
+(default: current directory), using
+.BR "find \-xtype l".
+.SH EXAMPLES
+.TP
+.B deadlink /usr/local/bin
+List dead symlinks below /usr/local/bin.
+.SH SEE ALSO
+.BR find (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

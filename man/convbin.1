@@ -1,0 +1,24 @@
+.TH CONVBIN 1 "2026-12-26" "convbin" "User Commands"
+.SH NAME
+convbin \- convert binaries to other numerical equivalents
+.SH SYNOPSIS
+.B convbin
+{\fBasc\fR|\fBb32\fR|\fBb64\fR|\fBdec\fR|\fBhex\fR|\fBoct\fR|\fBall\fR} \fIBINARY\fR
+.SH DESCRIPTION
+.B convbin
+converts a binary number to its other numerical equivalents: ascii (asc),
+base32 (b32), base64 (b64), decimal (dec), hexadecimal (hex), octal (oct)
+or all of them (all). Requires
+.BR bc (1).
+.SH EXAMPLES
+.TP
+.B convbin dec 1000001
+Prints "65".
+.SH SEE ALSO
+.BR convasc (1),
+.BR convdec (1),
+.BR convhex (1),
+.BR convoct (1),
+.BR bc (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

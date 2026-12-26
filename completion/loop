@@ -1,0 +1,2 @@
+# bash completion for loop
+complete -W "-h --help" -o filenames loop

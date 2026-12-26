@@ -1,0 +1,2 @@
+# bash completion for systemkit
+complete -W "battery cpuload externalip internalip usedram usedram% freeram freeram% totalram dirsize usedspace freespace totalspace usedspace% freespace% cpu kernel partitions pci usb bios load1 load5 load15 tty uptime processes cof countoverallfiles cod countoveralldirs coi countoverallitems cvf countvisiblefiles cvd countvisibledirs cvi countvisibleitems chf counthiddenfiles chd counthiddendirs chi counthiddenitems -h --help" systemkit

@@ -1,0 +1,89 @@
+.TH GITKIT 1 "2026-12-26" "gitkit" "User Commands"
+.SH NAME
+gitkit \- various companion functions for git
+.SH SYNOPSIS
+.B gitkit
+\fICOMMAND\fR [\fIARGS\fR...]
+.SH DESCRIPTION
+.B gitkit
+is a collection of companion functions for
+.BR git (1).
+Commands that operate on a repository must be run inside it.
+.SH COMMANDS
+.TP
+.B action
+print the current action in a git repo (merge, rebase, bisect, locked, nothing, or -- outside a repo)
+.TP
+.B branch
+print the current branch (or -- outside a repo)
+.TP
+.B revision
+print the 6-digit revision of HEAD
+.TP
+.B revno
+print the traditional (1-based) revision number of HEAD
+.TP
+.BR bz2 " / " xz " / " zip
+create a compressed archive of the master branch in the current directory
+.TP
+.BR ghcloneuser " / " ghcu " " \fIusername\fR
+clone all repos from a GitHub user (asks for http or ssh)
+.TP
+.BR ghcloneorg " / " ghco " " \fIorganization\fR
+clone all repos from a GitHub organization
+.TP
+.BR ghlistuser " / " ghlu " " \fIusername\fR
+list all repos of a GitHub user
+.TP
+.BR ghlistorg " / " ghlo " " \fIorganization\fR
+list all repos of a GitHub organization
+.TP
+.BR glcloneuser " / " glcu " " \fIusername\fR
+clone all repos from a GitLab user
+.TP
+.BR glcloneorg " / " glco " " \fIorganization\fR
+clone all repos from a GitLab organization
+.TP
+.BR gllistuser " / " gllu " " \fIusername\fR
+list all repos of a GitLab user
+.TP
+.BR gllistorg " / " gllo " " \fIorganization\fR
+list all repos of a GitLab organization
+.TP
+.BR export " [OUTPUTDIR]"
+export the repo (incl. submodules) as a clean working tree, default ../$(basename $PWD)_export
+.TP
+.B funmsg
+print a funny commit message from whatthecommit.com
+.TP
+.BR web " / " openweb
+open the origin remote URL in x-www-browser
+.TP
+.B undelete
+restore files accidentally deleted locally (git checkout of deleted files)
+.TP
+.B push
+push, push tags and push to all mirrors listed in .git_mirror
+.TP
+.BR taga " " \fItag\fR " [" \fB\-m\fR msg commit]
+create an annotated tag and push it to the remote
+.TP
+.BR tagd " " \fItag\fR
+delete a tag locally and on the remote
+.TP
+.BR tagr " " \fItag\fR " " \fInewtag\fR
+rename a tag locally and on the remote
+.TP
+.BR tagc " " \fItag\fR " " \fIcommit\fR
+make an existing tag point to a different commit
+.SH EXAMPLES
+.TP
+.B gitkit branch
+Print the current branch.
+.TP
+.B gitkit ghcloneuser Nanolx
+Clone all GitHub repos of user Nanolx.
+.SH SEE ALSO
+.BR git (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

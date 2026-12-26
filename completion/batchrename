@@ -1,0 +1,23 @@
+# bash completion for batchrename
+_batchrename() {
+    local cur prev opts
+    COMPREPLY=()
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD-1]}"
+    opts="-v --verbose -r --reverse -s --sort -h --help"
+
+    case "${prev}" in
+        -s|--sort)
+            COMPREPLY=( $(compgen -W "d+ d- n+ n-" -- "${cur}") )
+            return 0
+            ;;
+    esac
+
+    if [[ "${cur}" == -* ]]; then
+        COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+    else
+        COMPREPLY=( $(compgen -d -- "${cur}") )
+    fi
+}
+
+complete -F _batchrename batchrename

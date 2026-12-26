@@ -1,0 +1,27 @@
+.TH CONVASC 1 "2026-12-26" "convasc" "User Commands"
+.SH NAME
+convasc \- convert ascii char to numerical equivalents
+.SH SYNOPSIS
+.B convasc
+{\fBbin\fR|\fBb32\fR|\fBb64\fR|\fBdec\fR|\fBhex\fR|\fBoct\fR|\fBall\fR} \fICHAR\fR
+.SH DESCRIPTION
+.B convasc
+converts an ascii character to its numerical equivalents. Target formats:
+binary (bin), base32 (b32), base64 (b64), decimal (dec), hexadecimal (hex),
+octal (oct) or all of them (all). Requires
+.BR bc (1).
+.SH EXAMPLES
+.TP
+.B convasc dec A
+Prints "65".
+.TP
+.B convasc all A
+Prints all equivalents of "A".
+.SH SEE ALSO
+.BR convbin (1),
+.BR convdec (1),
+.BR convhex (1),
+.BR convoct (1),
+.BR bc (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

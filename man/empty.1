@@ -1,0 +1,29 @@
+.TH EMPTY 1 "2026-12-26" "empty" "User Commands"
+.SH NAME
+empty \- find empty files or directories
+.SH SYNOPSIS
+.B empty
+[\fBf\fR|\fBd\fR] [\fIDIRECTORY\fR]
+.SH DESCRIPTION
+.B empty
+finds empty files and/or directories, starting at
+.I DIRECTORY
+(default: current directory). Output is sorted.
+.SH OPTIONS
+.TP
+.BR f
+find empty files only
+.TP
+.BR d
+find empty directories only
+.TP
+.I DIRECTORY
+(optional) directory to scan; if it is not f or d, it is treated as the directory
+.SH EXAMPLES
+.TP
+.B empty f ~/Downloads
+List empty files in ~/Downloads.
+.SH SEE ALSO
+.BR find (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

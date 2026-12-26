@@ -1,0 +1,57 @@
+.TH RANDOMFILE 1 "2026-12-26" "randomfile" "User Commands"
+.SH NAME
+randomfile \- run a command on a random file
+.SH SYNOPSIS
+.B randomfile
+[\fIOPTIONS\fR] \fICOMMAND\fR... \fB\-\-\fR [\fIFILES\fR...]
+.SH DESCRIPTION
+.B randomfile
+picks one random file (from the given file list, or from the files in the
+current directory when no list is given) and runs
+.I COMMAND
+on it. Every picked file is recorded in the history file
+.IR ~/.randomhistory .
+.SH OPTIONS
+.TP
+.I COMMAND
+command to run for the picked file; the file is appended as last argument
+.TP
+.B \-\-
+end of command, start of file list
+.TP
+.BR \-z ", " \-\-zero
+like the default mode, but the result is appended to the history without a separating newline
+.TP
+.BR \-p ", " \-\-print
+only print the picked file (and record it in the history)
+.TP
+.BR \-n ", " \-\-count " \fIDECIMAL\fR
+repeat the process n times over the given files and print the 10 most frequent picks
+.TP
+.BR \-f ", " \-\-first
+print first entry of the random history
+.TP
+.BR \-L ", " \-\-last
+print last entry of the random history
+.TP
+.BR \-i ", " \-\-item " \fIDECIMAL\fR
+print nth entry of the random history
+.TP
+.BR \-l ", " \-\-length
+print number of entries in the random history
+.TP
+.BR \-c ", " \-\-clear
+clear the random history
+.SH FILES
+.TP
+.I ~/.randomhistory
+history of picked files
+.SH EXAMPLES
+.TP
+.B randomfile xdg-open -- ~/Music/*.mp3
+Open a random mp3 file.
+.TP
+.B randomfile -p -- *.jpg
+Print a random jpg file.
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

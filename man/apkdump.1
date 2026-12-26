@@ -1,0 +1,35 @@
+.TH APKDUMP 1 "2026-12-26" "apkdump" "User Commands"
+.SH NAME
+apkdump \- grab apk infos using aapt
+.SH SYNOPSIS
+.B apkdump
+{\fBname\fR|\fBversion\fR|\fBversioncode\fR|\fBperms\fR} \fIAPK\fR
+.SH DESCRIPTION
+.B apkdump
+uses
+.BR aapt (1)
+to extract information from an Android APK file.
+.SH OPTIONS
+.TP
+.BR name ", " n
+print the package name of the apk
+.TP
+.BR version ", " v
+print the human-readable version of the apk
+.TP
+.BR versioncode ", " c
+print the version code of the apk
+.TP
+.BR perms ", " p
+print the list of requested permissions
+.SH EXAMPLES
+.TP
+.B apkdump name app.apk
+Print the package name of app.apk.
+.TP
+.B apkdump perms app.apk
+List all permissions requested by app.apk.
+.SH SEE ALSO
+.BR aapt (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

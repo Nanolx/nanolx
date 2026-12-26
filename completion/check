@@ -1,0 +1,2 @@
+# bash completion for check
+complete -W "n i f h o hc s p c sw ew b bt bf P m -h --help" check

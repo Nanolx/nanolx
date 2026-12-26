@@ -1,0 +1,33 @@
+.TH NANOLX-HELP 1 "2026-12-26" "nanolx-help" "User Commands"
+.SH NAME
+nanolx-help \- display fancy, colorful help messages
+.SH SYNOPSIS
+.B nanolx-help
+\fB\-n\fR \fINAME\fR \fB\-s\fR \fIDESCRIPTION\fR [\fB\-o\fR \fIOPTION\fR]...
+.SH DESCRIPTION
+.B nanolx-help
+prints a colored, formatted help screen used by the Nanolx utilities.
+It is mainly intended to be called from within other scripts, not directly.
+.SH OPTIONS
+.TP
+.BR \-n " " \fINAME\fR
+name of the program
+.TP
+.BR \-s " " \fIDESCRIPTION\fR
+short description
+.TP
+.BR \-o " " \fIOPTION\fR
+add an option line, format: \fBopt[:value]|description\fR
+.TP
+.BR \-l " " \fILICENSE\fR
+license (default: GNU GPL v3+)
+.TP
+.BR \-a ", " \-e ", " \-h ", " \-v ", " \-y
+accepted for compatibility with older callers; author, email, homepage,
+version and year are built-in
+.SH EXAMPLES
+.TP
+.B nanolx-help -n demo -s "demo util" -o "x:|an example option"
+Print a demo help screen.
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

@@ -1,0 +1,2 @@
+# bash completion for basefile
+complete -W "ext e name n noext N path p" -o filenames basefile

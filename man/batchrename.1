@@ -1,0 +1,42 @@
+.TH BATCHRENAME 1 "2026-12-26" "batchrename" "User Commands"
+.SH NAME
+batchrename \- batch rename files in NAME-NNN.SUFFIX scheme
+.SH SYNOPSIS
+.B batchrename
+[\fB\-v\fR|\fB\-\-verbose\fR] [\fB\-r\fR|\fB\-\-reverse\fR] [\fB\-s\fR|\fB\-\-sort\fR \fIMODE\fR] \fIDIRECTORY PREFIX\fR
+.SH DESCRIPTION
+.B batchrename
+renames all files in
+.I DIRECTORY
+to
+.B PREFIX-NNN.SUFFIX
+(with zero-padded numbers matching the file count). The rename is done via a
+temporary directory inside the target directory, so it is safe on the same
+filesystem. Original extensions are preserved.
+.SH OPTIONS
+.TP
+.BR \-v ", " \-\-verbose
+verbose output
+.TP
+.BR \-r ", " \-\-reverse
+reverse filename to NNN-NAME.SUFFIX scheme
+.TP
+.BR \-s ", " \-\-sort " \fIMODE\fR"
+sort files by MODE before numbering:
+.B d+
+(oldest to newest),
+.B d-
+(newest to oldest),
+.B n+
+(A to Z),
+.B n-
+(Z to A). Default: unsorted (find order).
+.SH EXAMPLES
+.TP
+.B batchrename ~/Pictures Holiday
+Renames files to Holiday-001.jpg, Holiday-002.jpg, ...
+.TP
+.B batchrename -r -s n+ ~/Pictures Holiday
+Renames to 001-Holiday.jpg, ... in alphabetical order.
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

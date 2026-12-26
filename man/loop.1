@@ -1,0 +1,22 @@
+.TH LOOP 1 "2026-12-26" "loop" "User Commands"
+.SH NAME
+loop \- search for file inside colon-separated list of directories
+.SH SYNOPSIS
+.B loop
+\fIDIRECTORY-LIST\fR \fIFILE\fR
+.SH DESCRIPTION
+.B loop
+searches for
+.I FILE
+in each directory of the colon-separated
+.IR DIRECTORY-LIST
+(like
+.BR $PATH )
+and prints the first match including its directory, then exits. Prints
+nothing when the file is not found.
+.SH EXAMPLES
+.TP
+.B loop "$PATH" bash
+Prints e.g. /usr/bin/bash.
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).

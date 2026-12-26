@@ -1,0 +1,25 @@
+.TH POWER 1 "2026-12-26" "power" "User Commands"
+.SH NAME
+power \- calculate powers of numbers
+.SH SYNOPSIS
+.B power
+\fINUMBER\fR [\fIPOWER\fR]
+.SH DESCRIPTION
+.B power
+calculates
+.I NUMBER
+raised to
+.IR POWER .
+If POWER is omitted, the square (power 2) is calculated. Requires
+.BR bc (1).
+.SH EXAMPLES
+.TP
+.B power 2 10
+Prints "1024".
+.TP
+.B power 5
+Prints "25".
+.SH SEE ALSO
+.BR bc (1)
+.SH AUTHOR
+Maintained in the Nanolx project (https://gitlab.com/Nanolx/nanolx).
