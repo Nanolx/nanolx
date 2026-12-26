@@ -148,10 +148,21 @@ install_scripts_conf () {
 install_utils () {
     local util name
     for util in "${CWD}/utils"/*; do
-        install bin "${util}" bin/
+        name=$(basename "${util}")
+        if [[ "${name}" == "nanolx-help.in" ]]; then
+            cp "${util}" "${WORKDIR}/nanolx-help"
+            sed -e "s/@VERSION@/${version}/g;s/@BUILDDATE@/${builddate}/g;s/@CODENAME@/${codename}/g" -i \
+                "${WORKDIR}/nanolx-help"
+            install bin "${WORKDIR}/nanolx-help" bin/
+        elif [[ "${name}" == *.in ]]; then
+            continue
+        else
+            install bin "${util}" bin/
+        fi
     done
     for util in "${CWD}/utils"/*; do
         name=$(basename "${util}")
+        [[ "${name}" == *.in ]] && continue
         if [ -f "${CWD}/man/${name}.1" ]; then
             gzip -c "${CWD}/man/${name}.1" > "${WORKDIR}/${name}.1.gz"
             install data "${WORKDIR}/${name}.1.gz" share/man/man1/
