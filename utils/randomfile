@@ -55,7 +55,11 @@ _randomfunc() {
             echo "${randomfile}" | tee -a "${HISTORY_FILE}"
             ;;
         *)
-            echo "${randomfile}" >> "${HISTORY_FILE}"
+            if [[ "${zero_delimiter}" == true ]]; then
+                printf '%s' "${randomfile}" >> "${HISTORY_FILE}"
+            else
+                echo "${randomfile}" >> "${HISTORY_FILE}"
+            fi
             "${command[@]}" "${randomfile}"
             ;;
     esac

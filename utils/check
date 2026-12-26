@@ -21,7 +21,7 @@ is_float () {
 }
 
 is_hex () {
-    [[ ${1} =~ ^[0-9a-fA-F]+$ ]]
+    [[ ${1} =~ ^0[xX][0-9a-fA-F]+$ ]]
 }
 
 is_octal () {
@@ -29,7 +29,7 @@ is_octal () {
 }
 
 is_number () {
-    is_int "${1}" || is_float "${1}" || is_hex "${1}" || is_octal "${1}"
+    is_int "${1}" || is_float "${1}" || is_octal "${1}" || is_hex "${1}"
 }
 
 is_string () {

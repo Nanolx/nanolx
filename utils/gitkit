@@ -124,7 +124,7 @@ case ${1} in
 
     bz2)
         if [[ -d "$(get_root)" ]]; then
-            git archive master | bzip2 -9 > "$(basename "${PWD}")".tar.bz2
+            git archive HEAD | bzip2 -9 > "$(basename "${PWD}")".tar.bz2
         else
             echo "$(eval_gettext "current directory is not the root of a git repository")"
         fi
@@ -132,7 +132,7 @@ case ${1} in
 
     xz)
         if [[ -d "$(get_root)" ]]; then
-            git archive master | xz -9 > "$(basename "${PWD}")".tar.xz
+            git archive HEAD | xz -9 > "$(basename "${PWD}")".tar.xz
         else
            echo "$(eval_gettext "current directory is not the root of a git repository")"
         fi
@@ -140,7 +140,7 @@ case ${1} in
 
     zip)
         if [[ -d "$(get_root)" ]]; then
-            git archive master --format=zip > "$(basename "${PWD}")".zip
+            git archive HEAD --format=zip > "$(basename "${PWD}")".zip
         else
            echo "$(eval_gettext "current directory is not the root of a git repository")"
         fi
@@ -319,7 +319,7 @@ case ${1} in
             exit 1
         fi
 
-        TAG_msg="$(git tag -n1 "${in_TAG}" | gawk '{sub($1 FS,"")}1')"
+        TAG_msg="$(git tag -n1 "${TAG}" | gawk '{sub($1 FS,"")}1')"
 
         gitkit tagd "${TAG}"
         gitkit taga "${TAG}" -m "${TAG_msg}" "${COM}"

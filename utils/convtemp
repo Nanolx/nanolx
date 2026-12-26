@@ -18,7 +18,7 @@ case ${1} in
     ;;
 
     ck | cel-kel)
-        echo "scale=2; $1 + 237.15" | bc
+        echo "scale=2; $1 + 273.15" | bc
     ;;
 
     fc | fah-cel)
@@ -34,7 +34,7 @@ case ${1} in
     ;;
 
     kf | kel-fah)
-        echo "scale=2; $1 * 1.8 - 459,67" | bc
+        echo "scale=2; $1 * 1.8 - 459.67" | bc
     ;;
 
     *)
