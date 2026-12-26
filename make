@@ -237,7 +237,7 @@ install_release () {
 
 generate_pot () {
     local -a util_sources=() py_sources=()
-    local util
+    local util domain gen final
     mkdir -p "${CWD}/i18n"
 
     # python utils (nvlist, cleannames) are extracted with the python parser below
@@ -248,15 +248,40 @@ generate_pot () {
         esac
     done
 
-    xgettext -o "${CWD}/i18n/nanolx-utils.pot" -L shell --from-code=utf-8 "${util_sources[@]}" 2>/dev/null \
-        || { echo "xgettext failed for utils (is gettext installed?)" >&2; exit 1; }
-    if (( ${#py_sources[@]} > 0 )); then
-        xgettext -L python --from-code=utf-8 --keyword=_ --join-existing \
-            -o "${CWD}/i18n/nanolx-utils.pot" "${py_sources[@]}" 2>/dev/null \
-            || { echo "xgettext failed for python utils (is gettext installed?)" >&2; exit 1; }
-    fi
-    xgettext -o "${CWD}/i18n/nanolx-scripts.pot" -L shell --from-code=utf-8 "${CWD}"/scripts/* 2>/dev/null \
-        || { echo "xgettext failed for scripts (is gettext installed?)" >&2; exit 1; }
+    for domain in "${I18N_DOMAINS[@]}"; do
+        gen="${WORKDIR}/${domain}.pot"
+        rm -f "${gen}"
+
+        if [[ "${domain}" == "nanolx-utils" ]]; then
+            xgettext -o "${gen}" -L shell --from-code=utf-8 \
+                --package-name="Nanolx" --package-version="${version}" \
+                --copyright-holder="Christopher Roy Bratušek <nano@jpberlin.de>" \
+                --msgid-bugs-address="nano@jpberlin.de" \
+                "${util_sources[@]}" 2>/dev/null \
+                || { echo "xgettext failed for utils (is gettext installed?)" >&2; exit 1; }
+            if (( ${#py_sources[@]} > 0 )); then
+                xgettext -L python --from-code=utf-8 --keyword=_ --join-existing \
+                    -o "${gen}" "${py_sources[@]}" 2>/dev/null \
+                    || { echo "xgettext failed for python utils (is gettext installed?)" >&2; exit 1; }
+            fi
+        else
+            xgettext -o "${gen}" -L shell --from-code=utf-8 \
+                --package-name="Nanolx" --package-version="${version}" \
+                --copyright-holder="Christopher Roy Bratušek <nano@jpberlin.de>" \
+                --msgid-bugs-address="nano@jpberlin.de" \
+                "${CWD}"/scripts/* 2>/dev/null \
+                || { echo "xgettext failed for scripts (is gettext installed?)" >&2; exit 1; }
+        fi
+
+        # keep the maintainer header of the existing pot file
+        final="${CWD}/i18n/${domain}.pot"
+        if [[ -f "${final}" ]]; then
+            { awk '/^$/{exit} {print}' "${final}"; echo; awk 'f{print} /^$/{f=1}' "${gen}"; } > "${final}.new"
+            mv "${final}.new" "${final}"
+        else
+            mv "${gen}" "${final}"
+        fi
+    done
 }
 
 update_po () {
