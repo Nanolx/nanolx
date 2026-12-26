@@ -14,3 +14,1358 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: /media/backup/Playground/nanolx/utils/apkdump:39
+#, sh-format
+msgid "grab apk infos using aapt"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/apkdump:40
+#, sh-format
+msgid "name:apk|get package name of apk"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/apkdump:41
+#, sh-format
+msgid "version:apk|get human-readable version of apk"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/apkdump:42
+#, sh-format
+msgid "versioncode:apk|get version code of apk"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/apkdump:43
+#, sh-format
+msgid "perms:apk|get list of requested permissions"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/basefile:24
+#, sh-format
+msgid "variant of basename for files"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/basefile:25
+#, sh-format
+msgid "ext:file|output extension of file"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/basefile:26
+#, sh-format
+msgid "name:file|output filename without path"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/basefile:27
+#, sh-format
+msgid "noext:file|output filename without path and extension"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/basefile:28
+#, sh-format
+msgid "path:file|output path of file"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:84
+#, sh-format
+msgid "batch rename files in NAME-NNN.SUFFIX scheme"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:85
+#: /media/backup/Playground/nanolx/utils/sufffix:28
+#: /media/backup/Playground/nanolx/utils/sufffix:41
+#, sh-format
+msgid "v:|verbose output"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:86
+#, sh-format
+msgid "r:|reverse filename to NNN-NAME.SUFFIX scheme"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:87
+#, sh-format
+msgid "sort:MODE|sort files by MODE, which is one of"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:88
+#, sh-format
+msgid "    d+:|sort files oldest to newest"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:89
+#, sh-format
+msgid "    d-:|sort files newest to oldest"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:90
+#, sh-format
+msgid "    n+:|sort files A to Z"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:91
+#, sh-format
+msgid "    n-:|sort files Z to A"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:92
+#, sh-format
+msgid "directory:/home/test/mypictures|directory containing files"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:93
+#, sh-format
+msgid "prefix:MyPictures2016|NAME part of the NNN-NAME.SUFFIX scheme"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:112
+#, sh-format
+msgid "unknown sort mode:"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/batchrename:142
+#, sh-format
+msgid "prefix must not contain slashes!"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/box:18
+#, sh-format
+msgid "create a boxes around text"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/box:19
+#, sh-format
+msgid "text:|quoted text to place inside the box"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/box:20
+#, sh-format
+msgid "char:|character used for border, default: #"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/camelcase:37
+msgid "camelcase transform string"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/camelcase:38
+msgid "-w:test_string-a b|uppercase string elements (Test String A B)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/camelcase:39
+msgid "-c:test_string-a b|camelcase string (TestStringAB)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:94
+#, sh-format
+msgid "invalid address:"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:99
+#, sh-format
+msgid "domain:"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:99
+#, sh-format
+msgid "unreachable"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:139
+#, sh-format
+msgid "additional test functions"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:140
+#, sh-format
+msgid "n:4 [4[,.]4]|check if arg is any number"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:141
+#, sh-format
+msgid "i:4|check if arg is integer"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:142
+#, sh-format
+msgid "f:4[,.]4|check if arg is float"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:143
+#, sh-format
+msgid "h:301DE8|check if arg is hex"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:144
+#, sh-format
+msgid "o:24|check if arg is octal"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:145
+#, sh-format
+msgid "hc:[#]FFFFFF|check if arg is valid hex color"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:146
+#, sh-format
+msgid "s:test|check if arg is a string"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:147
+#, sh-format
+msgid "p:+|check if arg is special character"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:148
+#, sh-format
+msgid "c:testabc abc|check if arg1 contains arg2"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:149
+#, sh-format
+msgid "sw:testabc t|check if arg1 starts with arg2"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:150
+#, sh-format
+msgid "ew:14235 235|check if arg1 ends with arg2"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:151
+#, sh-format
+msgid "b:${VAR}|check if arg is a boolean"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:152
+#, sh-format
+msgid "bt:${VAR}|check if arg is boolean true"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:153
+#, sh-format
+msgid "bf:${VAR}|check if arg is boolean false"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:154
+#, sh-format
+msgid "P:dep prog|check if dependency of program exists"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/check:155
+#, sh-format
+msgid "m:test@dom.tld|check if arg is valid mail address"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convasc:33
+#, sh-format
+msgid "convert ascii char to numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convasc:34
+#, sh-format
+msgid "bin:|convert ascii to binary equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convasc:35
+#, sh-format
+msgid "b32:|convert ascii to base32 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convasc:36
+#, sh-format
+msgid "b64:|convert ascii to base64 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convasc:37
+#, sh-format
+msgid "dec:|convert ascii to decimal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convasc:38
+#, sh-format
+msgid "hex:|convert ascii to hexadecimal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convasc:39
+#, sh-format
+msgid "oct:|convert ascii to octal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convasc:40
+#, sh-format
+msgid "all:|convert ascii to other numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convbin:33
+#, sh-format
+msgid "convert binaries to other numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convbin:34
+#, sh-format
+msgid "asc:|convert binary to ascii equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convbin:35
+#, sh-format
+msgid "b32:|convert binary to base32 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convbin:36
+#, sh-format
+msgid "b64:|convert binary to base64 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convbin:37
+#, sh-format
+msgid "dec:|convert binary to decimal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convbin:38
+#, sh-format
+msgid "hex:|convert binary to hexadecimal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convbin:39
+#, sh-format
+msgid "oct:|convert binary to octal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convbin:40
+#, sh-format
+msgid "all:|convert binary to other numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convdec:33
+#, sh-format
+msgid "convert decimal to other numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convdec:34
+#, sh-format
+msgid "asc:|convert decimal to ascii equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convdec:35
+#, sh-format
+msgid "b32:|convert decimal to base32 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convdec:36
+#, sh-format
+msgid "b64:|convert decimal to base64 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convdec:37
+#, sh-format
+msgid "bin:|convert decimal to binary equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convdec:38
+#, sh-format
+msgid "hex:|convert decimal to hexadecimal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convdec:39
+#, sh-format
+msgid "oct:|convert decimal to octal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convdec:40
+#, sh-format
+msgid "all:|convert decimal to other numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convhex:33
+#, sh-format
+msgid "convert hexadecimal to other numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convhex:34
+#, sh-format
+msgid "asc:|convert hexadecimal to ascii equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convhex:35
+#, sh-format
+msgid "b32:|convert hexadecimal to base32 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convhex:36
+#, sh-format
+msgid "b64:|convert hexadecimal to base64 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convhex:37
+#, sh-format
+msgid "dec:|convert hexadecimal to decimal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convhex:38
+#, sh-format
+msgid "bin:|convert hexadecimal to binary equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convhex:39
+#, sh-format
+msgid "oct:|convert hexadecimal to octal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convhex:40
+#, sh-format
+msgid "all:|convert hexadecimal to other numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convoct:33
+#, sh-format
+msgid "convert octal to other numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convoct:34
+#, sh-format
+msgid "asc:|convert octal to ascii equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convoct:35
+#, sh-format
+msgid "b32:|convert octal to base32 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convoct:36
+#, sh-format
+msgid "b64:|convert octal to base64 equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convoct:37
+#, sh-format
+msgid "dec:|convert octal to decimal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convoct:38
+#, sh-format
+msgid "hex:|convert octal to hexadecimal equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convoct:39
+#, sh-format
+msgid "bin:|convert octal to binary equivalent"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convoct:40
+#, sh-format
+msgid "all:|convert octal to other numerical equivalents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convtemp:42
+#, sh-format
+msgid "convert between °C, °F and °K"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convtemp:43
+#, sh-format
+msgid "cf:number|convert °C to °F"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convtemp:44
+#, sh-format
+msgid "ck:number|convert °C to °K"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convtemp:45
+#, sh-format
+msgid "fc:number|convert °F to °C"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convtemp:46
+#, sh-format
+msgid "fk:number|convert °F to °K"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convtemp:47
+#, sh-format
+msgid "kc:number|convert °K to °C"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/convtemp:48
+#, sh-format
+msgid "kf:number|convert °K to °F"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/crypt:18
+#, sh-format
+msgid "crypt input string by shift 13 (also known as ceasars code)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/crypt:19
+#, sh-format
+msgid "text:|text to crypt"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/deadlink:18
+#, sh-format
+msgid "find dead links"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/deadlink:19
+#, sh-format
+msgid "directory:|(optional) directory to scan (or current)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/empty:37
+#, sh-format
+msgid "find empty files"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/empty:38
+#, sh-format
+msgid "type:[f] [d]|(optional) find [f]iles or [d]irectories only"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/empty:39
+#, sh-format
+msgid "directory:|(optional) find empty files in directory (or current)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:111
+#: /media/backup/Playground/nanolx/utils/gitkit:119
+#: /media/backup/Playground/nanolx/utils/gitkit:127
+#: /media/backup/Playground/nanolx/utils/gitkit:159
+#: /media/backup/Playground/nanolx/utils/gitkit:183
+#: /media/backup/Playground/nanolx/utils/gitkit:210
+#, sh-format
+msgid "current directory is not the root of a git repository"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:180
+#, sh-format
+msgid "couldn't parse web location"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:306
+#, sh-format
+msgid "various companion functions for Git"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:307
+#, sh-format
+msgid "action:|print the current action in a Git repo"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:308
+#, sh-format
+msgid "branch:|print the current branch in a Git repo"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:309
+#, sh-format
+msgid "bz2:|create bz2 archive from a Git repo"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:310
+#, sh-format
+msgid "xz:|create xz archive from a Git repo"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:311
+#, sh-format
+msgid "zip:|create zip archive from a Git repo"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:312
+#, sh-format
+msgid "ghcloneuser:username|clone all repos from a GitHub user"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:313
+#, sh-format
+msgid "ghcloneorg:organization|clone all repos from a GitHub organization"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:314
+#, sh-format
+msgid "ghlistuser:username|list all repos from a GitHub user"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:315
+#, sh-format
+msgid "ghlistorg:organization|list all repos from a GitHub organization"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:316
+#, sh-format
+msgid "glcloneuser:username|clone all repos from a GitLab user"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:317
+#, sh-format
+msgid "glcloneorg:organization|clone all repos from a GitLab organization"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:318
+#, sh-format
+msgid "gllistuser:username|list all repos from a GitLab user"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:319
+#, sh-format
+msgid "gllistorg:organization|list all repos from a GitLab organization"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:320
+#, sh-format
+msgid "export:directory|export Git repo for release tarball"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:321
+#, sh-format
+msgid "funmsg:|create funny Git commit message"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:322
+#, sh-format
+msgid "web:|open project page using x-www-browser"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:323
+#, sh-format
+msgid "revision:|get 6 digit revision from a Git repo"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:324
+#, sh-format
+msgid "revno:|get traditional revision number from a Git repo"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:325
+#, sh-format
+msgid "undelete:|undelete files accidentally deleted locally"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:326
+#, sh-format
+msgid "push:|push/push tag upstream + push to mirror in one go"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:327
+#, sh-format
+msgid "taga:tag [-m msg commit]|create a tag and push remote"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:328
+#, sh-format
+msgid "tagd:tag|remove tag locally and remote"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:329
+#, sh-format
+msgid "tagr:tag newtag|rename a tag locally and remote"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/gitkit:330
+#, sh-format
+msgid "tagc:tag newcommit|make tag point to different commit"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/hugo-push:85
+#, sh-format
+msgid "certificate not trusted, aborting ftp push"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/hugo-push:139
+#, sh-format
+msgid ""
+"WARNING: FTP hostname check disabled (HUGO_FTP_CHECK_HOSTNAME=false); "
+"relying on CA verification + pinned certificate fingerprint only"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/hugo-push:143
+#, sh-format
+msgid "set ssl:verify-certificate yes"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/list:36
+#, sh-format
+msgid "various ls variants"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/list:37
+#, sh-format
+msgid "single:|one-column ls, directories first"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/list:38
+#, sh-format
+msgid "group:|show group for files in directory"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/list:39
+#, sh-format
+msgid "verbose:|detailed ls without hidden files"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/list:40
+#, sh-format
+msgid "detailed:|detailed ls including hidden files"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/list:41
+#, sh-format
+msgid "voctal:|detailed ls without hidden files (octal perms)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/list:42
+#, sh-format
+msgid "doctal:|detailed ls including hidden files (octal perms)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/list:43
+#, sh-format
+msgid "perm:|show plain and octal permissions for files"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/list:44
+#, sh-format
+msgid "owner:|show owner for files in directory"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/loop:18
+#, sh-format
+msgid "search for file inside colon-separated list of directories"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/loop:19
+#, sh-format
+msgid "directory-list:|list of directories (colon-separeated)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/loop:20
+#, sh-format
+msgid "file:|file to look for"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/map:20
+#, sh-format
+msgid "run a command on given files or directories"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/map:21
+#, sh-format
+msgid "command:|command to map"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/map:22
+#, sh-format
+msgid " -- :|end of command"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/map:23
+#, sh-format
+msgid "files:|list of files or directories"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/map:28
+#, sh-format
+msgid "invalid syntax"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/ngroups:20
+#, sh-format
+msgid "Show groups current or given user is not part of"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/ngroups:21
+#, sh-format
+msgid "user:|(optional) user to check (only if root)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nseq:19
+#, sh-format
+msgid "print a sequence of numbers from X to Y of same width"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nseq:20
+#, sh-format
+msgid "lowest:|lowest number of sequence"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nseq:21
+#, sh-format
+msgid "highest:|highest number of sequence"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nseq:22
+#, sh-format
+msgid "separator:|(optional) field seprator, default '\\\\n'"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/power:18
+#, sh-format
+msgid "calculate powers of numbers"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/power:19
+#, sh-format
+msgid "number:|number to calculate power from"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/power:20
+#, sh-format
+msgid "power:|(optional) power [or 2]"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/progressbar:173
+#, sh-format
+msgid "display a progressbar while given PID is running"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/progressbar:174
+#, sh-format
+msgid "type:bar spin spinner spanner working|visual appearance of progressbar"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/progressbar:175
+#, sh-format
+msgid "pid:|process id"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/psgrep:18
+#, sh-format
+msgid "find process by name"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/psgrep:19
+#, sh-format
+msgid "name:|find process by name"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/radical:18
+#, sh-format
+msgid "calculate square root of a number"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/radical:19
+#, sh-format
+msgid "number:|number to calculate square root of"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/random:18
+msgid "print random numbers or strings"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/random:19
+msgid "-s:length|print string containing all printable chars except space"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/random:20
+msgid "-0:length|print random number of given length"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/random:21
+msgid ""
+"-r:(lowest) highest|print random number in range lowest (or 0) and highest"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/random:22
+msgid "-a:length|print string containing only mixed-case letters"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/random:23
+msgid "-l:length|print string containing only lower-case letters"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/random:24
+msgid "-u:length|print string containing only upper-case letters"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/random:25
+msgid "-x:length|print string of hexadecimal numbers"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/random:26
+msgid "-a0:length|print alpha-numeric string (mixed-case)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:70
+msgid "run a command on a random file"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:71
+msgid "command:|command to run for file"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:72
+#: /media/backup/Playground/nanolx/utils/randomfile:76
+msgid "--:|end of command"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:73
+#: /media/backup/Playground/nanolx/utils/randomfile:77
+msgid "files:|list of possible files"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:74
+#: /media/backup/Playground/nanolx/utils/randomfile:78
+#: /media/backup/Playground/nanolx/utils/randomfile:84
+#: /media/backup/Playground/nanolx/utils/randomfile:88
+msgid "\\tor:|--"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:75
+msgid "-z:command|command to run for file, append result without space"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:79
+msgid "-f:|print first entry of random history"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:80
+msgid "-L:|print last entry of random history"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:81
+msgid "-i:decimal|print nth entry of random history"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:82
+msgid "-l:|print number of entries in random history"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:83
+msgid "-c:|clear random history"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:85
+msgid "-n:decimal|repeat process n times"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:86
+#: /media/backup/Playground/nanolx/utils/randomfile:90
+msgid "--:|delimiter"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:87
+#: /media/backup/Playground/nanolx/utils/randomfile:91
+msgid "files:|for given files and print result"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:89
+msgid "-p:|only print result"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/randomfile:103
+#: /media/backup/Playground/nanolx/utils/randomfile:111
+#: /media/backup/Playground/nanolx/utils/randomfile:119
+#: /media/backup/Playground/nanolx/utils/randomfile:127
+msgid "no 'randomfile' history available"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/round:18
+#, sh-format
+msgid "round number"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/round:19
+#, sh-format
+msgid "number:|number to round"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/round:20
+#, sh-format
+msgid "decimal places:|(optional) decimal places [or 0]"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/ruler:18
+#, sh-format
+msgid "print a numbered ruler on the terminal"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/ruler:19
+#: /media/backup/Playground/nanolx/utils/treefind:19
+#: /media/backup/Playground/nanolx/utils/treeps:19
+#, sh-format
+msgid "none:|--"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/sufffix:27
+#: /media/backup/Playground/nanolx/utils/sufffix:40
+#, sh-format
+msgid "fix suffix for files"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/sufffix:29
+#: /media/backup/Playground/nanolx/utils/sufffix:42
+#, sh-format
+msgid "files:myfile.txt|file(s) to fix the suffix"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:137
+#, sh-format
+msgid "device-node"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:138
+#, sh-format
+msgid "type"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:139
+#, sh-format
+msgid "mount"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:140
+#, sh-format
+msgid "used"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:141
+#, sh-format
+msgid "free"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:142
+#, sh-format
+msgid "total"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:144
+#, sh-format
+msgid "Partitions:"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:155
+#, sh-format
+msgid "PCI Devices:\\n\\n"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:160
+#, sh-format
+msgid "USB Devices:\\n\\n"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:164
+#, sh-format
+msgid "You're not root."
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:165
+#, sh-format
+msgid "Do you want to use sudo? [j/N]: "
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:166
+#, sh-format
+msgid "SMBIOS/DMI Info:\\n\\n"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:244
+#, sh-format
+msgid "show various system information"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:245
+#, sh-format
+msgid "battery:|show battery load state using acpi"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:246
+#, sh-format
+msgid "cpuload:|show cpu load"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:247
+#, sh-format
+msgid "externalip:ipv4/ipv6|show your PCs external ip (default is ipv4)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:248
+#, sh-format
+msgid ""
+"internalip:ipv4/ipv6:interface|show interface's internal ip (auto-determined "
+"if none given)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:249
+#, sh-format
+msgid "usedram:|used RAM"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:250
+#, sh-format
+msgid "usedram%:|used RAM in %"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:251
+#, sh-format
+msgid "freeram:|free RAM"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:252
+#, sh-format
+msgid "freeram%:|free RAM in %"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:253
+#, sh-format
+msgid "totalram:|total RAM"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:254
+#, sh-format
+msgid "dirsize:|size of all items in current dir"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:255
+#, sh-format
+msgid "usedspace:mount|used space on mountpoint"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:256
+#, sh-format
+msgid "freespace:mount|free space on mountpoint"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:257
+#, sh-format
+msgid "totalspace:mount|total space on mountpoint"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:258
+#, sh-format
+msgid "usedspace%:mount|used space on mountpoint in %"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:259
+#, sh-format
+msgid "freespace%:mount|free space on mountpoint in %"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:260
+#, sh-format
+msgid "cpu:|show cpu information"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:261
+#, sh-format
+msgid "kernel:|show kernel information"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:262
+#, sh-format
+msgid "partitons:|show mounted partitions information"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:263
+#, sh-format
+msgid "pci:|show pci device information"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:264
+#, sh-format
+msgid "usb:|show usb device information"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:265
+#, sh-format
+msgid "bios:|show bios information [only root]"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:266
+#, sh-format
+msgid "load1:|show load average for 1 minute"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:267
+#, sh-format
+msgid "load5:|show load average for 5 minutes"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:268
+#, sh-format
+msgid "load15:|show load average for 15 minutes"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:269
+#, sh-format
+msgid "tty:|show current TTY device node"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:270
+#, sh-format
+msgid "uptime:|show uptime in pretty printed format"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:271
+#, sh-format
+msgid "cof:directory|count all files in directory (or pwd)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:272
+#, sh-format
+msgid "cod:directory|count all directories in directory (or pwd)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:273
+#, sh-format
+msgid "coi:directory|count all items in directory (or pwd)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:274
+#, sh-format
+msgid "cvf:directory|count visible files in directory (or pwd)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:275
+#, sh-format
+msgid "cvd:directory|count visible directories in directory (or pwd)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:276
+#, sh-format
+msgid "cvi:directory|count visible items in directory (or pwd)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:277
+#, sh-format
+msgid "chf:directory|count hidden files in directory (or pwd)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:278
+#, sh-format
+msgid "chd:directory|count hidden directories in directory (or pwd)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/systemkit:279
+#, sh-format
+msgid "chi:directory|count hidden items in directory (or pwd)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/treefind:18
+#, sh-format
+msgid "tree-ified variant of find"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/treeps:18
+#, sh-format
+msgid "tree-ified variant of ps"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/xmlpager:20
+#, sh-format
+msgid "pager for xml files with highlighted text"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/xmlpager:21
+#, sh-format
+msgid "file:|xml file to read"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:93
+#, python-format
+msgid "WARNING: '%(name)s' is a reserved Windows name (left unchanged)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:103
+#, python-format
+msgid "WARNING: '%(path)s' would be empty after cleaning -> skipped"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:109
+#, python-format
+msgid "SKIPPED (target exists): '%(path)s' -> '%(target)s'"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:113
+#, python-format
+msgid "WOULD RENAME: '%(path)s' -> '%(target)s'"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:116
+#, python-format
+msgid "RENAMED: '%(path)s' -> '%(target)s'"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:133
+msgid "would be renamed"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:133
+msgid "renamed"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:134
+#, python-format
+msgid ""
+"Summary: %(changed)d %(verb)s, %(skipped)d skipped, %(clean)d already clean"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:145
+msgid ""
+"Sanitize file/directory names for Windows compatibility. A trailing / cleans "
+"all entries inside the directory recursively; without / only the given path "
+"itself is renamed."
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:150
+msgid "only show what would be renamed"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:151
+msgid "path to clean; append / to clean its contents"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:159
+msgid "path must not be empty"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:162
+#, python-format
+msgid "Error: '%(target)s' not found"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:166
+#, python-format
+msgid "Error: '%(target)s/' is not a directory"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/cleannames:171
+#, python-format
+msgid "OK: '%(target)s' already clean"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:74
+#, python-format
+msgid "nvlist: cannot parse %(file)s: %(err)s"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:173
+msgid "List new versions (like nvcmp) including the web link."
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:177
+#, python-format
+msgid "nvchecker configuration file [default: %(default)s]"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:181
+msgid "output a JSON array of {name, oldver, newver, url}"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:185
+msgid ""
+"print the time of the last update (mtime of the newver file) as 'last "
+"update: hour:minute:second day.month.year'"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:190
+msgid ""
+"colorize old version red, new version green, link yellow (default: auto, "
+"only on a terminal and unless NO_COLOR is set)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:211
+#, python-format
+msgid "last update: %(stamp)s"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:213
+msgid "last update: never (newver file does not exist)"
+msgstr ""
