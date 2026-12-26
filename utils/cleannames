@@ -90,7 +90,7 @@ def sanitize(raw: bytes) -> bytes:
 
 def warn_reserved(name: str) -> None:
     if name.split(".")[0].upper() in RESERVED:
-        print(f"WARNING: '{name}' is a reserved Windows name (left unchanged)", file=sys.stderr)
+        print(_("WARNING: '%(name)s' is a reserved Windows name (left unchanged)") % {"name": name}, file=sys.stderr)
 
 
 def rename_one(path: Path, dry: bool) -> str:
@@ -100,20 +100,20 @@ def rename_one(path: Path, dry: bool) -> str:
         return "clean"
     new_raw = sanitize(raw_name)
     if not new_raw:
-        print(f"WARNING: '{path}' would be empty after cleaning -> skipped", file=sys.stderr)
+        print(_("WARNING: '%(path)s' would be empty after cleaning -> skipped") % {"path": path}, file=sys.stderr)
         return "skipped"
     if new_raw == raw_name:
         return "clean"
     target = path.with_name(os.fsdecode(new_raw))
     if target.exists() or target.is_symlink():
-        print(f"SKIPPED (target exists): '{path}' -> '{target}'", file=sys.stderr)
+        print(_("SKIPPED (target exists): '%(path)s' -> '%(target)s'") % {"path": path, "target": target}, file=sys.stderr)
         return "skipped"
     warn_reserved(os.fsdecode(new_raw))
     if dry:
-        print(f"WOULD RENAME: '{path}' -> '{target}'")
+        print(_("WOULD RENAME: '%(path)s' -> '%(target)s'") % {"path": path, "target": target})
         return "would"
     os.rename(path, target)
-    print(f"RENAMED: '{path}' -> '{target}'")
+    print(_("RENAMED: '%(path)s' -> '%(target)s'") % {"path": path, "target": target})
     return "renamed"
 
 
@@ -130,9 +130,10 @@ def process_dir(dirpath: Path, dry: bool) -> dict:
 
 def print_summary(counts: dict, dry: bool) -> None:
     changed = counts["would"] if dry else counts["renamed"]
-    verb = "would be renamed" if dry else "renamed"
-    print(f"Summary: {changed} {verb}, {counts['skipped']} skipped, "
-          f"{counts['clean']} already clean")
+    verb = _("would be renamed") if dry else _("renamed")
+    print(_("Summary: %(changed)d %(verb)s, %(skipped)d skipped, "
+          "%(clean)d already clean") % {"changed": changed, "verb": verb,
+          "skipped": counts["skipped"], "clean": counts["clean"]})
 
 
 def main() -> None:
@@ -141,13 +142,13 @@ def main() -> None:
     sys.stderr.reconfigure(errors="surrogateescape")
     parser = argparse.ArgumentParser(
         prog="clean-names",
-        description="Sanitize file/directory names for Windows compatibility. "
+        description=_("Sanitize file/directory names for Windows compatibility. "
                     "A trailing / cleans all entries inside the directory recursively; "
-                    "without / only the given path itself is renamed.",
+                    "without / only the given path itself is renamed."),
     )
     parser.add_argument("-n", "--dry-run", action="store_true",
-                        help="only show what would be renamed")
-    parser.add_argument("path", help="path to clean; append / to clean its contents")
+                        help=_("only show what would be renamed"))
+    parser.add_argument("path", help=_("path to clean; append / to clean its contents"))
     args = parser.parse_args()
 
     target = args.path
@@ -155,19 +156,19 @@ def main() -> None:
     if contents:
         target = target.rstrip("/")
     if not target:
-        parser.error("path must not be empty")
+        parser.error(_("path must not be empty"))
     p = Path(target)
     if not p.exists() and not p.is_symlink():
-        print(f"Error: '{target}' not found", file=sys.stderr)
+        print(_("Error: '%(target)s' not found") % {"target": target}, file=sys.stderr)
         sys.exit(1)
     if contents:
         if not p.is_dir():
-            print(f"Error: '{target}/' is not a directory", file=sys.stderr)
+            print(_("Error: '%(target)s/' is not a directory") % {"target": target}, file=sys.stderr)
             sys.exit(1)
         print_summary(process_dir(p, args.dry_run), args.dry_run)
     else:
         if rename_one(p, args.dry_run) == "clean":
-            print(f"OK: '{target}' already clean")
+            print(_("OK: '%(target)s' already clean") % {"target": target})
 
 
 if __name__ == "__main__":
