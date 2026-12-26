@@ -12,7 +12,7 @@ else
     version="${_tag//*-}"
     builddate="$(date +%Y%m%d)"
 fi
-codename=Equinox
+codename=Solstice
 
 dirs=(/etc/dracut.conf.d/
  /etc/fastfetch/
@@ -30,10 +30,8 @@ dirs=(/etc/dracut.conf.d/
  ${PREFIX}/share/cockpit/branding/nanolx/
  ${PREFIX}/share/pixmaps)
 
-BIN_SCRIPTS=(hugo-push
- nanolx-gtksettings-kde
- nvlist
- repokit)
+BIN_SCRIPTS=(nanolx-gtksettings-kde
+repokit)
 SBIN_SCRIPTS=(nanolx-apt
  nanolx-apt-hook
  nanolx-backup
@@ -130,6 +128,12 @@ install_scripts_conf () {
     done
 }
 
+install_utils () {
+    for util in "${CWD}/utils"/*; do
+        install bin "${util}" bin/
+    done
+}
+
 install_skel () {
     for conf in "${SKEL_CONF[@]}"; do
         install data "${CWD}/skel/.${conf}" share/nanolx/skel/
@@ -187,6 +191,7 @@ case "${1}" in
         create_dirs
         install_scripts
         install_scripts_conf
+        install_utils
         install_skel
         install_apt
         install_dist
@@ -204,6 +209,9 @@ case "${1}" in
         install_scripts
         install_scripts_conf
     ;;
+    utils)
+        install_utils
+    ;;
     clean )
         rm -f "${CWD}/man"/*.1.gz
         rm -f "${CWD}/dist/issue"
@@ -219,8 +227,9 @@ usage:
 
 [./]make clean      - clean up
 [./]make install    - install everything
-[./]make scripts    - only install scripts + config
-[./]make updateconf - only install config
+[./]make scripts    - only install system administration scripts + config
+[./]make updateconf - only update system administration scripts configuration
+[./]make utils      - only install shell utilities
 "
     ;;
 esac

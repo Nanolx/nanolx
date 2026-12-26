@@ -1,6 +1,6 @@
 # Nanolx
 
-`Nanolx` is a set of meta-packages, configuration files (optionally, maintained through scripts) and [scripts](#scripts), I use on my `Debian GNU/Linux` machines.
+`Nanolx` is a set of meta-packages, configuration files (optionally, maintained through scripts), [scripts](#scripts), [utilities](#utilities), I use on my `Debian GNU/Linux` machines. The differenciation between *scripts* and *utilities* might be arbitrary, so for clearification: *scripts* alter system or user configuration, where *utilities* are general shell utilities.
 
 **Note:** starting with version 5.0.0 `Nanolx` diverts the following system files to identify the system as `Nanolx` rather than `Debian GNU/Linux` (but "like" `Debian` for compatibility):
 
@@ -64,19 +64,7 @@ then proceed to install. Install either
 
 ## For non Debian GNU/Linux-Users
 
-On `Debian`-based distributions (like `Ubuntu`) you'll likely not be able to meet all dependecies of the meta-packages. In that case you can use
-
-    [./]make install
-
-to install included scripts (see below), configurations and themes. If you only want to install the scripts, use
-
-    [./]make scripts
-
-and lastly if you only want to update the configuration files the scripts, use
-
-    [./]make updateconf
-
-On non Debian-based distributions you'll be able to use the [scripts](#scripts):
+On `Debian`-based distributions (like `Ubuntu`) you'll likely not be able to meet all dependecies of the meta-packages. On non Debian-based distributions you'll be able to use the following system administration [scripts](#scripts):
 
 * `hugo-push`
 * `nanolx-backup` (if `systemd` is in use)
@@ -86,7 +74,12 @@ On non Debian-based distributions you'll be able to use the [scripts](#scripts):
 * `nanolx-pam-yubikey`
 * `nanolx-refind`
 
-you may want to install them manually if desired.
+you may want to install them manually if desired. The general [utilities](#utilities) work on all GNU/Linux distributions. Use the following commands to install the desired components:
+
+* ./make install    - install everything
+* ./make scripts    - only install system administration scripts + config
+* ./make updateconf - only update system administration scripts configuration
+* ./make utils      - only install general shell utilities
 
 ## License
 
@@ -144,7 +137,7 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
 
 ## Scripts
 
-`Nanolx` includes a set of scripts, all ship their own manpage (`man <scriptname>`) and bash completion.
+`Nanolx` includes a set of system administration scripts, all ship their own manpage (`man <scriptname>`) and bash completion.
 
 1. `nanolx-base`
     1. `nanolx-backup`   create and manage `systemd` timers for rsync backups alternatively create backup triggers for when a specific device/partition was plugged in (sends desktop notifications).
@@ -173,10 +166,6 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
         - mscorefonts (old Microsoft Fonts, free to use, still required by some old applications/games)
 4. `nanolx-citrix-config`
     1. `nanolx-ctx`      see [Citrix](#citrix) below
-5. `nanolx-devel-cli`
-    1. `nvlist`        script written by `Mistral` which works like `nvmcp`, but prints the URL of the update aswell, honours `nvchecker` settings.
-6. `nanolx-net`
-    1. `hugo-push`     simple script to build a `hugo` website and push it to webspace using lftp, uses a configuration file.
 7. `nanolx-yubikey`
     1. `nanolx-pam-yubikey`  script to enable password-less logins when a recognized `Yubikey` is plugged in, using **PAM**, currently hooked-into **PAM** modules:
         - login
@@ -190,8 +179,57 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
         optionally, the script can tell `logind` to lock the session, as soon as the `Yubikey` is plugged out.
 8. `nanolx-themes`
     1. `nanolx-refind`   simple script to manage `rEFInd` bootloader themes, supports showing installed themes, setting theme, showing current theme in use or reverting to default, aswell as ensuring `refind` stays default when `grub` or `shim` got updated.
-9. `nanolx-x11`
+96. `nanolx-x11`
     1. `nanolx-gtksettings-kde`     This scripts reads KDE's theme, icon, font, toolbar settings and creates Gtk3 (through ini file) and Gtk4 (through gsettings) configuration, as close as possible. Note that Adwaita apps may ignore some settings, additionally you may apply those settings to **root** aswell (imagine opening `Synaptic` at night without beeing blinded).
+
+## Utilities
+
+`Nanolx` includes a set of general shell utilities, all ship their own manpage (`man <util>`) and bash completion.
+
+**Note:** Theese have been part of `BashStyle-NG` until version 11.6, but moved to `Nanolx` as of version `BashStyle-NG` 11.7, respectively `Nanolx` 5.1.0.
+
+1. `nanolx-base`
+     1. `basefile`      variant of `basename` for files
+     2. `batchrename`   batch rename files in NAME-NNN.SUFFIX scheme, with additonal options
+     3. `box`           create a boxes around text
+     4. `camelcase`     camelcase transform string
+     5. `check`         additional test functions (like check if value is integer, float or boolean true/false)
+     6. `convasc`       convert ascii char to numerical equivalents
+     7. `convbin`       convert binaries to other numerical equivalents
+     8. `convdec`       convert decimals to other numerical equivalents
+     9. `convhex`       convert hexadecimals to other numerical equivalents
+    10. `convoct`       convert octals to other numerical equivalents
+    11. `convtemp`      convert between °C, °F and °K
+    12. `crypt`         crypt input string by shift 13 (also known as ceasars code)
+    13. `deadlink`      find dead links
+    14. `empty`         find empty files
+    15. `list`          various `ls` variants
+    16. `loop`          search for file inside colon-separated list of directories
+    17. `map`           run a command on given files or directories
+    18. `nanolx-help`   util to display fancy, colorful help messages
+    19. `nseq`          print a sequence of numbers from X to Y of same width
+    20. `power`         calculate powers of numbers
+    21. `progressbar`   display a progressbar while given PID is running, with five visual styles
+    22. `radical`       calculate square root of a number
+    23. `random`        print random numbers or strings, with several otpions
+    24. `randomfile`    run a command on a random file
+    25. `round`         round number
+    26. `ruler`         print a numbered ruler on the terminal
+    27. `sufffix`       fix suffix for files (uses mimetype database)
+    28. `treefind`      `tree`-ified variant of `find`
+    29. `xmlpager`      pager for xml files with highlighted text
+2. `nanolx-admin`
+    1. `ngroups`        show groups current or given user is **not** part of
+    2. `psgrep`         find process by name, like `pgrep`, but prints more information
+    3. `systemkit`      show various system information, eg.: show cpu load, battery, used/free RAM
+    4. `treeps`         `tree`-ified variant of `ps`
+3. `nanolx-devel-android`
+    1. `apkdump`        grab apk infos using `aapt`
+4. `nanolx-devel-cli`
+    1. `gitkit`         various companion functions for `git`
+    2. `nvlist`         util written by `Mistral` which works like `nvmcp`, but prints the URL of the update aswell, honours `nvchecker` settings.
+5. `nanolx-net`
+    1. `hugo-push`      simple util to build a `hugo` website and push it to webspace using lftp, uses a configuration file.
 
 ## Themes
 

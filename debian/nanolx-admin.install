@@ -1,1 +1,5 @@
+usr/bin/ngroups
+usr/bin/psgrep
+usr/bin/systemkit
+usr/bin/treeps
 usr/share/applications/cockpit.desktop

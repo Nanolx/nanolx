@@ -1,3 +1,4 @@
+usr/bin/gitkit
 usr/bin/nvlist
 usr/share/man/man1/nvlist.1.gz
 usr/share/bash-completion/completions/nvlist
