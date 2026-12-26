@@ -1,0 +1,16 @@
+# Translation template for Nanolx nanolx-scripts.
+# Copyright (C) 2026 Christopher Roy Bratušek <nano@jpberlin.de>
+# This file is distributed under the GNU GPL v3 (or newer).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Nanolx nanolx-scripts\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 19:30+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
