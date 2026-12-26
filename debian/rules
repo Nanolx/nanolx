@@ -4,4 +4,4 @@
 	dh $@
 
 override_dh_auto_install:
-	dh_auto_install -- DESTDIR=$(CURDIR)/debian/tmp prefix=/usr install-full
+	dh_auto_install -- DESTDIR=$(CURDIR)/debian/tmp PREFIX=/usr install-full

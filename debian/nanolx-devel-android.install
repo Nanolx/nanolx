@@ -1,1 +1,3 @@
 usr/bin/apkdump
+usr/share/man/man1/apkdump.1.gz
+usr/share/bash-completion/completions/apkdump

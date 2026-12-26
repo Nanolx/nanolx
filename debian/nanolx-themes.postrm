@@ -13,13 +13,17 @@ case "${1}" in
             fi
         fi
 
-        REFIND_CONF="/boot/efi/EFI/refind/refind.conf"
-        if [ -f "$REFIND_CONF" ]; then
-            if [ ! -d "/boot/efi/EFI/refind/themes/rEFInd-digital-void/" ]; then
+        REFIND_CONF=$(find /boot /efi -type f -path '*/refind/refind.conf' -print 2>/dev/null | head -n 1)
+        if [ -n "$REFIND_CONF" ]; then
+            REFIND_DIR="$(dirname "$REFIND_CONF")"
+            if [ ! -d "${REFIND_DIR}/themes/rEFInd-digital-void/" ]; then
                 echo "Unsetting rEFInd-digital-void as default rEFInd theme."
 
                 sed -i '/include themes\/rEFInd-digital-void\/theme.conf/d' "$REFIND_CONF"
                 sed -i '/# Added by nanolx-themes on first install/d' "$REFIND_CONF"
+            fi
+            if [ -f "${REFIND_CONF}.nanolx-bak" ]; then
+                mv "${REFIND_CONF}.nanolx-bak" "$REFIND_CONF"
             fi
         fi
     ;;

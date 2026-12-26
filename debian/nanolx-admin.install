@@ -3,3 +3,11 @@ usr/bin/psgrep
 usr/bin/systemkit
 usr/bin/treeps
 usr/share/applications/cockpit.desktop
+usr/share/man/man1/ngroups.1.gz
+usr/share/bash-completion/completions/ngroups
+usr/share/man/man1/psgrep.1.gz
+usr/share/bash-completion/completions/psgrep
+usr/share/man/man1/systemkit.1.gz
+usr/share/bash-completion/completions/systemkit
+usr/share/man/man1/treeps.1.gz
+usr/share/bash-completion/completions/treeps

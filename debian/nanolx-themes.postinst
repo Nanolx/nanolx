@@ -18,15 +18,15 @@ if [ "$1" = "configure" ] && [ -z "$2" ]; then
         fi
     fi
 
-    REFIND_CONF="/boot/efi/EFI/refind/refind.conf"
-    if [ -f "$REFIND_CONF" ]; then
-        if [ -d "/boot/efi/EFI/refind/themes/rEFInd-digital-void/" ]; then
-            echo "Setting rEFInd-digital-void as default rEFInd theme."
-            sed -e '/^include.*themes/d' -i "$REFIND_CONF"
-            echo "" >> "$REFIND_CONF"
-            echo "# Added by nanolx-themes on first install" >> "$REFIND_CONF"
-            echo "include themes/rEFInd-digital-void/theme.conf" >> "$REFIND_CONF"
-        fi
+    REFIND_CONF=$(find /boot /efi -type f -path '*/refind/refind.conf' -print 2>/dev/null | head -n 1)
+    REFIND_DIR="$(dirname "$REFIND_CONF")"
+    if [ -n "$REFIND_CONF" ] && [ -d "${REFIND_DIR}/themes/rEFInd-digital-void/" ]; then
+        echo "Setting rEFInd-digital-void as default rEFInd theme."
+        cp -a "$REFIND_CONF" "${REFIND_CONF}.nanolx-bak"
+        sed -e '/^include.*themes/d' -i "$REFIND_CONF"
+        echo "" >> "$REFIND_CONF"
+        echo "# Added by nanolx-themes on first install" >> "$REFIND_CONF"
+        echo "include themes/rEFInd-digital-void/theme.conf" >> "$REFIND_CONF"
     fi
 fi
 

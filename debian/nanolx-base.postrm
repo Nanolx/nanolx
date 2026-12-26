@@ -2,31 +2,13 @@
 set -e
 
 if [ "$1" = "remove" ] || [ "$1" = "abort-install" ] || [ "$1" = "disappear" ] || [ "$1" = "purge" ]; then
-    rm -f /usr/lib/os-release
-    dpkg-divert --package nanolx-base --remove --rename \
-        --divert /usr/lib/os-release.debian /usr/lib/os-release
-
-    rm -f /etc/issue
-    dpkg-divert --package nanolx-base --remove --rename \
-        --divert /etc/issue.debian /etc/issue
-
-    rm -f /etc/issue.net
-    dpkg-divert --package nanolx-base --remove --rename \
-        --divert /etc/issue.net.debian /etc/issue.net
-
-    rm -f /etc/motd
-    dpkg-divert --package nanolx-base --remove --rename \
-        --divert /etc/motd.debian /etc/motd
-
-    rm -f /etc/xdg/kcm-about-distrorc
-    dpkg-divert --package nanolx-base --remove --rename \
-        --divert /etc/xdg/kcm-about-distrorc.debian \
-        /etc/xdg/kcm-about-distrorc
-
-    rm -f /etc/kmscon/kmscon.conf
-    dpkg-divert --package nanolx-base --remove --rename \
-        --divert /etc/kmscon/kmscon.conf.debian \
-        /etc/kmscon/kmscon.conf
+    for f in /usr/lib/os-release /etc/issue /etc/issue.net /etc/motd \
+             /etc/xdg/kcm-about-distrorc /etc/kmscon/kmscon.conf; do
+        rm -f "${f}"
+        # guard: diversion may not exist (e.g. abort-install after failed preinst)
+        dpkg-divert --package nanolx-base --remove --rename \
+            --divert "${f}.debian" "${f}" 2>/dev/null || true
+    done
 fi
 
 #DEBHELPER#
