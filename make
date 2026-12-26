@@ -158,6 +158,13 @@ install_utils () {
             sed -e "s/@VERSION@/${version}/g;s/@BUILDDATE@/${builddate}/g;s/@CODENAME@/${codename}/g" -i \
                 "${WORKDIR}/nanolx-help"
             install bin "${WORKDIR}/nanolx-help" bin/
+            if [ -f "${CWD}/man/nanolx-help.1" ]; then
+                gzip -c "${CWD}/man/nanolx-help.1" > "${WORKDIR}/nanolx-help.1.gz"
+                install data "${WORKDIR}/nanolx-help.1.gz" share/man/man1/
+            fi
+            if [ -f "${CWD}/completion/nanolx-help" ]; then
+                install data "${CWD}/completion/nanolx-help" share/bash-completion/completions/
+            fi
         elif [[ "${name}" == *.in ]]; then
             continue
         else
