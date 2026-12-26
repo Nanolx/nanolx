@@ -196,30 +196,31 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
      3. `box`           create a boxes around text
      4. `camelcase`     camelcase transform string
      5. `check`         additional test functions (like check if value is integer, float or boolean true/false)
-     6. `convasc`       convert ascii char to numerical equivalents
-     7. `convbin`       convert binaries to other numerical equivalents
-     8. `convdec`       convert decimals to other numerical equivalents
-     9. `convhex`       convert hexadecimals to other numerical equivalents
-    10. `convoct`       convert octals to other numerical equivalents
-    11. `convtemp`      convert between °C, °F and °K
-    12. `crypt`         crypt input string by shift 13 (also known as ceasars code)
-    13. `deadlink`      find dead links
-    14. `empty`         find empty files
-    15. `list`          various `ls` variants
-    16. `loop`          search for file inside colon-separated list of directories
-    17. `map`           run a command on given files or directories
-    18. `nanolx-help`   util to display fancy, colorful help messages
-    19. `nseq`          print a sequence of numbers from X to Y of same width
-    20. `power`         calculate powers of numbers
-    21. `progressbar`   display a progressbar while given PID is running, with five visual styles
-    22. `radical`       calculate square root of a number
-    23. `random`        print random numbers or strings, with several options
-    24. `randomfile`    run a command on a random file
-    25. `round`         round number
-    26. `ruler`         print a numbered ruler on the terminal
-    27. `sufffix`       fix suffix for files (uses mimetype database)
-    28. `treefind`      `tree`-ified variant of `find`
-    29. `xmlpager`      pager for xml files with highlighted text
+     6. `cleannames`    cleans up file or directory names for Windows compatibility, cleans up file for directory names when those aren't correct UTF-8 (e.g.: japanese filenames get scrambled by some unpacking tools)
+     7. `convasc`       convert ascii char to numerical equivalents
+     8. `convbin`       convert binaries to other numerical equivalents
+     9. `convdec`       convert decimals to other numerical equivalents
+    10. `convhex`       convert hexadecimals to other numerical equivalents
+    11. `convoct`       convert octals to other numerical equivalents
+    12. `convtemp`      convert between °C, °F and °K
+    13. `crypt`         crypt input string by shift 13 (also known as ceasars code)
+    14. `deadlink`      find dead links
+    15. `empty`         find empty files
+    16. `list`          various `ls` variants
+    17. `loop`          search for file inside colon-separated list of directories
+    18. `map`           run a command on given files or directories
+    19. `nanolx-help`   util to display fancy, colorful help messages
+    20. `nseq`          print a sequence of numbers from X to Y of same width
+    21. `power`         calculate powers of numbers
+    22. `progressbar`   display a progressbar while given PID is running, with five visual styles
+    23. `radical`       calculate square root of a number
+    24. `random`        print random numbers or strings, with several options
+    25. `randomfile`    run a command on a random file
+    26. `round`         round number
+    27. `ruler`         print a numbered ruler on the terminal
+    28. `sufffix`       fix suffix for files (uses mimetype database)
+    29. `treefind`      `tree`-ified variant of `find`
+    30. `xmlpager`      pager for xml files with highlighted text
 2. `nanolx-admin`
     1. `ngroups`        show groups current or given user is **not** part of
     2. `psgrep`         find process by name, like `pgrep`, but prints more information

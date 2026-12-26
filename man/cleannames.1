@@ -1,0 +1,86 @@
+.TH CLEAN-NAMES 1 "2026-12-24" "clean-names" "User Commands"
+.SH NAME
+clean-names \- sanitize file/directory names for Windows compatibility
+.SH SYNOPSIS
+.B clean-names
+[\fB\-n\fR | \fB\-\-dry\-run\fR]
+.I path
+.RB [/]
+.SH DESCRIPTION
+.B clean-names
+renames files and directories so that their names are usable on Windows.
+The trailing slash of the argument is decisive, analogous to
+.BR rsync (1):
+.RS
+.TP
+.BI path /
+clean the names of all entries
+.I inside
+.B path
+(recursively, bottom-up: contents of subdirectories first, then the entry
+itself).
+.TP
+.B path
+clean only the name of
+.B path
+itself (file or directory); its contents are left untouched.
+.RE
+.PP
+The following transformations are applied to each name:
+.RS
+.IP \(bu 2
+All characters not allowed on Windows
+.RB ( "< > : \" / \\ | ? *"
+and control characters 0x00\(en0x1F) are removed
+.B without replacement
+(no substitute character).
+.IP \(bu
+Trailing dots and spaces are stripped (Windows forbids names ending with
+them).
+.IP \(bu
+Wrongly encoded names are repaired to proper UTF-8: if the raw bytes are not
+valid UTF-8, a legacy encoding is guessed (Japanese cp932/Shift_JIS/EUC-JP/
+ISO-2022-JP first, then Big5/GBK/EUC-KR/CP949, then CP1252/Latin-1,
+preferring results containing CJK characters); if the name is valid UTF-8
+but looks like double-encoded mojibake (UTF-8 misread as Latin-1/CP1252), the
+double encoding is reversed.
+.IP \(bu
+Otherwise all scripts are treated identically: multi-byte UTF-8 characters
+are preserved completely, only ASCII control and Windows special characters
+are removed.
+.RE
+.PP
+Names are never overwritten: if the cleaned target name already exists, the
+entry is skipped with a warning. If a name would become empty, it is skipped
+with a warning. Reserved Windows device names (CON, PRN, AUX, NUL, COM1\(en9,
+LPT1\(en9) contain no forbidden characters and are only reported as a warning.
+.PP
+Every run reports the outcome: RENAMED/WOULD RENAME lines per change, a
+summary line in directory mode, and
+.B "OK: ... already clean"
+for a single path that needs no change (also in dry-run mode).
+.SH OPTIONS
+.TP
+.BR \-n ", " \-\-dry\-run
+Only print what would be renamed (WOULD RENAME), change nothing.
+.TP
+.BR \-h ", " \-\-help
+Print a short usage text and exit.
+.SH EXAMPLES
+.TP
+.B clean-names -n /srv/share/
+Dry run: show which entries inside /srv/share would be renamed.
+.TP
+.B clean-names /srv/share/
+Recursively clean all names inside /srv/share.
+.TP
+.B clean-names '/mnt/backup/My: Folder'
+Clean only the name of the directory itself.
+.SH NOTES
+Implemented in Python; requires
+.BR python3 (1).
+.SH SEE ALSO
+.BR rsync (1),
+.BR convmv (1)
+.SH AUTHOR
+Maintained in Nanolx/mistral-shelf.

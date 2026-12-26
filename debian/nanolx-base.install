@@ -10,6 +10,7 @@ usr/bin/batchrename
 usr/bin/box
 usr/bin/camelcase
 usr/bin/check
+usr/bin/cleannames
 usr/bin/convasc
 usr/bin/convbin
 usr/bin/convdec

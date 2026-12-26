@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""clean-names -- sanitize file/directory names for Windows compatibility.
+
+Usage:
+    clean-names <path>/   clean the names of all entries inside <path> (recursive)
+    clean-names <path>    clean only the name of <path> itself (file or directory)
+
+The trailing / is decisive, analogous to rsync <dir>/ vs. <dir>.
+
+Each name is transformed as follows:
+  - all characters not allowed on Windows (< > : " / \\ | ? * and control
+    characters 0x00-0x1F) are removed without replacement (no substitute char)
+  - trailing dots and spaces are stripped (Windows forbids names ending with them)
+  - wrongly encoded names are repaired to proper UTF-8: raw bytes that are not
+    valid UTF-8 are decoded from a guessed legacy encoding (Japanese cp932/
+    Shift_JIS/EUC-JP/ISO-2022-JP first, then Big5/GBK/EUC-KR/CP949, then
+    CP1252/Latin-1, preferring results containing CJK characters); valid
+    UTF-8 that looks like double-encoded mojibake (UTF-8 misread as
+    Latin-1/CP1252) is reversed
+  - otherwise all scripts are treated identically: multi-byte UTF-8 characters
+    are preserved, only ASCII control and Windows special characters are removed
+
+Names are never overwritten: if the cleaned target name already exists, the
+entry is skipped with a warning. If a name would become empty, it is skipped
+with a warning. Reserved Windows device names (CON, PRN, AUX, NUL, COM1-9,
+LPT1-9) contain no forbidden characters and are only reported as a warning.
+
+Every run reports what happened: RENAMED/WOULD RENAME lines per change, a
+summary line in directory mode, and "OK: ... already clean" for a single path
+that needs no change.
+"""
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+WINDOWS_INVALID = set('<>:"/\\|?*')
+RESERVED = ({"CON", "PRN", "AUX", "NUL"}
+            | {f"COM{i}" for i in range(1, 10)}
+            | {f"LPT{i}" for i in range(1, 10)})
+
+
+def fix_encoding(raw: bytes) -> bytes:
+    """Return the file name bytes as proper UTF-8 (original bytes if not possible)."""
+    try:
+        s = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        s = None
+    if s is not None:
+        # double encoding: UTF-8 misread as Latin-1/CP1252
+        for enc in ("cp1252", "latin-1"):
+            try:
+                fixed = s.encode(enc).decode("utf-8")
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                continue
+            if fixed != s:
+                s = fixed
+                break
+        return s.encode("utf-8")
+    # not valid UTF-8: guess a legacy encoding (Japanese encodings first)
+    candidates = ("cp932", "shift_jis", "euc-jp", "iso2022-jp",
+                  "big5", "gbk", "euc-kr", "cp949",
+                  "cp1252", "latin-1")
+    best = None
+    for enc in candidates:
+        try:
+            t = raw.decode(enc)
+        except (UnicodeDecodeError, LookupError, ValueError):
+            continue
+        if "\ufffd" in t:
+            continue
+        score = sum(1 for c in t if ord(c) >= 0x2E80)  # prefer CJK / non-Latin
+        if best is None or score > best[0]:
+            best = (score, t)
+    return best[1].encode("utf-8") if best else raw
+
+
+def sanitize(raw: bytes) -> bytes:
+    """Clean one name (raw bytes) -> cleaned name (raw bytes, UTF-8)."""
+    s = fix_encoding(raw).decode("utf-8", "surrogateescape")
+    s = "".join(c for c in s if ord(c) >= 0x20 and c not in WINDOWS_INVALID)
+    s = s.rstrip(". ")
+    return s.encode("utf-8", "surrogateescape")
+
+
+def warn_reserved(name: str) -> None:
+    if name.split(".")[0].upper() in RESERVED:
+        print(f"WARNING: '{name}' is a reserved Windows name (left unchanged)", file=sys.stderr)
+
+
+def rename_one(path: Path, dry: bool) -> str:
+    """Clean one entry; returns 'renamed'/'would'/'skipped'/'clean'."""
+    raw_name = os.fsencode(path.name)
+    if not raw_name:
+        return "clean"
+    new_raw = sanitize(raw_name)
+    if not new_raw:
+        print(f"WARNING: '{path}' would be empty after cleaning -> skipped", file=sys.stderr)
+        return "skipped"
+    if new_raw == raw_name:
+        return "clean"
+    target = path.with_name(os.fsdecode(new_raw))
+    if target.exists() or target.is_symlink():
+        print(f"SKIPPED (target exists): '{path}' -> '{target}'", file=sys.stderr)
+        return "skipped"
+    warn_reserved(os.fsdecode(new_raw))
+    if dry:
+        print(f"WOULD RENAME: '{path}' -> '{target}'")
+        return "would"
+    os.rename(path, target)
+    print(f"RENAMED: '{path}' -> '{target}'")
+    return "renamed"
+
+
+def process_dir(dirpath: Path, dry: bool) -> dict:
+    # bottom-up: contents of subdirectories first, then the entry itself
+    counts = {"renamed": 0, "would": 0, "skipped": 0, "clean": 0}
+    for entry in sorted(dirpath.iterdir(), key=lambda p: os.fsencode(p.name)):
+        if entry.is_dir() and not entry.is_symlink():
+            for k, v in process_dir(entry, dry).items():
+                counts[k] += v
+        counts[rename_one(entry, dry)] += 1
+    return counts
+
+
+def print_summary(counts: dict, dry: bool) -> None:
+    changed = counts["would"] if dry else counts["renamed"]
+    verb = "would be renamed" if dry else "renamed"
+    print(f"Summary: {changed} {verb}, {counts['skipped']} skipped, "
+          f"{counts['clean']} already clean")
+
+
+def main() -> None:
+    # file names may contain raw bytes that are not valid UTF-8; print them as-is
+    sys.stdout.reconfigure(errors="surrogateescape")
+    sys.stderr.reconfigure(errors="surrogateescape")
+    parser = argparse.ArgumentParser(
+        prog="clean-names",
+        description="Sanitize file/directory names for Windows compatibility. "
+                    "A trailing / cleans all entries inside the directory recursively; "
+                    "without / only the given path itself is renamed.",
+    )
+    parser.add_argument("-n", "--dry-run", action="store_true",
+                        help="only show what would be renamed")
+    parser.add_argument("path", help="path to clean; append / to clean its contents")
+    args = parser.parse_args()
+
+    target = args.path
+    contents = target.endswith("/")
+    if contents:
+        target = target.rstrip("/")
+    if not target:
+        parser.error("path must not be empty")
+    p = Path(target)
+    if not p.exists() and not p.is_symlink():
+        print(f"Error: '{target}' not found", file=sys.stderr)
+        sys.exit(1)
+    if contents:
+        if not p.is_dir():
+            print(f"Error: '{target}/' is not a directory", file=sys.stderr)
+            sys.exit(1)
+        print_summary(process_dir(p, args.dry_run), args.dry_run)
+    else:
+        if rename_one(p, args.dry_run) == "clean":
+            print(f"OK: '{target}' already clean")
+
+
+if __name__ == "__main__":
+    main()

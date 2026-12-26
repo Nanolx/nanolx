@@ -1,0 +1,25 @@
+# bash completion for clean-names
+
+_cleannames() {
+    local cur prev opts
+    COMPREPLY=()
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD-1]}"
+    opts="-n --dry-run -h --help"
+
+    if [[ "${cur}" == -* ]]; then
+        COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+        return 0
+    fi
+
+    # arguments are paths; a trailing / selects "clean the contents" mode,
+    # so complete directories with a trailing slash appended
+    if [[ "${cur}" == */ ]]; then
+        COMPREPLY=( $(compgen -d -S / -- "${cur}") )
+    else
+        COMPREPLY=( $(compgen -d -S / -- "${cur}") $(compgen -f -- "${cur}") )
+    fi
+    return 0
+}
+
+complete -F _cleannames cleannames
