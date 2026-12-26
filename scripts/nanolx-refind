@@ -13,9 +13,10 @@ if (( EUID != 0 )); then
     exit 1
 fi
 
-refind_base=$(find /boot -type d -name 'refind')
+# any refind dir (under /boot or /efi) that actually contains a refind.conf; first match wins
+refind_base=$(find /boot /efi -type d -name 'refind' -exec test -f {}/refind.conf \; -print 2>/dev/null | head -n 1)
 if [ ! -d "${refind_base}" ]; then
-    echo "$(eval_gettext "no folder 'refind' found anywhere in /boot")"
+    echo "$(eval_gettext "no folder 'refind' with refind.conf found under /boot or /efi")"
     exit 1
 fi
 
