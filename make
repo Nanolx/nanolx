@@ -2,6 +2,12 @@
 
 CWD=$(dirname "$(readlink -m "${BASH_SOURCE[0]}")")
 PREFIX=${PREFIX:-/usr}
+MANIFEST="${DESTDIR}${PREFIX}/share/nanolx/installed-files"
+
+# generated files (rendered dist files, gzipped manpages) are built here
+# instead of polluting the source tree
+WORKDIR=$(mktemp -d "${TMPDIR:-/tmp}/nanolx-make.XXXXXX")
+trap 'rm -rf "${WORKDIR}"' EXIT
 
 _deb_version=$(sed -n '1s/.*(\([^)]*\)).*/\1/p' "${CWD}/debian/changelog")
 if [[ ${_deb_version} =~ :([0-9.]+)\.([0-9]{8})- ]]; then
@@ -96,12 +102,23 @@ install () {
         *  )    local in="${CWD}/${2}" ;;
     esac
 
+    mkdir -p "${dest}"
+
     case "${1}" in
         data )  cp "${in}" "${dest}/$(basename "${2}")" ;;
         bin  )  cp "${in}" "${dest}/$(basename "${2}")"
                 chmod +x "${dest}/$(basename "${2}")" ;;
         dir  )  cp -r "${in}" "${dest}/" ;;
     esac
+
+    mkdir -p "$(dirname "${MANIFEST}")"
+    echo "${dest}/$(basename "${2}")" >> "${MANIFEST}"
+}
+
+finalize_manifest () {
+    if [ -f "${MANIFEST}" ]; then
+        sort -u "${MANIFEST}" -o "${MANIFEST}"
+    fi
 }
 
 install_scripts () {
@@ -113,8 +130,8 @@ install_scripts () {
     done
     for script in "${BIN_SCRIPTS[@]}" "${SBIN_SCRIPTS[@]}"; do
         if [ -f "${CWD}/man/${script}.1" ]; then
-            gzip "${CWD}/man/${script}.1" -c > "${CWD}/man/${script}.1.gz"
-            install data "${CWD}/man/${script}.1.gz" share/man/man1/
+            gzip -c "${CWD}/man/${script}.1" > "${WORKDIR}/${script}.1.gz"
+            install data "${WORKDIR}/${script}.1.gz" share/man/man1/
         fi
         if [ -f "${CWD}/completion/${script}" ]; then
             install data "${CWD}/completion/${script}" share/bash-completion/completions/
@@ -129,8 +146,19 @@ install_scripts_conf () {
 }
 
 install_utils () {
+    local util name
     for util in "${CWD}/utils"/*; do
         install bin "${util}" bin/
+    done
+    for util in "${CWD}/utils"/*; do
+        name=$(basename "${util}")
+        if [ -f "${CWD}/man/${name}.1" ]; then
+            gzip -c "${CWD}/man/${name}.1" > "${WORKDIR}/${name}.1.gz"
+            install data "${WORKDIR}/${name}.1.gz" share/man/man1/
+        fi
+        if [ -f "${CWD}/completion/${name}" ]; then
+            install data "${CWD}/completion/${name}" share/bash-completion/completions/
+        fi
     done
 }
 
@@ -166,24 +194,54 @@ install_dist () {
 install_release () {
     # disguise our Debian as Nanolx
     for file in os-release kcm-about-distrorc issue issue.net; do
-        cp "${CWD}/dist/${file}.in" "${CWD}/dist/${file}"
+        cp "${CWD}/dist/${file}.in" "${WORKDIR}/${file}"
         sed -e "s/@VERSION@/${version}/g;s/@BUILDDATE@/${builddate}/g;s/@CODENAME@/${codename}/g" -i \
-            "${CWD}/dist/${file}"
+            "${WORKDIR}/${file}"
     done
 
-    install data "${CWD}/dist/os-release" lib/
-    install data "${CWD}/dist/kcm-about-distrorc" /etc/xdg/
+    install data "${WORKDIR}/os-release" lib/
+    install data "${WORKDIR}/kcm-about-distrorc" /etc/xdg/
     install data "${CWD}/dist/config.jsonc" /etc/fastfetch/
     install data "${CWD}/dist/kmscon.conf" /etc/kmscon/
 
     for conf in "${ETC_FILES[@]}"; do
-        install data "${CWD}/dist/${conf}" /etc/
+        # issue and issue.net are rendered from .in templates into WORKDIR,
+        # motd has no template and is installed as-is from dist/
+        if [ -f "${WORKDIR}/${conf}" ]; then
+            install data "${WORKDIR}/${conf}" /etc/
+        else
+            install data "${CWD}/dist/${conf}" /etc/
+        fi
     done
 
     # branding for cockpit
     for file in "${BRANDING_FILES[@]}"; do
         install data "${CWD}/dist/${file}" share/cockpit/branding/nanolx/
     done
+}
+
+uninstall () {
+    if [ ! -f "${MANIFEST}" ]; then
+        echo "no install manifest found at ${MANIFEST} - nothing to uninstall" >&2
+        exit 1
+    fi
+
+    while IFS= read -r file; do
+        if [ -e "${file}" ] || [ -L "${file}" ]; then
+            rm -f "${file}"
+            echo "removed ${file}"
+        fi
+    done < <(sort -u "${MANIFEST}")
+
+    # remove directories created by create_dirs if now empty
+    for dir in "${dirs[@]}"; do
+        rmdir "${DESTDIR}${dir}" 2>/dev/null
+    done
+    rmdir "${DESTDIR}${PREFIX}/share/nanolx/skel" 2>/dev/null
+    rmdir "${DESTDIR}${PREFIX}/share/nanolx" 2>/dev/null
+
+    rm -f "${MANIFEST}"
+    echo "uninstall complete"
 }
 
 case "${1}" in
@@ -195,24 +253,30 @@ case "${1}" in
         install_skel
         install_apt
         install_dist
+        finalize_manifest
     ;;
     install-release)
         install_release
+        finalize_manifest
     ;;
     uninstall)
-        echo "nothing yet"
+        uninstall
     ;;
     updateconf)
         install_scripts_conf
+        finalize_manifest
     ;;
     scripts)
         install_scripts
         install_scripts_conf
+        finalize_manifest
     ;;
     utils)
         install_utils
+        finalize_manifest
     ;;
     clean )
+        # remove legacy generated files from older versions of this script
         rm -f "${CWD}/man"/*.1.gz
         rm -f "${CWD}/dist/issue"
         rm -f "${CWD}/dist/issue.net"
@@ -225,11 +289,12 @@ Nanolx (${version} ${builddate}) install script
 
 usage:
 
-[./]make clean      - clean up
+[./]make clean      - clean up legacy generated files
 [./]make install    - install everything
-[./]make scripts    - only install system administration scripts + config
+[./]make scripts    - only install system administration scripts (incl. configuration, manpages + completions)
 [./]make updateconf - only update system administration scripts configuration
-[./]make utils      - only install shell utilities
+[./]make utils      - only install shell utilities (incl. manpages + completions)
+[./]make uninstall  - uninstall everything recorded in ${PREFIX}/share/nanolx/installed-files
 "
     ;;
 esac
