@@ -9,7 +9,6 @@
 #                                                       #
 #########################################################
 
-. gettext.sh
 export TEXTDOMAIN="nanolx-utils"
 
 HISTORY_FILE="${HOME}/.randomhistory"

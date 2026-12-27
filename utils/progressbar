@@ -14,7 +14,6 @@ SP_WIDTH=5.5
 SP_DELAY=0.2
 SP_STRING=${3:-'+     '}
 
-. gettext.sh
 export TEXTDOMAIN="nanolx-utils"
 
 case ${1} in

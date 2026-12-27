@@ -9,7 +9,6 @@
 #                                                       #
 #########################################################
 
-. gettext.sh
 export TEXTDOMAIN="nanolx-utils"
 
 check P xmlindent xmlpager || exit 1

@@ -9,7 +9,6 @@
 #                                                       #
 #########################################################
 
-. gettext.sh
 export TEXTDOMAIN="nanolx-utils"
 
 is_int () {

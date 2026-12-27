@@ -9,7 +9,6 @@
 #                                                       #
 #########################################################
 
-. gettext.sh
 export TEXTDOMAIN="nanolx-utils"
 REVERSE_NAME=0
 SORT_MODE=DEFAULT

@@ -1,6 +1,5 @@
 #!/bin/bash
 
-. gettext.sh
 export TEXTDOMAIN="nanolx-scripts"
 scriptname=$(basename ${0})
 APP_NAME="Nanolx Backup (USB Helper)"
