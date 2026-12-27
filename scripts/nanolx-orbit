@@ -27,11 +27,11 @@ check_sha256 () {
     local file="${2}"
 
     if ! echo "${checksum}" "${file}" | sha256sum -c &>/dev/null; then
-        echo "$(eval_gettext "SHA256 checksum for ${file} is wrong")"
+        printf "$(gettext "SHA256 checksum for %s is wrong")\n" ${file}
         rm "${file}"
         noinst=true
     else
-        echo "$(eval_gettext "SHA256 checksum for ${file} is correct")"
+        printf "$(gettext "SHA256 checksum for %s is correct")\n" ${file}
     fi
 }
 
@@ -52,7 +52,7 @@ is_installed () {
         echo "installed"
         return 0
     else
-        echo "$(eval_gettext "not installed")"
+        printf "$(gettext "not installed")\n"
         return 1
     fi
 }
@@ -62,7 +62,7 @@ fonts_installed () {
         echo "installed"
         return 0
     else
-        echo "$(eval_gettext "not installed")"
+        printf "$(gettext "not installed")\n"
         return 1
     fi
 }
@@ -85,9 +85,9 @@ download_package () {
     fi
 
     if [ -f "${final_out}" ]; then
-        echo -e "$(eval_gettext "\nPackage ${pkg} (${final_out}) already downloaded, verifying")"
+        printf "$(gettext "\nPackage %s (%s) already downloaded, verifying")\n" ${pkg} ${final_out}
     else
-        echo -e "$(eval_gettext "\nDownloading ${pkg}: (${final_out})")"
+        printf "$(gettext "\nDownloading %s: (%s)")\n" ${pkg} ${final_out}
         case "${download}" in
             *.zip )
                 curl ${curl_opts} "${url}" | bsdtar -xf- --no-same-permissions -C "${pkg_base}/"
@@ -108,7 +108,7 @@ install_package () {
         if [[ "${noinst}" = "false" ]]; then
             gdebi -nq "${pkg}"
         else
-            echo "$(eval_gettext "not installing ${pkg} due to wrong SHA256 checksum")"
+            printf "$(gettext "not installing %s due to wrong SHA256 checksum")\n" ${pkg}
         fi
     fi
 }
@@ -145,7 +145,7 @@ install_corefonts () {
             cabextract -q -L -F '*.ttf' "${exe}"
         done
 
-        echo "$(eval_gettext "installing Microsoft Core Fonts")"
+        printf "$(gettext "installing Microsoft Core Fonts")\n"
         mkdir -p "${mscorefonts_path}"
 
         for font in *.ttf; do
@@ -155,7 +155,7 @@ install_corefonts () {
         cd "${pkg_base}"
         rm -rf msfonts
 
-        echo "$(eval_gettext "updating font cache")"
+        printf "$(gettext "updating font cache")\n"
         fc-cache -f
     fi
 }
@@ -177,7 +177,7 @@ handle_packages () {
                 install_corefonts
             ;;
             * )
-                echo "$(eval_gettext "package ${pkg} unknown")"
+                printf "$(gettext "package %s unknown")\n" ${pkg}
             ;;
         esac
     done
@@ -189,7 +189,7 @@ shift
 case ${user_opt} in
     download )
         if [[ -z "${@}" ]]; then
-            echo "$(eval_gettext "no packages specified, exit.")"
+            printf "$(gettext "no packages specified, exit.")\n"
             exit 0
         else
             handle_packages dl "${@}"
@@ -198,7 +198,7 @@ case ${user_opt} in
 
     install )
         if [[ -z "${@}" ]]; then
-            echo "$(eval_gettext "no packages specified, exit.")"
+            printf "$(gettext "no packages specified, exit.")\n"
             exit 0
         else
             handle_packages in "${@}"
@@ -250,7 +250,7 @@ mscorefonts:        + [$(fonts_installed)]                  +
     ;;
 
     clear )
-        echo "$(eval_gettext "removing downloaded packages from ${pkg_base}")"
+        printf "$(gettext "removing downloaded packages from %s")\n" ${pkg_base}
         rm -fv "${pkg_base}"/*
     ;;
 

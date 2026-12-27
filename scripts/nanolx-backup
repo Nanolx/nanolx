@@ -65,11 +65,11 @@ manage_backups () {
                 esac
                 break
             else
-                echo "$(eval_gettext "Invalid choice")"
+                printf "$(gettext "Invalid choice")\n"
             fi
         done
     else
-        echo "$(eval_gettext "No timers created by ${scriptname}")"
+        printf "$(gettext "No timers created by %s")\n" ${scriptname}
     fi
 }
 
@@ -80,13 +80,13 @@ create_backup_timer () {
     period="${3:-daily}"
 
     if [ ! -d "${srcdir}" ]; then
-        echo "$(eval_gettext "Source directory: ${srcdir} does not exist!")"
+        printf "$(gettext "Source directory: %s does not exist!")\n" ${srcdir}
         exit 1
     fi
 
     # if systemd doesn't recognize the value of period, fallback to daily aswell
     if ! systemd-analyze calendar "${period}" &>/dev/null; then
-        echo "$(eval_gettext "period \"${period}\" not supported by systemd, falling back to \"daily\".")"
+        printf "$(gettext "period \"%s\" not supported by systemd, falling back to \"daily\".")\n" ${period}
         period="daily"
     fi
 
@@ -99,7 +99,7 @@ create_backup_timer () {
     timer="${scriptname}${name}.timer"
 
     if [ ! -d "$(dirname ${destdir})" ]; then
-        echo "$(eval_gettext "Toplevel directory: $(dirname ${destdir}) for backup does not exist!")"
+        printf "$(gettext "Toplevel directory: %s for backup does not exist!")\n" $(dirname ${destdir})
         exit 1
     fi
 
@@ -119,14 +119,14 @@ create_backup_usb () {
     uuid="${2}"
 
     if [ ! -d "${srcdir}" ]; then
-        echo "$(eval_gettext "Source directory: ${srcdir} does not exist!")"
+        printf "$(gettext "Source directory: %s does not exist!")\n" ${srcdir}
         exit 1
     fi
 
     if [[ ! "${uuid}" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]] && \
        [[ ! "${uuid}" =~ ^[0-9a-fA-F]{16}$ ]] && \
        [[ ! "${uuid}" =~ ^[0-9a-fA-F]{4}-[0-9a-fA-F]{4}$ ]]; then
-        echo "$(eval_gettext "The UUID ${uuid} is incorrect!")"
+        printf "$(gettext "The UUID %s is incorrect!")\n" ${uuid}
         exit 1
     fi
 
@@ -200,7 +200,7 @@ case "${1}" in
             done
             echo -e "${STRING}" | column -t
         else
-            echo "$(eval_gettext "No timers created by ${scriptname}")"
+            printf "$(gettext "No timers created by %s")\n" ${scriptname}
         fi
     ;;
 

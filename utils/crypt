@@ -15,8 +15,8 @@ export TEXTDOMAIN="nanolx-utils"
 case ${1} in
     --help | -h | "")
         nanolx-help\
-            -l "GNU GPL v3" -n "crypt" -s "$(eval_gettext "crypt input string by shift 13 (also known as ceasars code)")"\
-            -o "$(eval_gettext "text:|text to crypt")"
+            -l "GNU GPL v3" -n "crypt" -s "$(gettext "crypt input string by shift 13 (also known as ceasars code)")"\
+            -o "$(gettext "text:|text to crypt")"
     ;;
 
     *)

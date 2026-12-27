@@ -24,9 +24,9 @@ while [[ $# -gt 0 ]]; do
             ;;
         -h | --help)
             nanolx-help\
-                -l "GNU GPL v3" -n "sufffix" -s "$(eval_gettext "fix suffix for files")"\
-                -o "$(eval_gettext "v:|verbose output")"\
-                -o "$(eval_gettext "files:myfile.txt|file(s) to fix the suffix")"
+                -l "GNU GPL v3" -n "sufffix" -s "$(gettext "fix suffix for files")"\
+                -o "$(gettext "v:|verbose output")"\
+                -o "$(gettext "files:myfile.txt|file(s) to fix the suffix")"
             exit 0
             ;;
         *)
@@ -37,9 +37,9 @@ done
 
 if [[ $# -eq 0 ]]; then
     nanolx-help\
-        -l "GNU GPL v3" -n "sufffix" -s "$(eval_gettext "fix suffix for files")"\
-        -o "$(eval_gettext "v:|verbose output")"\
-        -o "$(eval_gettext "files:myfile.txt|file(s) to fix the suffix")"
+        -l "GNU GPL v3" -n "sufffix" -s "$(gettext "fix suffix for files")"\
+        -o "$(gettext "v:|verbose output")"\
+        -o "$(gettext "files:myfile.txt|file(s) to fix the suffix")"
     exit 1
 fi
 
@@ -59,10 +59,10 @@ for image in "$@"; do
     [[ "${image}" == "${target}" ]] && continue
 
     if [[ -e "${target}" ]]; then
-        echo "$(eval_gettext "target file \"${target}\" already exists, skipping \"${image}\"")" >&2
+        printf "$(gettext "target file \"%s\" already exists, skipping \"%s\"")\n" ${target} ${image} >&2
         continue
     fi
 
     mv "${mv_opts[@]}" -- "${image}" "${target}" || \
-        echo "$(eval_gettext "failed to rename \"${image}\"")" >&2
+        printf "$(gettext "failed to rename \"%s\"")\n" ${image} >&2
 done

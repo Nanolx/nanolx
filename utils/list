@@ -33,15 +33,15 @@ gen_stat_targets () {
 case ${1} in
     --help | -h | "")
         nanolx-help\
-            -l "GNU GPL v3" -n "list" -s "$(eval_gettext "various ls variants")"\
-            -o "$(eval_gettext "single:|one-column ls, directories first")"\
-            -o "$(eval_gettext "group:|show group for files in directory")"\
-            -o "$(eval_gettext "verbose:|detailed ls without hidden files")"\
-            -o "$(eval_gettext "detailed:|detailed ls including hidden files")"\
-            -o "$(eval_gettext "voctal:|detailed ls without hidden files (octal perms)")"\
-            -o "$(eval_gettext "doctal:|detailed ls including hidden files (octal perms)")"\
-            -o "$(eval_gettext "perm:|show plain and octal permissions for files")"\
-            -o "$(eval_gettext "owner:|show owner for files in directory")"
+            -l "GNU GPL v3" -n "list" -s "$(gettext "various ls variants")"\
+            -o "$(gettext "single:|one-column ls, directories first")"\
+            -o "$(gettext "group:|show group for files in directory")"\
+            -o "$(gettext "verbose:|detailed ls without hidden files")"\
+            -o "$(gettext "detailed:|detailed ls including hidden files")"\
+            -o "$(gettext "voctal:|detailed ls without hidden files (octal perms)")"\
+            -o "$(gettext "doctal:|detailed ls including hidden files (octal perms)")"\
+            -o "$(gettext "perm:|show plain and octal permissions for files")"\
+            -o "$(gettext "owner:|show owner for files in directory")"
     ;;
 
     -s | single)

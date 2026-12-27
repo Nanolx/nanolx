@@ -16,7 +16,7 @@ fi
 # any refind dir (under /boot or /efi) that actually contains a refind.conf; first match wins
 refind_base=$(find /boot /efi -type d -name 'refind' -exec test -f {}/refind.conf \; -print 2>/dev/null | head -n 1)
 if [ ! -d "${refind_base}" ]; then
-    echo "$(eval_gettext "no folder 'refind' with refind.conf found under /boot or /efi")"
+    printf "$(gettext "no folder 'refind' with refind.conf found under /boot or /efi")\n"
     exit 1
 fi
 
@@ -34,49 +34,49 @@ case ${1} in
 
     set-theme )
         if [ -d "${refind_base}/themes/${2}" ]; then
-            echo "$(eval_gettext "setting default refind theme: ${2}")"
+            printf "$(gettext "setting default refind theme: %s")\n" ${2}
             sed -e '/include.*themes/d' -i "${refindconf}"
             echo "include themes/${2}/theme.conf" >> "${refindconf}"
         else
-            echo "$(eval_gettext "skip: theme not found: ${2}")"
+            printf "$(gettext "skip: theme not found: %s")\n" ${2}
             exit 1
         fi
     ;;
 
     get-theme )
-        echo "$(eval_gettext "currently active refind theme:")"
+        printf "$(gettext "currently active refind theme:")\n"
         refind_theme="$(gawk -F'/' '/include.*themes/{print $2}' "${refindconf}")"
         [ -z "${refind_theme}" ] && echo "default (none)" || echo "${refind_theme}"
     ;;
 
     default-theme )
-        echo "$(eval_gettext "reverting to default refind theme")"
+        printf "$(gettext "reverting to default refind theme")\n"
         sed -e '/include.*themes/d' -i "${refindconf}"
     ;;
 
     enable-keep-refind )
         if [ -f /etc/apt/apt.conf.d/99-keep-refind ]; then
-            echo "$(eval_gettext "Refind protection configuration already enabled")"
+            printf "$(gettext "Refind protection configuration already enabled")\n"
         else
             cp ${refind_apt_conf} /etc/apt/apt.conf.d/
-            echo "$(eval_gettext "installed /etc/apt/apt.conf.d/99-keep-refind")"
+            printf "$(gettext "installed /etc/apt/apt.conf.d/99-keep-refind")\n"
         fi
     ;;
 
     disable-keep-refind )
         if [ -f /etc/apt/apt.conf.d/99-keep-refind ]; then
             rm /etc/apt/apt.conf.d/99-keep-refind
-            echo "$(eval_gettext "removed /etc/apt/apt.conf.d/99-keep-refind")"
+            printf "$(gettext "removed /etc/apt/apt.conf.d/99-keep-refind")\n"
         else
-            echo "$(eval_gettext "Refind protection configuration not enabled")"
+            printf "$(gettext "Refind protection configuration not enabled")\n"
         fi
     ;;
 
     liquorix-default )
         if grep -q "^default_selection \"liquorix\"" ${refindconf}; then
-            echo "$(eval_gettext "liquorix already set as prefered kernel")"
+            printf "$(gettext "liquorix already set as prefered kernel")\n"
         else
-            echo "$(eval_gettext "set latest liquorix kernel as default boot choice")"
+            printf "$(gettext "set latest liquorix kernel as default boot choice")\n"
             echo "fold_linux_kernels false" >> ${refindconf}
             echo "default_selection \"liquorix\"" >> ${refindconf}
         fi
@@ -84,27 +84,27 @@ case ${1} in
 
     debian-default )
         if grep -q "^default_selection \"liquorix\"" ${refindconf}; then
-            echo "$(eval_gettext "set latest Debian kernel as default boot choice")"
+            printf "$(gettext "set latest Debian kernel as default boot choice")\n"
             sed "/^fold_linux_kernels false/d" -i ${refindconf}
             sed "/^default_selection \"liquorix\"/d" -i ${refindconf}
         else
-            echo "$(eval_gettext "Debian already set as prefered kernel")"
+            printf "$(gettext "Debian already set as prefered kernel")\n"
         fi
     ;;
 
     status )
         echo "${scriptname} status report"
-        echo "$(eval_gettext "default bootmanager               $(_default_bootmanager)")"
+        printf "$(gettext "default bootmanager               %s")\n" $(_default_bootmanager)
         echo "current refind theme              $(gawk -F'/' '/include.*themes/{print $2}' "${refindconf}")"
         if [ -f /etc/apt/apt.conf.d/99-keep-refind ]; then
-            echo "$(eval_gettext "keep refind after grub update     enabled")"
+            printf "$(gettext "keep refind after grub update     enabled")\n"
         else
-            echo "$(eval_gettext "keep refind after grub update     disabled")"
+            printf "$(gettext "keep refind after grub update     disabled")\n"
         fi
         if grep -q "^default_selection \"liquorix\"" ${refindconf}; then
-            echo "$(eval_gettext "prefered linux kernel             liquorix")"
+            printf "$(gettext "prefered linux kernel             liquorix")\n"
         else
-            echo "$(eval_gettext "prefered linux kernel             debian")"
+            printf "$(gettext "prefered linux kernel             debian")\n"
         fi
     ;;
 

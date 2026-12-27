@@ -16,10 +16,10 @@ case ${1} in
     --help | -h | "")
         nanolx-help\
                 -l "GNU GPL v3" -n "nseq" \
-                -s "$(eval_gettext "print a sequence of numbers from X to Y of same width")"\
-                -o "$(eval_gettext "lowest:|lowest number of sequence")"\
-                -o "$(eval_gettext "highest:|highest number of sequence")"\
-                -o "$(eval_gettext "separator:|(optional) field seprator, default '\\\n'")"
+                -s "$(gettext "print a sequence of numbers from X to Y of same width")"\
+                -o "$(gettext "lowest:|lowest number of sequence")"\
+                -o "$(gettext "highest:|highest number of sequence")"\
+                -o "$(gettext "separator:|(optional) field seprator, default '\\\n'")"
     ;;
 
     * )

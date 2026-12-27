@@ -91,12 +91,12 @@ is_mail () {
     local domain="${1#*@}"
 
     if ! is_valid_address "${address}"; then
-        echo "$(eval_gettext "invalid address:") ${address}"
+        echo "$(gettext "invalid address:") ${address}"
         return 1
     fi
 
     if ! is_valid_domain "${domain}"; then
-        echo "$(eval_gettext "domain:") ${domain} $(eval_gettext "unreachable")"
+        echo "$(gettext "domain:") ${domain} $(gettext "unreachable")"
         return 1
     fi
 
@@ -109,7 +109,7 @@ prog_exists () {
     local dep_return=1
 
     if [[ -z "$(loop "${PATH}" "${dependency}")" ]]; then
-        echo "$(eval_gettext "${dependency} not found, ${program} will not work.")"
+        printf "$(gettext "%s not found, %s will not work.")\n" ${dependency} ${program}
         return 1
     fi
 
@@ -136,22 +136,22 @@ case ${1} in
 
     *)
         nanolx-help\
-                -l "GNU GPL v3" -n "check" -s "$(eval_gettext "additional test functions")"\
-                -o "$(eval_gettext "n:4 [4[,.]4]|check if arg is any number")"\
-                -o "$(eval_gettext "i:4|check if arg is integer")"\
-                -o "$(eval_gettext "f:4[,.]4|check if arg is float")"\
-                -o "$(eval_gettext "h:301DE8|check if arg is hex")"\
-                -o "$(eval_gettext "o:24|check if arg is octal")"\
-                -o "$(eval_gettext "hc:[#]FFFFFF|check if arg is valid hex color")"\
-                -o "$(eval_gettext "s:test|check if arg is a string")"\
-                -o "$(eval_gettext "p:+|check if arg is special character")"\
-                -o "$(eval_gettext "c:testabc abc|check if arg1 contains arg2")"\
-                -o "$(eval_gettext "sw:testabc t|check if arg1 starts with arg2")"\
-                -o "$(eval_gettext "ew:14235 235|check if arg1 ends with arg2")"\
-                -o "$(eval_gettext "b:\${VAR}|check if arg is a boolean")"\
-                -o "$(eval_gettext "bt:\${VAR}|check if arg is boolean true")"\
-                -o "$(eval_gettext "bf:\${VAR}|check if arg is boolean false")"\
-                -o "$(eval_gettext "P:dep prog|check if dependency of program exists")"\
-                -o "$(eval_gettext "m:test@dom.tld|check if arg is valid mail address")"
+                -l "GNU GPL v3" -n "check" -s "$(gettext "additional test functions")"\
+                -o "$(gettext "n:4 [4[,.]4]|check if arg is any number")"\
+                -o "$(gettext "i:4|check if arg is integer")"\
+                -o "$(gettext "f:4[,.]4|check if arg is float")"\
+                -o "$(gettext "h:301DE8|check if arg is hex")"\
+                -o "$(gettext "o:24|check if arg is octal")"\
+                -o "$(gettext "hc:[#]FFFFFF|check if arg is valid hex color")"\
+                -o "$(gettext "s:test|check if arg is a string")"\
+                -o "$(gettext "p:+|check if arg is special character")"\
+                -o "$(gettext "c:testabc abc|check if arg1 contains arg2")"\
+                -o "$(gettext "sw:testabc t|check if arg1 starts with arg2")"\
+                -o "$(gettext "ew:14235 235|check if arg1 ends with arg2")"\
+                -o "$(gettext "b:\${VAR}|check if arg is a boolean")"\
+                -o "$(gettext "bt:\${VAR}|check if arg is boolean true")"\
+                -o "$(gettext "bf:\${VAR}|check if arg is boolean false")"\
+                -o "$(gettext "P:dep prog|check if dependency of program exists")"\
+                -o "$(gettext "m:test@dom.tld|check if arg is valid mail address")"
     ;;
 esac

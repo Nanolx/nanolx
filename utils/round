@@ -15,9 +15,9 @@ export TEXTDOMAIN="nanolx-utils"
 case ${1} in
     --help | -h | "")
         nanolx-help\
-            -l "GNU GPL v3" -n "round" -s "$(eval_gettext "round number")"\
-            -o "$(eval_gettext "number:|number to round")"\
-            -o "$(eval_gettext "decimal places:|(optional) decimal places [or 0]")"
+            -l "GNU GPL v3" -n "round" -s "$(gettext "round number")"\
+            -o "$(gettext "number:|number to round")"\
+            -o "$(gettext "decimal places:|(optional) decimal places [or 0]")"
     ;;
 
     * )

@@ -15,8 +15,8 @@ export TEXTDOMAIN="nanolx-utils"
 case ${1} in
     -h | --help )
         nanolx-help\
-            -l "GNU GPL v3" -n "treefind" -s "$(eval_gettext "tree-ified variant of find")"\
-            -o "$(eval_gettext "none:|--")"
+            -l "GNU GPL v3" -n "treefind" -s "$(gettext "tree-ified variant of find")"\
+            -o "$(gettext "none:|--")"
     ;;
 
     * ) find "$@" | sed 's/[^/]*\//|   /g;s/| *\([^| ]\)/+--- \1/' ;;

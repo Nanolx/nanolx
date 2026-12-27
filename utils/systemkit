@@ -134,14 +134,14 @@ case ${1} in
     ;;
 
     partitions)
-        label_device_node=$(eval_gettext "device-node")
-        label_type=$(eval_gettext "type")
-        label_mount=$(eval_gettext "mount")
-        label_used=$(eval_gettext "used")
-        label_free=$(eval_gettext "free")
-        label_total=$(eval_gettext "total")
+        label_device_node=$(gettext "device-node")
+        label_type=$(gettext "type")
+        label_mount=$(gettext "mount")
+        label_used=$(gettext "used")
+        label_free=$(gettext "free")
+        label_total=$(gettext "total")
 
-        eval_gettext "Partitions:"
+        gettext "Partitions:"
         echo -e "\n"
 
         {
@@ -152,18 +152,18 @@ case ${1} in
 
     pci)
         check P "lspci" "'systemkit pci'" || exit 1
-        echo -e "$(eval_gettext "PCI Devices:\n\n")" "$(lspci -vkmm)\n"
+        printf "$(gettext "PCI Devices:\n\n")\n" "$(lspci -vkmm)\n"
     ;;
 
     usb)
         check P "lsusb" "'systemkit usb'" || exit 1
-        echo -e "$(eval_gettext "USB Devices:\n\n")" "$(lsusb -v)\n"
+        printf "$(gettext "USB Devices:\n\n")\n" "$(lsusb -v)\n"
     ;;
 
     bios)
-        bios_not_root=$(eval_gettext "You're not root.")
-        bios_ask_sudo=$(eval_gettext "Do you want to use sudo? [j/N]: ")
-        bios_title=$(eval_gettext "SMBIOS/DMI Info:\n\n")
+        bios_not_root=$(gettext "You're not root.")
+        bios_ask_sudo=$(gettext "Do you want to use sudo? [j/N]: ")
+        bios_title=$(gettext "SMBIOS/DMI Info:\n\n")
 
         if (( EUID == 0 )); then
             check P "dmidecode" "'systemkit bios'" || exit 1
@@ -241,41 +241,41 @@ case ${1} in
 
     *)
         nanolx-help\
-            -l "GNU GPL v3" -n "systemkit" -s "$(eval_gettext "show various system information")"\
-            -o "$(eval_gettext "battery:|show battery load state using acpi")"\
-            -o "$(eval_gettext "cpuload:|show cpu load")"\
-            -o "$(eval_gettext "externalip:ipv4/ipv6|show your PCs external ip (default is ipv4)")"\
-            -o "$(eval_gettext "internalip:ipv4/ipv6:interface|show interface's internal ip (auto-determined if none given)")"\
-            -o "$(eval_gettext "usedram:|used RAM")"\
-            -o "$(eval_gettext "usedram%:|used RAM in %")"\
-            -o "$(eval_gettext "freeram:|free RAM")"\
-            -o "$(eval_gettext "freeram%:|free RAM in %")"\
-            -o "$(eval_gettext "totalram:|total RAM")"\
-            -o "$(eval_gettext "dirsize:|size of all items in current dir")"\
-            -o "$(eval_gettext "usedspace:mount|used space on mountpoint")"\
-            -o "$(eval_gettext "freespace:mount|free space on mountpoint")"\
-            -o "$(eval_gettext "totalspace:mount|total space on mountpoint")"\
-            -o "$(eval_gettext "usedspace%:mount|used space on mountpoint in %")"\
-            -o "$(eval_gettext "freespace%:mount|free space on mountpoint in %")"\
-            -o "$(eval_gettext "cpu:|show cpu information")"\
-            -o "$(eval_gettext "kernel:|show kernel information")"\
-            -o "$(eval_gettext "partitons:|show mounted partitions information")"\
-            -o "$(eval_gettext "pci:|show pci device information")"\
-            -o "$(eval_gettext "usb:|show usb device information")"\
-            -o "$(eval_gettext "bios:|show bios information [only root]")"\
-            -o "$(eval_gettext "load1:|show load average for 1 minute")"\
-            -o "$(eval_gettext "load5:|show load average for 5 minutes")"\
-            -o "$(eval_gettext "load15:|show load average for 15 minutes")"\
-            -o "$(eval_gettext "tty:|show current TTY device node")"\
-            -o "$(eval_gettext "uptime:|show uptime in pretty printed format")"\
-            -o "$(eval_gettext "cof:directory|count all files in directory (or pwd)")"\
-            -o "$(eval_gettext "cod:directory|count all directories in directory (or pwd)")"\
-            -o "$(eval_gettext "coi:directory|count all items in directory (or pwd)")"\
-            -o "$(eval_gettext "cvf:directory|count visible files in directory (or pwd)")"\
-            -o "$(eval_gettext "cvd:directory|count visible directories in directory (or pwd)")"\
-            -o "$(eval_gettext "cvi:directory|count visible items in directory (or pwd)")"\
-            -o "$(eval_gettext "chf:directory|count hidden files in directory (or pwd)")"\
-            -o "$(eval_gettext "chd:directory|count hidden directories in directory (or pwd)")"\
-            -o "$(eval_gettext "chi:directory|count hidden items in directory (or pwd)")"
+            -l "GNU GPL v3" -n "systemkit" -s "$(gettext "show various system information")"\
+            -o "$(gettext "battery:|show battery load state using acpi")"\
+            -o "$(gettext "cpuload:|show cpu load")"\
+            -o "$(gettext "externalip:ipv4/ipv6|show your PCs external ip (default is ipv4)")"\
+            -o "$(gettext "internalip:ipv4/ipv6:interface|show interface's internal ip (auto-determined if none given)")"\
+            -o "$(gettext "usedram:|used RAM")"\
+            -o "$(gettext "usedram%:|used RAM in %")"\
+            -o "$(gettext "freeram:|free RAM")"\
+            -o "$(gettext "freeram%:|free RAM in %")"\
+            -o "$(gettext "totalram:|total RAM")"\
+            -o "$(gettext "dirsize:|size of all items in current dir")"\
+            -o "$(gettext "usedspace:mount|used space on mountpoint")"\
+            -o "$(gettext "freespace:mount|free space on mountpoint")"\
+            -o "$(gettext "totalspace:mount|total space on mountpoint")"\
+            -o "$(gettext "usedspace%:mount|used space on mountpoint in %")"\
+            -o "$(gettext "freespace%:mount|free space on mountpoint in %")"\
+            -o "$(gettext "cpu:|show cpu information")"\
+            -o "$(gettext "kernel:|show kernel information")"\
+            -o "$(gettext "partitons:|show mounted partitions information")"\
+            -o "$(gettext "pci:|show pci device information")"\
+            -o "$(gettext "usb:|show usb device information")"\
+            -o "$(gettext "bios:|show bios information [only root]")"\
+            -o "$(gettext "load1:|show load average for 1 minute")"\
+            -o "$(gettext "load5:|show load average for 5 minutes")"\
+            -o "$(gettext "load15:|show load average for 15 minutes")"\
+            -o "$(gettext "tty:|show current TTY device node")"\
+            -o "$(gettext "uptime:|show uptime in pretty printed format")"\
+            -o "$(gettext "cof:directory|count all files in directory (or pwd)")"\
+            -o "$(gettext "cod:directory|count all directories in directory (or pwd)")"\
+            -o "$(gettext "coi:directory|count all items in directory (or pwd)")"\
+            -o "$(gettext "cvf:directory|count visible files in directory (or pwd)")"\
+            -o "$(gettext "cvd:directory|count visible directories in directory (or pwd)")"\
+            -o "$(gettext "cvi:directory|count visible items in directory (or pwd)")"\
+            -o "$(gettext "chf:directory|count hidden files in directory (or pwd)")"\
+            -o "$(gettext "chd:directory|count hidden directories in directory (or pwd)")"\
+            -o "$(gettext "chi:directory|count hidden items in directory (or pwd)")"
     ;;
 esac

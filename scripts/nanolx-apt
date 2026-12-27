@@ -28,21 +28,21 @@ manage_repos_int () {
             *.asc | *.gpg | *.key )
                 wget "${1}" -O "${2}"
                 if ! echo "${3}" "${2}" | sha256sum -c &>/dev/null; then
-                    echo "$(eval_gettext "SHA256 checksum for ${2} is wrong")"
+                    printf "$(gettext "SHA256 checksum for %s is wrong")\n" ${2}
                     rm "${2}"
                 else
-                    echo "$(eval_gettext "enabling repo: ${repo}")"
+                    printf "$(gettext "enabling repo: %s")\n" ${repo}
                     cp "${sources_d}/${repo}.sources" "${apt_srcd}${repo}.sources"
                 fi
             ;;
             *.deb )
                 wget "${1}" -O "/var/cache/nanolx/${2}"
                 if ! echo "${3}" "/var/cache/nanolx/${2}" | sha256sum -c &>/dev/null; then
-                    echo "$(eval_gettext "SHA256 checksum for ${2} is wrong")"
+                    printf "$(gettext "SHA256 checksum for %s is wrong")\n" ${2}
                     rm "/var/cache/nanolx/${2}"
                 else
                     dpkg -i "/var/cache/nanolx/${2}"
-                    echo "$(eval_gettext "enabling repo: ${repo}")"
+                    printf "$(gettext "enabling repo: %s")\n" ${repo}
                     cp "${sources_d}/${repo}.sources" "${apt_srcd}${repo}.sources"
                 fi
             ;;
@@ -50,10 +50,10 @@ manage_repos_int () {
                 gpg --keyserver "${3}" --recv-keys "${1}"
                 gpg --export "${1}" > "${2}"
                 if [ -f "${2}" ]; then
-                    echo "$(eval_gettext "enabling repo: ${repo}")"
+                    printf "$(gettext "enabling repo: %s")\n" ${repo}
                     cp "${sources_d}/${repo}.sources" "${apt_srcd}${repo}.sources"
                 else
-                    echo "$(eval_gettext "failed to grab key ${1} from ${3}")"
+                    printf "$(gettext "failed to grab key %s from %s")\n" ${1} ${3}
                 fi
             ;;
             "" )
@@ -61,7 +61,7 @@ manage_repos_int () {
             ;;
         esac
     else
-        echo "$(eval_gettext "disabling repo: ${repo}")"
+        printf "$(gettext "disabling repo: %s")\n" ${repo}
         rm "${apt_srcd}${repo}.sources"
     fi
 }
@@ -116,8 +116,8 @@ winehq:         + [$(is_enabled winehq.sources)]            + https://gitlab.win
 debmultimedia:  + [$(is_enabled deb-multimedia.sources)]    + https://deb-multimedia.org/
 mozilla:        + [$(is_enabled mozilla.sources)]           + https://support.mozilla.org/en-US/kb/how-install-mozilla-vpn-linux-computer" | column -t -s"+"
 
-        echo "$(eval_gettext "
-additional apt configuration status:")"
+        printf "$(gettext "
+additional apt configuration status:")\n"
         echo "
 99-nanolx      + [$(is_enabled 99-nanolx)]        + Nanolx apt configuration
 99-keep-refind + [$(is_enabled 99-keep-refind)]   + Keep refind as default bootmanager when grub/shim are updated
@@ -133,10 +133,10 @@ pinning        + [$(is_enabled pinning)]          + Nanolx apt pinning configura
         fi
 
         if [ ! -f ${apt_confd}99-nanolx ]; then
-            echo "$(eval_gettext "enabling nanolx apt configuration")"
+            printf "$(gettext "enabling nanolx apt configuration")\n"
             cp ${confd}apt.d/99-nanolx ${apt_confd}99-nanolx
         else
-            echo "$(eval_gettext "nanolx apt configuration already enabled")"
+            printf "$(gettext "nanolx apt configuration already enabled")\n"
         fi
     ;;
     disable-config )
@@ -146,54 +146,54 @@ pinning        + [$(is_enabled pinning)]          + Nanolx apt pinning configura
         fi
 
         if [ -f ${apt_confd}99-nanolx ]; then
-            echo "$(eval_gettext "disabling nanolx apt configuration")"
+            printf "$(gettext "disabling nanolx apt configuration")\n"
             rm ${apt_confd}99-nanolx
         else
-            echo "$(eval_gettext "nanolx apt configuration not enabled")"
+            printf "$(gettext "nanolx apt configuration not enabled")\n"
         fi
     ;;
     enable-pinning )
         if [ -f ${apt_prefd}pinning ]; then
-            echo "$(eval_gettext "backing up previous apt pinning to ${apt_prefd}pinning.nanolx_old")"
+            printf "$(gettext "backing up previous apt pinning to %spinning.nanolx_old")\n" ${apt_prefd}
             cp ${apt_prefd}pinning{,.nanolx_old}
         fi
-        echo "$(eval_gettext "enabling nanolx apt pinning configuration")"
+        printf "$(gettext "enabling nanolx apt pinning configuration")\n"
         cp ${confd}apt.d/pinning ${apt_prefd}pinning
     ;;
     disable-pinning )
         if [ -f ${apt_prefd}pinning ]; then
-            echo "$(eval_gettext "disabling nanolx apt pinning configuration")"
+            printf "$(gettext "disabling nanolx apt pinning configuration")\n"
             rm ${apt_prefd}pinning
         else
-            echo "$(eval_gettext "nanolx apt pinning not in use")"
+            printf "$(gettext "nanolx apt pinning not in use")\n"
         fi
         if [ -f ${apt_prefd}pinning.nanolx_old ]; then
-            echo "$(eval_gettext "resotoring previous apt pinning from ${apt_prefd}pinning.nanolx_old")"
+            printf "$(gettext "restoring previous apt pinning from %spinning.nanolx_old")\n" ${apt_prefd}
             mv ${apt_prefd}pinning{.nanolx_old,}
         fi
     ;;
     enable-listnew )
         if [ ! -f ${apt_confd}99-list-new ]; then
-            echo "$(eval_gettext "enabling listing new packages after 'apt update'")"
+            printf "$(gettext "enabling listing new packages after 'apt update'")\n"
             cp ${confd}apt.d/99-list-new ${apt_confd}99-list-new
         else
-            echo "$(eval_gettext "listing new packages after 'apt update' already enabled")"
+            printf "$(gettext "listing new packages after 'apt update' already enabled")\n"
         fi
     ;;
     disable-listnew )
         if [ -f ${apt_confd}99-list-new ]; then
-            echo "$(eval_gettext "disabling listing new packages after 'apt update'")"
+            printf "$(gettext "disabling listing new packages after 'apt update'")\n"
             rm ${apt_confd}99-list-new
         else
-            echo "$(eval_gettext "listing new packages after 'apt update' not enabled")"
+            printf "$(gettext "listing new packages after 'apt update' not enabled")\n"
         fi
     ;;
     show-new )
         if [ -f ${apt_confd}99-list-new ]; then
             nanolx-apt-hook show
         else
-            echo "$(eval_gettext "listing new packages after 'apt update' not enabled")"
-            echo "$(eval_gettext "use 'nanolx-apt enable-listnew' to enable that feature")"
+            printf "$(gettext "listing new packages after 'apt update' not enabled")\n"
+            printf "$(gettext "use 'nanolx-apt enable-listnew' to enable that feature")\n"
         fi
     ;;
     clear-new )

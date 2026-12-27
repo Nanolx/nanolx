@@ -15,9 +15,9 @@ export TEXTDOMAIN="nanolx-utils"
 case ${1} in
     --help | -h)
         nanolx-help\
-                -l "GNU GPL v3" -n "power" -s "$(eval_gettext "calculate powers of numbers")"\
-                -o "$(eval_gettext "number:|number to calculate power from")"\
-                -o "$(eval_gettext "power:|(optional) power [or 2]")"
+                -l "GNU GPL v3" -n "power" -s "$(gettext "calculate powers of numbers")"\
+                -o "$(gettext "number:|number to calculate power from")"\
+                -o "$(gettext "power:|(optional) power [or 2]")"
     ;;
 
     * )

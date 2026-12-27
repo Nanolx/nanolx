@@ -15,8 +15,8 @@ export TEXTDOMAIN="nanolx-utils"
 case ${1} in
     --help | -h | "")
         nanolx-help\
-                -l "Public Domain" -n "psgrep" -s "$(eval_gettext "find process by name")"\
-                -o "$(eval_gettext "name:|find process by name")"
+                -l "Public Domain" -n "psgrep" -s "$(gettext "find process by name")"\
+                -o "$(gettext "name:|find process by name")"
     ;;
 
     * )

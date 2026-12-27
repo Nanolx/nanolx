@@ -15,8 +15,8 @@ export TEXTDOMAIN="nanolx-utils"
 case ${1} in
     --help | -h)
         nanolx-help\
-            -l "GNU GPL v3" -n "ruler" -s "$(eval_gettext "print a numbered ruler on the terminal")"\
-            -o "$(eval_gettext "none:|--")"
+            -l "GNU GPL v3" -n "ruler" -s "$(gettext "print a numbered ruler on the terminal")"\
+            -o "$(gettext "none:|--")"
     ;;
 
     * )

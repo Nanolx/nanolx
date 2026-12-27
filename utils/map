@@ -17,15 +17,15 @@ export TEXTDOMAIN="nanolx-utils"
 case ${1} in
     --help | -h | "")
         nanolx-help\
-            -l "Public Domain" -n "map" -s "$(eval_gettext "run a command on given files or directories")"\
-            -o "$(eval_gettext "command:|command to map")"\
-            -o "$(eval_gettext " -- :|end of command")"\
-            -o "$(eval_gettext "files:|list of files or directories")"
+            -l "Public Domain" -n "map" -s "$(gettext "run a command on given files or directories")"\
+            -o "$(gettext "command:|command to map")"\
+            -o "$(gettext " -- :|end of command")"\
+            -o "$(gettext "files:|list of files or directories")"
     ;;
 
     * )
         if (( $# < 2 )) || [[ ! "$*" =~ [[:space:]]--[[:space:]] ]]; then
-            echo "$(eval_gettext "invalid syntax")" >&2
+            printf "$(gettext "invalid syntax")\n" >&2
             exit 1
         fi
 

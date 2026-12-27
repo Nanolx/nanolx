@@ -30,14 +30,14 @@ decimal $2 = ascii      $(convdec asc "${2}")"
 
     *)
         nanolx-help\
-            -l "GNU GPL v3" -n "convdec" -s "$(eval_gettext "convert decimal to other numerical equivalents")"\
-            -o "$(eval_gettext "asc:|convert decimal to ascii equivalent")"\
-            -o "$(eval_gettext "b32:|convert decimal to base32 equivalent")"\
-            -o "$(eval_gettext "b64:|convert decimal to base64 equivalent")"\
-            -o "$(eval_gettext "bin:|convert decimal to binary equivalent")"\
-            -o "$(eval_gettext "hex:|convert decimal to hexadecimal equivalent")"\
-            -o "$(eval_gettext "oct:|convert decimal to octal equivalent")"\
-            -o "$(eval_gettext "all:|convert decimal to other numerical equivalents")"
+            -l "GNU GPL v3" -n "convdec" -s "$(gettext "convert decimal to other numerical equivalents")"\
+            -o "$(gettext "asc:|convert decimal to ascii equivalent")"\
+            -o "$(gettext "b32:|convert decimal to base32 equivalent")"\
+            -o "$(gettext "b64:|convert decimal to base64 equivalent")"\
+            -o "$(gettext "bin:|convert decimal to binary equivalent")"\
+            -o "$(gettext "hex:|convert decimal to hexadecimal equivalent")"\
+            -o "$(gettext "oct:|convert decimal to octal equivalent")"\
+            -o "$(gettext "all:|convert decimal to other numerical equivalents")"
     ;;
 esac
 

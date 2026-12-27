@@ -21,11 +21,11 @@ case ${1} in
 
     *)
         nanolx-help\
-            -l "GNU GPL v3" -n "basefile" -s "$(eval_gettext "variant of basename for files")"\
-            -o "$(eval_gettext "ext:file|output extension of file")"\
-            -o "$(eval_gettext "name:file|output filename without path")"\
-            -o "$(eval_gettext "noext:file|output filename without path and extension")"\
-            -o "$(eval_gettext "path:file|output path of file")"
+            -l "GNU GPL v3" -n "basefile" -s "$(gettext "variant of basename for files")"\
+            -o "$(gettext "ext:file|output extension of file")"\
+            -o "$(gettext "name:file|output filename without path")"\
+            -o "$(gettext "noext:file|output filename without path and extension")"\
+            -o "$(gettext "path:file|output path of file")"
     ;;
 esac
 

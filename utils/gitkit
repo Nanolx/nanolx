@@ -108,7 +108,7 @@ case ${1} in
         if [[ -d "$(get_root)" ]]; then
             git archive HEAD | bzip2 -9 > "$(basename "${PWD}")".tar.bz2
         else
-            echo "$(eval_gettext "current directory is not the root of a git repository")"
+            printf "$(gettext "current directory is not the root of a git repository")\n"
         fi
     ;;
 
@@ -116,7 +116,7 @@ case ${1} in
         if [[ -d "$(get_root)" ]]; then
             git archive HEAD | xz -9 > "$(basename "${PWD}")".tar.xz
         else
-           echo "$(eval_gettext "current directory is not the root of a git repository")"
+           printf "$(gettext "current directory is not the root of a git repository")\n"
         fi
     ;;
 
@@ -124,7 +124,7 @@ case ${1} in
         if [[ -d "$(get_root)" ]]; then
             git archive HEAD --format=zip > "$(basename "${PWD}")".zip
         else
-           echo "$(eval_gettext "current directory is not the root of a git repository")"
+           printf "$(gettext "current directory is not the root of a git repository")\n"
         fi
     ;;
 
@@ -156,7 +156,7 @@ case ${1} in
                 echo "Exported submodule: ${sm_path}"
             '
         else
-            echo "$(eval_gettext "current directory is not the root of a git repository")"
+            printf "$(gettext "current directory is not the root of a git repository")\n"
         fi
     ;;
 
@@ -177,10 +177,10 @@ case ${1} in
                     x-www-browser "${repo_url}" &
                 ;;
                 * )
-                    echo "$(eval_gettext "couldn't parse web location")"
+                    printf "$(gettext "couldn't parse web location")\n"
                 ;;
             esac
-        else    echo "$(eval_gettext "current directory is not the root of a git repository")"
+        else    printf "$(gettext "current directory is not the root of a git repository")\n"
         fi
     ;;
 
@@ -207,22 +207,22 @@ case ${1} in
         if [[ -d "$(get_root)" ]]; then
             git checkout "$(git ls-files --deleted)"
         else
-            echo "$(eval_gettext "current directory is not the root of a git repository")"
+            printf "$(gettext "current directory is not the root of a git repository")\n"
         fi
     ;;
 
     push)
-        echo -e "$(eval_gettext "\n${eblue}[1] push to upstream\n")"
+        printf "$(gettext "\n%s[1] push to upstream\n")\n" ${eblue}
         git push
 
-        echo -e "$(eval_gettext "\n${ecyan}[2] push tags to upstream\n")"
+        printf "$(gettext "\n%s[2] push tags to upstream\n")\n" ${ecyan}
         git push --tag
 
         git_root="$(get_root)"
         if [ -f "${git_root}/.git_mirror" ]; then
-            echo -e "$(eval_gettext "\n${emagenta}[3] push to mirror\n")"
+            printf "$(gettext "\n%s[3] push to mirror\n")\n" ${emagenta}
             for repo in "$(cat ${git_root}/.git_mirror)"; do
-                echo -e "$(eval_gettext "${eyellow} * mirror: ${repo}\n")"
+                printf "$(gettext "%s * mirror: %s\n")\n" ${eyellow} ${repo}
                 git push --mirror "${repo}"
             done
         fi
@@ -233,12 +233,12 @@ case ${1} in
         tag=${1}
 
         if [ -n "$(git tag -l "${tag}")" ]; then
-            echo "$(eval_gettext "tag ${tag} already exists!")"
+            printf "$(gettext "tag %s already exists!")\n" ${tag}
         else
-            echo -e "$(eval_gettext "\n${eblue}[1] create local tag ${tag}\n")"
+            printf "$(gettext "\n%s[1] create local tag %s\n")\n" ${eblue} ${tag}
             git tag -a "${@}" || exit 1
 
-            echo -e "$(eval_gettext "\n${ecyan}[2] push tag to remote\n")"
+            printf "$(gettext "\n%s[2] push tag to remote\n")\n" ${ecyan}
             git push --tag
         fi
     ;;
@@ -248,12 +248,12 @@ case ${1} in
         tag=${1}
 
         if [ -z "$(git tag -l "${1}")" ]; then
-            echo "$(eval_gettext "tag ${tag} does not exist!")"
+            printf "$(gettext "tag %s does not exist!")\n" ${tag}
         else
-            echo -e "$(eval_gettext "\n${eblue}[1] remove local tag ${tag}\n")"
+            printf "$(gettext "\n%s[1] remove local tag %s\n")\n" ${eblue} ${tag}
             git tag -d "${1}" || exit 1
 
-            echo -e "$(eval_gettext "\n${ecyan}[2] remove remote tag\n")"
+            printf "$(gettext "\n%s[2] remove remote tag\n")\n" ${ecyan}
             git push origin :refs/tags/"${1}"
         fi
     ;;
@@ -264,12 +264,12 @@ case ${1} in
         out_TAG="${2}"
 
         if [ -z "$(git tag -l "${in_TAG}")" ]; then
-            echo "$(eval_gettext "tag ${in_TAG} does not exist!")"
+            printf "$(gettext "tag %s does not exist!")\n" ${in_TAG}
             exit 1
         fi
 
         if [ -n "$(git tag -l "${out_TAG}")" ]; then
-            echo "$(eval_gettext "tag ${out_TAG} already exists!")"
+            printf "$(gettext "tag %s already exists!")\n" ${out_TAG}
             exit 1
         fi
 
@@ -286,12 +286,12 @@ case ${1} in
         COM="${2}"
 
         if [ -z "$(git tag -l "${TAG}")" ]; then
-            echo "$(eval_gettext "tag ${TAG} does not exist!")"
+            printf "$(gettext "tag %s does not exist!")\n" ${TAG}
             exit 1
         fi
 
         if [ ! "$(git rev-parse "${COM}")" ]; then
-            echo "$(eval_gettext "commit ${COM} does not exist!")"
+            printf "$(gettext "commit %s does not exist!")\n" ${COM}
             exit 1
         fi
 
@@ -303,30 +303,30 @@ case ${1} in
 
     *)
         nanolx-help\
-            -l "GNU GPL v3" -n "gitkit" -s "$(eval_gettext "various companion functions for Git")"\
-            -o "$(eval_gettext "action:|print the current action in a Git repo")"\
-            -o "$(eval_gettext "branch:|print the current branch in a Git repo")"\
-            -o "$(eval_gettext "bz2:|create bz2 archive from a Git repo")"\
-            -o "$(eval_gettext "xz:|create xz archive from a Git repo")"\
-            -o "$(eval_gettext "zip:|create zip archive from a Git repo")"\
-            -o "$(eval_gettext "ghcloneuser:username|clone all repos from a GitHub user")"\
-            -o "$(eval_gettext "ghcloneorg:organization|clone all repos from a GitHub organization")"\
-            -o "$(eval_gettext "ghlistuser:username|list all repos from a GitHub user")"\
-            -o "$(eval_gettext "ghlistorg:organization|list all repos from a GitHub organization")"\
-            -o "$(eval_gettext "glcloneuser:username|clone all repos from a GitLab user")"\
-            -o "$(eval_gettext "glcloneorg:organization|clone all repos from a GitLab organization")"\
-            -o "$(eval_gettext "gllistuser:username|list all repos from a GitLab user")"\
-            -o "$(eval_gettext "gllistorg:organization|list all repos from a GitLab organization")"\
-            -o "$(eval_gettext "export:directory|export Git repo for release tarball")"\
-            -o "$(eval_gettext "funmsg:|create funny Git commit message")"\
-            -o "$(eval_gettext "web:|open project page using x-www-browser")"\
-            -o "$(eval_gettext "revision:|get 6 digit revision from a Git repo")"\
-            -o "$(eval_gettext "revno:|get traditional revision number from a Git repo")"\
-            -o "$(eval_gettext "undelete:|undelete files accidentally deleted locally")"\
-            -o "$(eval_gettext "push:|push/push tag upstream + push to mirror in one go")"\
-            -o "$(eval_gettext "taga:tag [-m msg commit]|create a tag and push remote")"\
-            -o "$(eval_gettext "tagd:tag|remove tag locally and remote")"\
-            -o "$(eval_gettext "tagr:tag newtag|rename a tag locally and remote")"\
-            -o "$(eval_gettext "tagc:tag newcommit|make tag point to different commit")"
+            -l "GNU GPL v3" -n "gitkit" -s "$(gettext "various companion functions for Git")"\
+            -o "$(gettext "action:|print the current action in a Git repo")"\
+            -o "$(gettext "branch:|print the current branch in a Git repo")"\
+            -o "$(gettext "bz2:|create bz2 archive from a Git repo")"\
+            -o "$(gettext "xz:|create xz archive from a Git repo")"\
+            -o "$(gettext "zip:|create zip archive from a Git repo")"\
+            -o "$(gettext "ghcloneuser:username|clone all repos from a GitHub user")"\
+            -o "$(gettext "ghcloneorg:organization|clone all repos from a GitHub organization")"\
+            -o "$(gettext "ghlistuser:username|list all repos from a GitHub user")"\
+            -o "$(gettext "ghlistorg:organization|list all repos from a GitHub organization")"\
+            -o "$(gettext "glcloneuser:username|clone all repos from a GitLab user")"\
+            -o "$(gettext "glcloneorg:organization|clone all repos from a GitLab organization")"\
+            -o "$(gettext "gllistuser:username|list all repos from a GitLab user")"\
+            -o "$(gettext "gllistorg:organization|list all repos from a GitLab organization")"\
+            -o "$(gettext "export:directory|export Git repo for release tarball")"\
+            -o "$(gettext "funmsg:|create funny Git commit message")"\
+            -o "$(gettext "web:|open project page using x-www-browser")"\
+            -o "$(gettext "revision:|get 6 digit revision from a Git repo")"\
+            -o "$(gettext "revno:|get traditional revision number from a Git repo")"\
+            -o "$(gettext "undelete:|undelete files accidentally deleted locally")"\
+            -o "$(gettext "push:|push/push tag upstream + push to mirror in one go")"\
+            -o "$(gettext "taga:tag [-m msg commit]|create a tag and push remote")"\
+            -o "$(gettext "tagd:tag|remove tag locally and remote")"\
+            -o "$(gettext "tagr:tag newtag|rename a tag locally and remote")"\
+            -o "$(gettext "tagc:tag newcommit|make tag point to different commit")"
     ;;
 esac

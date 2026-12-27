@@ -25,13 +25,13 @@ rename_files () {
     [[ "${MV_OPT}" == "-v" ]] && mv_opts=(-v)
 
     tmp_dir="$(mktemp -d "${directory}/.batchrename.XXXXXX")" || {
-        echo "$(eval_gettext "cannot create temporary directory in \"${directory}\"")" >&2
+        printf "$(gettext "cannot create temporary directory in \"%s\"")\n" ${directory} >&2
         return 1
     }
     trap 'rm -rf "${tmp_dir}"' EXIT
 
     [[ "${MV_OPT}" == "-v" ]] && \
-        echo -e "$(eval_gettext "\n\n >> renaming files using temporary directory \"${tmp_dir}\" \n\n")"
+        printf "$(gettext "\n\n >> renaming files using temporary directory \"%s\" \n\n")\n" ${tmp_dir}
 
     while IFS= read -r -d '' file; do
         files+=("$file")
@@ -71,7 +71,7 @@ rename_files () {
     done
 
     [[ "${MV_OPT}" == "-v" ]] && \
-        echo -e "$(eval_gettext "\n\n >> moving files into destination directory \"${directory}\" \n\n")"
+        printf "$(gettext "\n\n >> moving files into destination directory \"%s\" \n\n")\n" ${directory}
 
     find "${tmp_dir}" -maxdepth 1 -type f -exec mv "${mv_opts[@]}" {} "${directory}/" \;
     rm -rf "${tmp_dir}"
@@ -81,16 +81,16 @@ rename_files () {
 _help () {
     nanolx-help \
  -l "GNU GPL v3" -n "batchrename" \
-        -s "$(eval_gettext "batch rename files in NAME-NNN.SUFFIX scheme")"\
-        -o "$(eval_gettext "v:|verbose output")"\
-        -o "$(eval_gettext "r:|reverse filename to NNN-NAME.SUFFIX scheme")"\
-        -o "$(eval_gettext "sort:MODE|sort files by MODE, which is one of")"\
-        -o "$(eval_gettext "    d+:|sort files oldest to newest")"\
-        -o "$(eval_gettext "    d-:|sort files newest to oldest")"\
-        -o "$(eval_gettext "    n+:|sort files A to Z")"\
-        -o "$(eval_gettext "    n-:|sort files Z to A")"\
-        -o "$(eval_gettext "directory:/home/test/mypictures|directory containing files")"\
-        -o "$(eval_gettext "prefix:MyPictures2016|NAME part of the NNN-NAME.SUFFIX scheme")"
+        -s "$(gettext "batch rename files in NAME-NNN.SUFFIX scheme")"\
+        -o "$(gettext "v:|verbose output")"\
+        -o "$(gettext "r:|reverse filename to NNN-NAME.SUFFIX scheme")"\
+        -o "$(gettext "sort:MODE|sort files by MODE, which is one of")"\
+        -o "$(gettext "    d+:|sort files oldest to newest")"\
+        -o "$(gettext "    d-:|sort files newest to oldest")"\
+        -o "$(gettext "    n+:|sort files A to Z")"\
+        -o "$(gettext "    n-:|sort files Z to A")"\
+        -o "$(gettext "directory:/home/test/mypictures|directory containing files")"\
+        -o "$(gettext "prefix:MyPictures2016|NAME part of the NNN-NAME.SUFFIX scheme")"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -109,7 +109,7 @@ while [[ $# -gt 0 ]]; do
                 d- ) SORT_MODE=DATE_DESCENDING ;;
                 n+ ) SORT_MODE=NAME_ASCENDING ;;
                 n- ) SORT_MODE=NAME_DESCENDING ;;
-                *  ) echo "$(eval_gettext "unknown sort mode:")" "${2}"
+                *  ) printf "$(gettext "unknown sort mode:")\n" "${2}"
                     _help
                     exit 1
                     ;;
@@ -131,15 +131,15 @@ directory="${1}"
 prefix="${2}"
 
 if [[ ! -d "${directory}" ]]; then
-    echo "$(eval_gettext "directory \"${directory}\" does not exist!")"
+    printf "$(gettext "directory \"%s\" does not exist!")\n" ${directory}
     exit 1
 elif [[ ! -w "${directory}" ]]; then
-    echo "$(eval_gettext "directory \"${directory}\" is not writeable!")"
+    printf "$(gettext "directory \"%s\" is not writeable!")\n" ${directory}
     exit 1
 fi
 
 if [[ "${prefix}" == */* ]]; then
-    echo "$(eval_gettext "prefix must not contain slashes!")" >&2
+    printf "$(gettext "prefix must not contain slashes!")\n" >&2
     exit 1
 fi
 

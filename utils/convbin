@@ -30,13 +30,13 @@ binary $2 = ascii       $(convbin asc "${2}")"
 
     *)
         nanolx-help\
-            -l "GNU GPL v3" -n "convbin" -s "$(eval_gettext "convert binaries to other numerical equivalents")"\
-            -o "$(eval_gettext "asc:|convert binary to ascii equivalent")"\
-            -o "$(eval_gettext "b32:|convert binary to base32 equivalent")"\
-            -o "$(eval_gettext "b64:|convert binary to base64 equivalent")"\
-            -o "$(eval_gettext "dec:|convert binary to decimal equivalent")"\
-            -o "$(eval_gettext "hex:|convert binary to hexadecimal equivalent")"\
-            -o "$(eval_gettext "oct:|convert binary to octal equivalent")"\
-            -o "$(eval_gettext "all:|convert binary to other numerical equivalents")"
+            -l "GNU GPL v3" -n "convbin" -s "$(gettext "convert binaries to other numerical equivalents")"\
+            -o "$(gettext "asc:|convert binary to ascii equivalent")"\
+            -o "$(gettext "b32:|convert binary to base32 equivalent")"\
+            -o "$(gettext "b64:|convert binary to base64 equivalent")"\
+            -o "$(gettext "dec:|convert binary to decimal equivalent")"\
+            -o "$(gettext "hex:|convert binary to hexadecimal equivalent")"\
+            -o "$(gettext "oct:|convert binary to octal equivalent")"\
+            -o "$(gettext "all:|convert binary to other numerical equivalents")"
     ;;
 esac

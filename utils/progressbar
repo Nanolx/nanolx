@@ -170,9 +170,9 @@ case ${1} in
 
     * )
         nanolx-help\
-                -l "GNU GPL v3" -n "progressbar" -s "$(eval_gettext "display a progressbar while given PID is running")"\
-                -o "$(eval_gettext "type:bar spin spinner spanner working|visual appearance of progressbar")"\
-                -o "$(eval_gettext "pid:|process id")"
+                -l "GNU GPL v3" -n "progressbar" -s "$(gettext "display a progressbar while given PID is running")"\
+                -o "$(gettext "type:bar spin spinner spanner working|visual appearance of progressbar")"\
+                -o "$(gettext "pid:|process id")"
     ;;
 
 esac

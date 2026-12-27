@@ -33,7 +33,7 @@ if [[ -f "${config_file}" ]]; then
 elif [[ -f "${legacy_config_file}" ]]; then
         mkdir -p "${config_dir}"
         mv "${legacy_config_file}" "${config_file}"
-        echo "$(eval_gettext "moved legacy configuration ${legacy_config_file} to ${config_file}")"
+        printf "$(gettext "moved legacy configuration %s to %s")\n" ${legacy_config_file} ${config_file}
         source "${config_file}"
 else    error "no ${config_file} exists (see /usr/share/nanolx/${scriptname}.conf for example)"
 fi
@@ -70,19 +70,19 @@ ftp_trust_cert_interactive () {
     cert=$(ftp_get_cert) || error "could not retrieve certificate from ${HUGO_FTP_SRV}"
     info=$(ftp_get_cert_info) || error "could not retrieve certificate info from ${HUGO_FTP_SRV}"
 
-    echo "$(eval_gettext "FTP server certificate for ${HUGO_FTP_SRV}:")"
+    printf "$(gettext "FTP server certificate for %s:")\n" ${HUGO_FTP_SRV}
     echo "${info}"
     echo ""
-    read -rp "$(eval_gettext "Trust this certificate for future connections (stored per-user in ${cert_file})? [y/N] ")" answer
+    read -rp "$(printf "$(gettext "Trust this certificate for future connections (stored per-user in %s)? [y/N] ")" ${cert_file})" answer
     if [[ "${answer}" =~ ^[Yy]$ ]]; then
         local fp_line
         fp_line=$(printf '%s\n' "${info}" | grep -i 'fingerprint') || error "could not extract certificate fingerprint"
         printf '%s\n' "${cert}" > "${cert_file}"
         printf '%s\n' "${fp_line}" > "${cert_file}.sha256"
         ftp_build_ca_bundle "${bundle}"
-        echo "$(eval_gettext "certificate saved and trusted: ${cert_file}")"
+        printf "$(gettext "certificate saved and trusted: %s")\n" ${cert_file}
     else
-        error "$(eval_gettext "certificate not trusted, aborting ftp push")"
+        error "$(gettext "certificate not trusted, aborting ftp push")"
     fi
 }
 
@@ -95,13 +95,13 @@ ftp_verify_cert () {
     current_fp=$(ftp_get_cert_info | grep -i 'fingerprint' || true)
 
     if [[ -z "${current_fp}" ]]; then
-        error "$(eval_gettext "could not retrieve certificate fingerprint from ${HUGO_FTP_SRV}")"
+        error "$(printf "$(gettext "could not retrieve certificate fingerprint from %s")" ${HUGO_FTP_SRV})"
     fi
 
     if [[ "${stored_fp}" != "${current_fp}" ]]; then
-        echo "$(eval_gettext "WARNING: certificate fingerprint for ${HUGO_FTP_SRV} changed!")"
-        echo "$(eval_gettext "stored:  ${stored_fp}")"
-        echo "$(eval_gettext "current: ${current_fp}")"
+        printf "$(gettext "WARNING: certificate fingerprint for %s changed!")\n" ${HUGO_FTP_SRV}
+        printf "$(gettext "stored:  %s")\n" ${stored_fp}
+        printf "$(gettext "current: %s")\n" ${current_fp}
         ftp_trust_cert_interactive "${bundle}"
     fi
 }
@@ -113,13 +113,13 @@ ftp_push () {
     if [[ ! -f "${pw_file}" && -f "${legacy_pw_file}" ]]; then
         mkdir -p "${config_dir}"
         mv "${legacy_pw_file}" "${pw_file}"
-        echo "$(eval_gettext "moved legacy password file ${legacy_pw_file} to ${pw_file}")"
+        printf "$(gettext "moved legacy password file %s to %s")\n" ${legacy_pw_file} ${pw_file}
     fi
 
     if [[ -f "${pw_file}" ]]; then
         HUGO_FTP_PW=$(gpg --decrypt "${pw_file}") || HUGO_FTP_PW=""
     else
-        error "$(eval_gettext "No GPG encrypted password file (${pw_file}) found")"
+        error "$(printf "$(gettext "No GPG encrypted password file (%s) found")" ${pw_file})"
     fi
 
     local ca_bundle="${HUGO_FTP_CA_FILE:-${ftp_cert_dir}/ca-bundle.crt}"
@@ -136,15 +136,15 @@ ftp_push () {
         false|False|FALSE|no|No|NO|0) check_hostname="no" ;;
     esac
     if [[ "${check_hostname}" == "no" ]]; then
-        echo "$(eval_gettext "WARNING: FTP hostname check disabled (HUGO_FTP_CHECK_HOSTNAME=false); relying on CA verification + pinned certificate fingerprint only")" >&2
+        printf "$(gettext "WARNING: FTP hostname check disabled (HUGO_FTP_CHECK_HOSTNAME=false); relying on CA verification + pinned certificate fingerprint only")\n" >&2
     fi
 
     {
-        echo "$(eval_gettext "set ssl:verify-certificate yes")"
-        echo "$(eval_gettext "set ssl:ca-file ${ca_bundle}")"
-        echo "$(eval_gettext "set ssl:check-hostname ${check_hostname}")"
-        echo "$(eval_gettext "open ftp://${HUGO_FTP_USR}:${HUGO_FTP_PW}@${HUGO_FTP_SRV}")"
-        echo "$(eval_gettext "mirror -R -L ${HUGO_PATH}/public/ /${HUGO_FTP_DIR}")"
+        printf "$(gettext "set ssl:verify-certificate yes")\n"
+        printf "$(gettext "set ssl:ca-file %s")\n" ${ca_bundle}
+        printf "$(gettext "set ssl:check-hostname %s")\n" ${check_hostname}
+        printf "$(gettext "open ftp://%s:%s@%s")\n" ${HUGO_FTP_USR} ${HUGO_FTP_PW} ${HUGO_FTP_SRV}
+        printf "$(gettext "mirror -R -L %s/public/ /%s")\n" ${HUGO_PATH} ${HUGO_FTP_DIR}
     } | lftp
 }
 
@@ -155,7 +155,7 @@ case "${@}" in
             hugo || error "hugo build failed"
             ftp_push
         else
-            error "$(eval_gettext "no hugo repository at ${HUGO_PATH}")"
+            error "$(printf "$(gettext "no hugo repository at %s")" ${HUGO_PATH})"
         fi
     ;;
 

@@ -38,14 +38,14 @@ if [[ -f "${config_file}" ]]; then
 elif [[ -f "${legacy_config_file}" ]]; then
         mkdir -p "${config_dir}"
         mv "${legacy_config_file}" "${config_file}"
-        echo "$(eval_gettext "moved legacy configuration ${legacy_config_file} to ${config_file}")"
+        printf "$(gettext "moved legacy configuration %s to %s")\n" ${legacy_config_file} ${config_file}
         source "${config_file}"
-else    error "$(eval_gettext "no ${config_file} exists (see /usr/share/nanolx/${scriptname}.conf for example)")"
+else    error "$(printf "$(gettext "no %s exists (see /usr/share/nanolx/%s.conf for example)")" ${config_file} ${scriptname})"
 fi
 
 debhelper_prepare () {
     if [[ -d "${PWD}/debian" ]]; then
-        error "$(eval_gettext "debian packaging scripts already exist in ${PWD}\nyou may want to use ${scriptname} release instead.")"
+        error "$(printf "$(gettext "debian packaging scripts already exist in %s\nyou may want to use %s release instead.")" ${PWD} ${scriptname})"
     fi
 
     get_package_name_and_ver "$(basename "${PWD}")" package version
@@ -80,10 +80,10 @@ get_package_name_and_ver () {
     fi
 
     if [[ -z "${xpackage}" ]]; then
-        error "$(eval_gettext "could not determine package name, stop.")"
+        error "$(gettext "could not determine package name, stop.")"
     fi
     if [[ -z "${xversion}" ]]; then
-        error "$(eval_gettext "could not determine package version, stop.")"
+        error "$(gettext "could not determine package version, stop.")"
     fi
 }
 
@@ -91,7 +91,7 @@ debhelper_get_scripts () {
     get_package_name_and_ver "$(basename "${PWD}")" package version
 
     if [[ ! -d "${REPOKIT_BUILD_SCRIPTS}/${package}" ]]; then
-        error "$(eval_gettext "no packaging scripts for ${package} found")"
+        error "$(printf "$(gettext "no packaging scripts for %s found")" ${package})"
     fi
 
     [[ -d "${PWD}/debian" ]] && rm -rf "${PWD}/debian"
@@ -104,7 +104,7 @@ debhelper_get_scripts () {
 
 debhelper_add_release () {
     if [[ ! -d "${PWD}/debian" ]]; then
-        error "$(eval_gettext "No debian packagings scripts in ${PWD}, stop.")"
+        error "$(printf "$(gettext "No debian packagings scripts in %s, stop.")" ${PWD})"
     fi
 
     local revision=1
@@ -141,7 +141,7 @@ debhelper_add_release () {
 
 debhelper_put_scripts () {
     if [[ ! -d "${PWD}/debian" ]]; then
-        error "$(eval_gettext "No debian packagings scripts in ${PWD}, stop.")"
+        error "$(printf "$(gettext "No debian packagings scripts in %s, stop.")" ${PWD})"
     fi
 
     get_package_name_and_ver "$(basename "${PWD}")" package version
@@ -221,22 +221,22 @@ ftp_trust_cert_interactive () {
     mkdir -p "${ftp_cert_dir}"
 
     local cert info
-    cert=$(ftp_get_cert) || error "$(eval_gettext "not retrieve certificate from ${REPOKIT_FTP_SRV}")"
-    info=$(ftp_get_cert_info) || error "$(eval_gettext "could not retrieve certificate info from ${REPOKIT_FTP_SRV}")"
+    cert=$(ftp_get_cert) || error "$(printf "$(gettext "not retrieve certificate from %s")" ${REPOKIT_FTP_SRV})"
+    info=$(ftp_get_cert_info) || error "$(printf "$(gettext "could not retrieve certificate info from %s")" ${REPOKIT_FTP_SRV})"
 
-    echo "$(eval_gettext "FTP server certificate for ${REPOKIT_FTP_SRV}:")"
+    printf "$(gettext "FTP server certificate for %s:")\n" ${REPOKIT_FTP_SRV}
     echo "${info}"
     echo ""
-    read -rp "$(eval_gettext "Trust this certificate for future connections (stored per-user in ${cert_file})? [y/N] ")" answer
+    read -rp "$(printf "$(gettext "Trust this certificate for future connections (stored per-user in %s)? [y/N] ")" ${cert_file})" answer
     if [[ "${answer}" =~ ^[Yy]$ ]]; then
         local fp_line
         fp_line=$(printf '%s\n' "${info}" | grep -i 'fingerprint') || error "could not extract certificate fingerprint"
         printf '%s\n' "${cert}" > "${cert_file}"
         printf '%s\n' "${fp_line}" > "${cert_file}.sha256"
         ftp_build_ca_bundle "${bundle}"
-        echo "$(eval_gettext "certificate saved and trusted: ${cert_file}")"
+        printf "$(gettext "certificate saved and trusted: %s")\n" ${cert_file}
     else
-        error "$(eval_gettext "certificate not trusted, aborting ftp push")"
+        error "$(gettext "certificate not trusted, aborting ftp push")"
     fi
 }
 
@@ -249,13 +249,13 @@ ftp_verify_cert () {
     current_fp=$(ftp_get_cert_info | grep -i 'fingerprint' || true)
 
     if [[ -z "${current_fp}" ]]; then
-        error "$(eval_gettext "could not retrieve certificate fingerprint from ${REPOKIT_FTP_SRV}")"
+        error "$(printf "$(gettext "could not retrieve certificate fingerprint from %s")" ${REPOKIT_FTP_SRV})"
     fi
 
     if [[ "${stored_fp}" != "${current_fp}" ]]; then
-        echo "$(eval_gettext "WARNING: certificate fingerprint for ${REPOKIT_FTP_SRV} changed!")"
-        echo "$(eval_gettext "stored:  ${stored_fp}")"
-        echo "$(eval_gettext "current: ${current_fp}")"
+        printf "$(gettext "WARNING: certificate fingerprint for %s changed!")\n" ${REPOKIT_FTP_SRV}
+        printf "$(gettext "stored:  %s")\n" ${stored_fp}
+        printf "$(gettext "current: %s")\n" ${current_fp}
         ftp_trust_cert_interactive "${bundle}"
     fi
 }
@@ -267,13 +267,13 @@ ftp_push () {
     if [[ ! -f "${pw_file}" && -f "${legacy_pw_file}" ]]; then
         mkdir -p "${config_dir}"
         mv "${legacy_pw_file}" "${pw_file}"
-        echo "$(eval_gettext "moved legacy password file ${legacy_pw_file} to ${pw_file}")"
+        printf "$(gettext "moved legacy password file %s to %s")\n" ${legacy_pw_file} ${pw_file}
     fi
 
     if [[ -f "${pw_file}" ]]; then
         REPOKIT_FTP_PW=$(gpg --decrypt "${pw_file}") || REPOKIT_FTP_PW=""
     else
-        error "$(eval_gettext "No GPG encrypted password file (${pw_file}) found")"
+        error "$(printf "$(gettext "No GPG encrypted password file (%s) found")" ${pw_file})"
     fi
 
     local ca_bundle="${REPOKIT_FTP_CA_FILE:-${ftp_cert_dir}/ca-bundle.crt}"
@@ -290,24 +290,24 @@ ftp_push () {
         false|False|FALSE|no|No|NO|0) check_hostname="no" ;;
     esac
     if [[ "${check_hostname}" == "no" ]]; then
-        echo "$(eval_gettext "WARNING: FTP hostname check disabled (REPOKIT_FTP_CHECK_HOSTNAME=false); relying on CA verification + pinned certificate fingerprint only")"
+        printf "$(gettext "WARNING: FTP hostname check disabled (REPOKIT_FTP_CHECK_HOSTNAME=false); relying on CA verification + pinned certificate fingerprint only")\n"
     fi
 
     {
-        echo "$(eval_gettext "set ssl:verify-certificate yes")"
-        echo "$(eval_gettext "set ssl:ca-file ${ca_bundle}")"
-        echo "$(eval_gettext "set ssl:check-hostname ${check_hostname}")"
-        echo "$(eval_gettext "open ftp://${REPOKIT_FTP_USR}:${REPOKIT_FTP_PW}@${REPOKIT_FTP_SRV}")"
+        printf "$(gettext "set ssl:verify-certificate yes")\n"
+        printf "$(gettext "set ssl:ca-file %s")\n" ${ca_bundle}
+        printf "$(gettext "set ssl:check-hostname %s")\n" ${check_hostname}
+        printf "$(gettext "open ftp://%s:%s@%s")\n" ${REPOKIT_FTP_USR} ${REPOKIT_FTP_PW} ${REPOKIT_FTP_SRV}
         for dir in pool dists logs; do
-            echo "$(eval_gettext "mirror -R -L --delete ${REPOKIT_PATH}/${dir}/ /${REPOKIT_FTP_DIR}/${dir}/")"
+            printf "$(gettext "mirror -R -L --delete %s/%s/ /%s/%s/")\n" ${REPOKIT_PATH} ${dir} ${REPOKIT_FTP_DIR} ${dir}
         done
     } | lftp
 }
 
 user_add_subids () {
     if ! grep -q "${USER}" /etc/subuid; then
-        echo "$(eval_gettext "user ${USER} doesn't have sub UIDs/sub GIDs, adding")"
-        echo "$(eval_gettext "(sudo may ask for password)")"
+        printf "$(gettext "user %s doesn't have sub UIDs/sub GIDs, adding")\n" ${USER}
+        printf "$(gettext "(sudo may ask for password)")\n"
         MAX_ID=$(awk -F: '{print $2}' /etc/subuid 2>/dev/null | sort -n | tail -n 1 || true)
         START_ID=$(( ${MAX_ID:-100000} + 65536 ))
         END_ID=$(( START_ID + 65535 ))
@@ -332,9 +332,9 @@ sbuild_bootstrap () {
          https://deb.debian.org/debian
 
     if [ ! -f "${HOME}/.config/sbuild/config.pl" ]; then
-        echo "$(eval_gettext "no sbuild configuration file at ${HOME}/.config/sbuild/config.pl found
+        printf "$(gettext "no sbuild configuration file at %s/.config/sbuild/config.pl found
 see /usr/share/nanolx/config.pl for example file and
-https://wiki.debian.org/sbuild#Setup for more information")"
+https://wiki.debian.org/sbuild#Setup for more information")\n" ${HOME}
     fi
 }
 
@@ -342,7 +342,7 @@ sbuild_get_arch () {
     local archs=()
     mapfile -t archs < <(tar --wildcards -O -xf "${1}" './var/lib/dpkg/arch' 2>/dev/null)
     if [[ ${#archs[@]} -eq 0 ]]; then
-        echo "$(eval_gettext "unknown")"
+        printf "$(gettext "unknown")\n"
     elif [[ -z "${archs[@]:1}" ]]; then
         echo "${archs[0]}"
     else
@@ -364,9 +364,9 @@ sbuild_list () {
         ((i++))
         echo ""
         echo "[${i}] $(basename "${tarball}")"
-        echo -n "$(eval_gettext "   -> Architectures: ")"
+        printf "$(gettext "   -> Architectures: ")"
         sbuild_get_arch "${tarball}"
-        echo -n "$(eval_gettext "   -> Suite: ")"
+        printf "$(gettext "   -> Suite: ")"
         sbuild_get_suite "${tarball}"
         echo ""
     done
@@ -400,7 +400,7 @@ sbuild_cross () {
                 "${1}"
         done
     else
-        echo "$(eval_gettext "${1} is not a .dsc file")"
+        printf "$(gettext "%s is not a .dsc file")\n" ${1}
     fi
 }
 
@@ -487,15 +487,15 @@ case ${cmdarg} in
     ;;
 
     * )
-        echo "$(eval_gettext "${scriptname} ${version} (${reldate})
+        printf "$(gettext "%s %s (%s)
 
 © 2015 - 2026 Christopher Roy Bratušek <nano@jpberlin.de>
 
 licensed under the GNU General Public License v3 (or newer)
 
-${scriptname} is my personal wrapper script for reprepro with config file support and
-many features. ${scriptname} expects a configuration file \${HOME}/.config/repokit/${scriptname}.conf -
-see /usr/share/nanolx/${scriptname}.conf for example configuration.
+%s is my personal wrapper script for reprepro with config file support and
+many features. %s expects a configuration file \${HOME}/.config/repokit/%s.conf -
+see /usr/share/nanolx/%s.conf for example configuration.
 
 Options
 option      Parameters  Description
@@ -529,7 +529,7 @@ scross      .dsc        cross build package using sbuild
 ** source management **
 orig        directory   create orig tarball from source tree
 dist        directory   generate tarballs, checksums and signatures for release distribution
-")"
+")\n" ${scriptname} ${version} ${reldate} ${scriptname} ${scriptname} ${scriptname} ${scriptname}
     ;;
 
 esac

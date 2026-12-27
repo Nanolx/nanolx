@@ -17,8 +17,8 @@ check P xmlindent xmlpager || exit 1
 case ${1} in
     -h | --help | "" )
         nanolx-help\
-            -l "GNU GPL v3" -n "xmlpager" -s "$(eval_gettext "pager for xml files with highlighted text")"\
-            -o "$(eval_gettext "file:|xml file to read")"
+            -l "GNU GPL v3" -n "xmlpager" -s "$(gettext "pager for xml files with highlighted text")"\
+            -o "$(gettext "file:|xml file to read")"
     ;;
 
     *)

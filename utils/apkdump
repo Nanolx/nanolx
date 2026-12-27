@@ -36,11 +36,11 @@ case ${opt} in
 
     *)
         nanolx-help\
-            -l "GNU GPL v3" -n "apkdump" -s "$(eval_gettext "grab apk infos using aapt")" \
-            -o "$(eval_gettext "name:apk|get package name of apk")"\
-            -o "$(eval_gettext "version:apk|get human-readable version of apk")"\
-            -o "$(eval_gettext "versioncode:apk|get version code of apk")"\
-            -o "$(eval_gettext "perms:apk|get list of requested permissions")"
+            -l "GNU GPL v3" -n "apkdump" -s "$(gettext "grab apk infos using aapt")" \
+            -o "$(gettext "name:apk|get package name of apk")"\
+            -o "$(gettext "version:apk|get human-readable version of apk")"\
+            -o "$(gettext "versioncode:apk|get version code of apk")"\
+            -o "$(gettext "perms:apk|get list of requested permissions")"
     ;;
 esac
 

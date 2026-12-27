@@ -15,8 +15,8 @@ export TEXTDOMAIN="nanolx-utils"
 case ${1} in
     --help | -h | "")
         nanolx-help\
-                -l "GNU GPL v3" -n "radical" -s "$(eval_gettext "calculate square root of a number")"\
-                -o "$(eval_gettext "number:|number to calculate square root of")"
+                -l "GNU GPL v3" -n "radical" -s "$(gettext "calculate square root of a number")"\
+                -o "$(gettext "number:|number to calculate square root of")"
     ;;
 
     * )

@@ -34,9 +34,9 @@ find_empty () {
 case ${1} in
     --help | -h)
         nanolx-help\
-            -l "GNU GPL v3" -n "empty" -s "$(eval_gettext "find empty files")"\
-            -o "$(eval_gettext "type:[f] [d]|(optional) find [f]iles or [d]irectories only")"\
-            -o "$(eval_gettext "directory:|(optional) find empty files in directory (or current)")"
+            -l "GNU GPL v3" -n "empty" -s "$(gettext "find empty files")"\
+            -o "$(gettext "type:[f] [d]|(optional) find [f]iles or [d]irectories only")"\
+            -o "$(gettext "directory:|(optional) find empty files in directory (or current)")"
     ;;
 
     * )

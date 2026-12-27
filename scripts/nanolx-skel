@@ -41,7 +41,7 @@ case ${1} in
             home="${line##*:}"
 
             if [ -d "${home}" ]; then
-                echo "$(eval_gettext "Updating ${user} (${home})")"
+                printf "$(gettext "Updating %s (%s)")\n" ${user} ${home}
                 for rel_path in "${skel_files[@]}"; do
                     src="${SKEL}/${rel_path}"
                     dest="${home}/${rel_path}"

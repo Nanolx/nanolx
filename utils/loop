@@ -15,9 +15,9 @@ export TEXTDOMAIN="nanolx-utils"
 case "${1}" in
     --help | -h | "")
         nanolx-help \
-            -l "GNU GPL v3" -n "loop" -s "$(eval_gettext "search for file inside colon-separated list of directories")" \
-            -o "$(eval_gettext "directory-list:|list of directories (colon-separeated)")" \
-            -o "$(eval_gettext "file:|file to look for")"
+            -l "GNU GPL v3" -n "loop" -s "$(gettext "search for file inside colon-separated list of directories")" \
+            -o "$(gettext "directory-list:|list of directories (colon-separeated)")" \
+            -o "$(gettext "file:|file to look for")"
         ;;
 
     *)

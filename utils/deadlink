@@ -15,8 +15,8 @@ export TEXTDOMAIN="nanolx-utils"
 case ${1} in
     --help | -h)
         nanolx-help\
-            -l "GNU GPL v3" -n "deadlink" -s "$(eval_gettext "find dead links")"\
-            -o "$(eval_gettext "directory:|(optional) directory to scan (or current)")"
+            -l "GNU GPL v3" -n "deadlink" -s "$(gettext "find dead links")"\
+            -o "$(gettext "directory:|(optional) directory to scan (or current)")"
     ;;
 
     *)
