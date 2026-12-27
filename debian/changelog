@@ -21,7 +21,7 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
       - bundle the correct bashstyle-ng_vendor.ini configuration
       - new utility cleannames (private shell script, reviewed and ported to Python by Mistral)
         - cleans up file or directory names for Windows compatibility
-        - cleans up file for directory names when those aren't correct UTF-8
+        - cleans up file or directory names when those aren't correct UTF-8
           - e.g.: japanese filenames get scrambled by some unpacking tools
       - utilities imported from BashStyle-NG (version 11.6):
         - basefile      variant of basename for files
@@ -60,10 +60,10 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
         - check: only allow 0x syntax for hex numbers, so strings containing
           a-fA-F are no longer misinterpreted as numbers
         - randomfile: fix `-z` being a no-op
-        - nanolx-help
-          - version and other information is no longer provided by scripts calling
-            'nanolx-help' but hardcoded into it; version gets updated upon install
-          - removed obsolete BashStyle-NG variables from all utilities' help calls
+      - nanolx-help (formerly bashstyle-help)
+        - version and other information is no longer provided by scripts calling
+          'nanolx-help' but hardcoded into it; version gets updated upon install
+        - removed obsolete BashStyle-NG variables from all utilities' help calls
 
     [nanolx-admin]
       - utilities imported from BashStyle-NG (version 11.6):
