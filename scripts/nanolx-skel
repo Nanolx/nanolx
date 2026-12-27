@@ -8,7 +8,7 @@ reldate="2026/08/01"
 scriptname=$(basename ${0})
 
 if (( EUID != 0 )); then
-    echo "${scriptname} must be run as root"
+    printf "$(gettext "%s must be run as root")\n" "${scriptname}"
     exit 1
 fi
 
@@ -27,9 +27,9 @@ case ${1} in
 
     check )
         if [[ "${SKEL%/}" == "/usr/share/nanolx/skel" ]]; then
-            echo "${scriptname}:  enabled"
+            printf "$(gettext "%s:  enabled")" "${scriptname}"
         else
-            echo "${scriptname}:  disabled"
+            printf "$(gettext "%s:  enabled")\n" "${scriptname}"
         fi
     ;;
 
@@ -63,17 +63,17 @@ case ${1} in
     ;;
 
     * )
-        echo -e "${scriptname} v${version} (${reldate})
+        echo "${scriptname} v${version} (${reldate})
 © 2026 Christopher Roy Bratusek <nano@jpberlin.de>
 
-licensed under the GNU General Public License v3 (or newer)
+licensed under the GNU General Public License v3 (or newer)"
 
+        printf "$(gettext "
 usage:
-    ${scriptname} enable          use '/usr/share/nanolx/skel' instead of '/etc/skel'
-    ${scriptname} disable         use original '/etc/skel'
-    ${scriptname} check           check whether ${scriptname} is active
-    ${scriptname} force-update    force update skel files for existing users
-    ${scriptname} version         show version
-"
+    enable          use '/usr/share/nanolx/skel' instead of '/etc/skel'
+    disable         use original '/etc/skel'
+    check           check whether %s is active
+    force-update    force update skel files for existing users
+    version         show version")\n" "${scriptname}"
     ;;
 esac

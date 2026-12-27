@@ -8,7 +8,7 @@ reldate="2026/10/24"
 scriptname=$(basename ${0})
 
 if (( EUID != 0 )); then
-    echo "${scriptname} must be run as root"
+    printf "$(gettext "%s must be run as root")\n" "${scriptname}"
     exit 1
 fi
 
@@ -90,7 +90,7 @@ case "${1}" in
                 less "${LOGFILE}"
             fi
         else
-            "no new packages recorded by nanolx-apt-hook"
+            printf "$(gettext "no new packages recorded by nanolx-apt-hook")\n"
         fi
     ;;
 esac

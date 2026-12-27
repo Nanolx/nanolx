@@ -8,7 +8,7 @@ reldate="2026/08/15"
 scriptname=$(basename ${0})
 
 if (( EUID != 0 )); then
-    echo "${scriptname} must be run as root"
+    printf "$(gettext "%s must be run as root")\n" "${scriptname}"
     exit 1
 fi
 
@@ -108,31 +108,25 @@ at your own risk, keep in mind to eventually re-enable it."
     ;;
 
     * )
-        echo -e "${scriptname} v${version} (${reldate})
+        echo "${scriptname} v${version} (${reldate})
 © 2026 Christopher Roy Bratusek <nano@jpberlin.de>
 
-licensed under the GNU General Public License v3 (or newer)
+licensed under the GNU General Public License v3 (or newer)"
 
+        printf "$(gettext "
 This script enables passwordless logins, sudo and screensaver unlock for the
 following PAM modules:
 
-    ${pam_files[@]}
+    %s
 
 as long as a Yubikey known to the system is plugged in.
 
 options:
-    enable
-        enable passwordless login (as long as a known Yubikey is plugged in)
-    disable
-        disable passwordless login
-    check
-        check status of passwordless logins
-    enable-lock-on-remove
-        enable screenlocking when Yubikey is removed from PC
-    disable-lock-on-remove
-        disable screenlocking when Yubikey is removed from PC
-    version
-        print version
-"
+    enable                  enable passwordless login
+    disable                 disable passwordless login
+    check                   check status of passwordless logins
+    enable-lock-on-remove   lock screen when removing Yubikey
+    disable-lock-on-remove  don't lock screen when removing Yubikey
+    version                 print version")\n" "${pam_files[@]}"
     ;;
 esac

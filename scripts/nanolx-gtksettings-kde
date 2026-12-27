@@ -8,7 +8,7 @@ reldate="2026/09/11"
 scriptname=$(basename ${0})
 
 if (( EUID == 0 )); then
-    echo "${scriptname} must not be run as root"
+    printf "$(gettext "%s must not be run as root")\n" "${scriptname}"
     exit 1
 fi
 
@@ -219,11 +219,12 @@ gsettings_apply_kde_values () {
 
 case "${1}" in
     help )
-        echo -e "${scriptname} v${version} (${reldate})
+        echo "${scriptname} v${version} (${reldate})
 © 2026 Christopher Roy Bratusek <nano@jpberlin.de>
 
-licensed under the GNU General Public License v3 (or newer)
+licensed under the GNU General Public License v3 (or newer)"
 
+        printf "$(gettext "
 This scripts reads KDE's theme, icon, font, toolbar settings and creates
 Gtk3 (through ini file) and Gtk4 (through gsettings) configuration, as
 close as possible. Note that Adwaita apps may ignore some settings.
@@ -231,10 +232,10 @@ close as possible. Note that Adwaita apps may ignore some settings.
 Additionally you may apply those settings to root aswell.
 
 usage:
-    ${scriptname}              apply values from KDE to Gtk3/Gtk4
-    ${scriptname} test         only see what would happen; dry-run
-    ${scriptname} root         apply current user's settings to root
-    ${scriptname} version      print version"
+    <none>       apply values from KDE to Gtk3/Gtk4
+    test         only see what would happen; dry-run
+    root         apply current user's settings to root
+    version      print version")\n"
     ;;
 
     version)

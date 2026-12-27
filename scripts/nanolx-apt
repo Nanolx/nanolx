@@ -8,7 +8,7 @@ reldate="2026/10/13"
 scriptname=$(basename ${0})
 
 if (( EUID != 0 )); then
-    echo "${scriptname} must be run as root"
+    printf "$(gettext "%s must be run as root")\n" "${scriptname}"
     exit 1
 fi
 
@@ -89,13 +89,13 @@ manage_repos () {
 is_enabled () {
     case ${1} in
         *.sources )
-            [ -e ${apt_srcd}${1} ] && echo "enabled" || echo "disabled"
+            [ -e ${apt_srcd}${1} ] && printf "$(gettext "enabled")\n" || printf "$(gettext "disabled")\n"
         ;;
         99* )
-            [ -e ${apt_confd}${1} ] && echo "enabled" || echo "disabled"
+            [ -e ${apt_confd}${1} ] && printf "$(gettext "enabled")\n" || printf "$(gettext "disabled")\n"
         ;;
         pinning )
-            [ -e ${apt_prefd}${1} ] && echo "enabled" || echo "disabled"
+            [ -e ${apt_prefd}${1} ] && printf "$(gettext "enabled")\n" || printf "$(gettext "disabled")\n"
         ;;
     esac
 }
@@ -105,23 +105,34 @@ shift
 
 case ${user_opt} in
     list )
-        echo "${scriptname} supports the following repos:"
-        echo "
-Debian:         + [$(is_enabled debian.sources)]            + https://debian.org (full suite: stable->experimental)
-nanolx:         + [$(is_enabled nanolx.sources)]            + https://nanolx.org/photonic/
-liquorix:       + [$(is_enabled liquorix.sources)]          + https://liquorix.net/
-i2p:            + [$(is_enabled i2p.sources)]               + https://deb.i2p.net/
-winehq:         + [$(is_enabled winehq.sources)]            + https://gitlab.winehq.org/wine/wine/-/wikis/Debian-Ubuntu
-debmultimedia:  + [$(is_enabled deb-multimedia.sources)]    + https://deb-multimedia.org/
-mozilla:        + [$(is_enabled mozilla.sources)]           + https://support.mozilla.org/en-US/kb/how-install-mozilla-vpn-linux-computer" | column -t -s"+"
+        printf "$(gettext "%s supports the following repos:")\n" ${scriptname}
+        printf "$(gettext "
+Debian:         + [%s]  + https://debian.org (full suite: stable->experimental)
+nanolx:         + [%s]  + https://nanolx.org/photonic/
+liquorix:       + [%s]  + https://liquorix.net/
+i2p:            + [%s]  + https://deb.i2p.net/
+winehq:         + [%s]  + https://gitlab.winehq.org/wine/wine/-/wikis/Debian-Ubuntu
+debmultimedia:  + [%s]  + https://deb-multimedia.org/
+mozilla:        + [%s]  + https://support.mozilla.org/en-US/kb/how-install-mozilla-vpn-linux-computer")\n" \
+    "$(is_enabled debian.sources)" \
+    "$(is_enabled nanolx.sources)" \
+    "$(is_enabled liquorix.sources)" \
+    "$(is_enabled i2p.sources)" \
+    "$(is_enabled winehq.sources)" \
+    "$(is_enabled deb-multimedia.sources)" \
+    "$(is_enabled mozilla.sources)" | column -t -s"+"
 
         printf "$(gettext "
 additional apt configuration status:")\n"
-        echo "
-99-nanolx      + [$(is_enabled 99-nanolx)]        + Nanolx apt configuration
-99-keep-refind + [$(is_enabled 99-keep-refind)]   + Keep refind as default bootmanager when grub/shim are updated
-99-list-new    + [$(is_enabled 99-list-new)]      + List newly added packages after 'apt update'
-pinning        + [$(is_enabled pinning)]          + Nanolx apt pinning configuration" | column -t -s"+"
+        printf "$(gettext "
+99-nanolx      + [%s]   + Nanolx apt configuration
+99-keep-refind + [%s]   + Keep refind as default bootmanager when grub/shim are updated
+99-list-new    + [%s]   + List newly added packages after 'apt update'
+pinning        + [%s]   + Nanolx apt pinning configuration")\n" \
+    "$(is_enabled 99-nanolx)" \
+    "$(is_enabled 99-keep-refind)" \
+    "$(is_enabled 99-list-new)" \
+    "$(is_enabled pinning)" | column -t -s"+"
     ;;
     add ) manage_repos "add" "${@}" ;;
     remove ) manage_repos "remove" "${@}" ;;
@@ -202,14 +213,15 @@ pinning        + [$(is_enabled pinning)]          + Nanolx apt pinning configura
         echo "${scriptname} ${version} (${reldate})"
     ;;
     * )
-        echo -e "${scriptname} v${version} (${reldate})
+        echo "${scriptname} v${version} (${reldate})
 © 2014-2026 Christopher Roy Bratusek <nano@jpberlin.de>
 
-licensed under the GNU General Public License v3 (or newer)
+licensed under the GNU General Public License v3 (or newer)"
 
+        printf "$(gettext "
 Helper script for apt related tasks
 
-usage: ${scriptname} <flag>
+usage: %s <flag>
 
 version          print version
 
@@ -222,7 +234,7 @@ remove           [repo1...repo2]
 
 Nanolx features an optional, custom apt configuration, see
 
-    ${confd}apt.d/99-nanolx
+    %sapt.d/99-nanolx
 
 for details.
 
@@ -242,12 +254,12 @@ clear-new        clear history of newly added packages from 'apt update'
 
 Nanolx features an optional custom apt pinning file, see
 
-    ${confd}apt.d/pinning
+    %sapt.d/pinning
 
 for details, basically it ensures that extra repositories are prefered over
 Debian repos, for Debian unstable > testing > stable > experimental.
 
 enable-pinning   enable nanolx apt pinning
 disable-pinning  disable nanolx apt pinning
-"
+")\n" "${scriptname}" ${confd} ${confd}
 esac

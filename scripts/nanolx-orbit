@@ -6,7 +6,7 @@ version="0.2.7"
 reldate="2026/11/25"
 
 if (( EUID != 0 )); then
-    echo "${scriptname} must be run as root"
+    printf "$(gettext "%s must be run as root")\n" "${scriptname}"
     exit 1
 fi
 
@@ -48,7 +48,7 @@ check_citrix_beta () {
 is_installed () {
     if dpkg-query --show --showformat='${Status}' "${1}" 2>/dev/null | \
         grep -q "^install ok"; then
-        echo "installed"
+        printf "$(gettext "installed")\n"
         return 0
     else
         printf "$(gettext "not installed")\n"
@@ -58,7 +58,7 @@ is_installed () {
 
 fonts_installed () {
     if [ -d ${mscorefonts_path} ]; then
-        echo "installed"
+        printf "$(gettext "installed")\n"
         return 0
     else
         printf "$(gettext "not installed")\n"
@@ -234,7 +234,7 @@ case ${user_opt} in
             fi
         fi
 
-        echo "${scriptname} supports the following packages (local version/latest version)"
+        printf "$(gettext "%s supports the following packages (local version/latest version)")\n" "${scriptname}"
         echo "
 zoom:               + [$(is_installed ${zoom_bin})]         + $(installed_version ${zoom_bin})/${zoom_ver}
 zoom-vdi:           + [$(is_installed ${zoom_vdi_bin})]     + $(installed_version ${zoom_vdi_bin})/${zoom_vdi_ver}
@@ -258,17 +258,17 @@ mscorefonts:        + [$(fonts_installed)]                  +
     ;;
 
     help | * )
-        echo -e "${scriptname} v${version} (${reldate})
+        echo "${scriptname} v${version} (${reldate})
 © 2026 Christopher Roy Bratusek <nano@jpberlin.de>
 
-licensed under the GNU General Public License v3 (or newer)
+licensed under the GNU General Public License v3 (or newer)"
 
+        printf "$(gettext "
 usage:
-    ${scriptname} list           list available packages and their status
-    ${scriptname} download       only download desired package
-    ${scriptname} install        download and install desired package
-    ${scriptname} clear          clear temporary download directory
-    ${scriptname} version        print version
-"
+    list           list available packages and their status
+    download       only download desired package
+    install        download and install desired package
+    clear          clear temporary download directory
+    version        print version")\n"
     ;;
 esac

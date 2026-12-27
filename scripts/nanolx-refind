@@ -8,7 +8,7 @@ reldate="2026/09/17"
 scriptname=$(basename ${0})
 
 if (( EUID != 0 )); then
-    echo "${scriptname} must be run as root"
+    printf "$(gettext "%s must be run as root")\n" "${scriptname}"
     exit 1
 fi
 
@@ -112,22 +112,22 @@ case ${1} in
     ;;
 
     * )
-        echo -e "${scriptname} v${version} (${reldate})
+        echo "${scriptname} v${version} (${reldate})
 © 2026 Christopher Roy Bratusek <nano@jpberlin.de>
 
-licensed under the GNU General Public License v3 (or newer)
+licensed under the GNU General Public License v3 (or newer)"
 
+        printf "$(gettext "
 usage:
-    ${scriptname} list-themes           list installed themes
-    ${scriptname} set-theme     [theme] set theme to use
-    ${scriptname} get-theme             get active theme
-    ${scriptname} default-theme         revert to default theme
-    ${scriptname} enable-keep-refind    keep refind, when updating grub/refind/shim
-    ${scriptname} disable-keep-refind   disable keeping refind as default bootloader
-    ${scriptname} liquorix-default      set latest liquorix kernel as prefered boot choice
-    ${scriptname} debian-default        set latest upstream kernel as prefered boot choice
-    ${scriptname} status                print some information
-    ${scriptname} version               print version
-"
+    list-themes                     list installed themes
+    set-theme           [theme]     set theme to use
+    get-theme                       get active theme
+    default-theme                   revert to default theme
+    enable-keep-refind              keep refind, when updating grub/refind/shim
+    disable-keep-refind             disable keeping refind as default bootloader
+    liquorix-default                set latest liquorix kernel as prefered boot choice
+    debian-default                  set latest upstream kernel as prefered boot choice
+    status                          print some information
+    version                         print version")\n"
     ;;
 esac

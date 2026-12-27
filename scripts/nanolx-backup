@@ -8,7 +8,7 @@ reldate="2026/10/29"
 scriptname=$(basename ${0})
 
 if (( EUID != 0 )); then
-    echo "${scriptname} must be run as root"
+    printf "$(gettext "%s must be run as root")\n" "${scriptname}"
     exit 1
 fi
 
@@ -223,9 +223,10 @@ case "${1}" in
         echo "${scriptname} v${version} (${reldate})
 © 2026 Christopher Roy Bratusek <nano@jpberlin.de>
 
-licensed under the GNU General Public License v3 (or newer)
+licensed under the GNU General Public License v3 (or newer)"
 
-usage   ${scriptname} [option], where [option] is one of:
+        printf "$(gettext "
+usage   %s [option], where [option] is one of:
 
     timed source destination period
         period is optional, any value known to systemd (fallback is 'daily')
@@ -242,29 +243,29 @@ usage   ${scriptname} [option], where [option] is one of:
         as soon as the specific device/partition becomes available.
 
         Only the source must exist, the UUID is checked for technical validity,
-        not for actual correctness, so the device must not be plugged in to use
-        ${scriptname} to create the necessary triggers.
+        not for actual correctness, so the device must not be plugged in to create
+        the necessary triggers.
 
     list
-        list timers/USB backups created by ${scriptname}
+        list timers/USB backups created by %s
 
     list-short
-        list timers/USB backups created by ${scriptname} (names only)
+        list timers/USB backups created by %s (names only)
 
     status
-        show status of timers/USB backups created by ${scriptname}
+        show status of timers/USB backups created by %s
 
     enable
-        choose from ${scriptname} timers and enable them
+        choose from timers and enable them
 
     disable
-        choose from ${scriptname} timers and disable them
+        choose from timers and disable them
 
     delete
-        choose from ${scriptname} timers, disable and delete them
+        choose from timers, disable and delete them
 
     version
         print version
-"
+")\n" "${scriptname}" "${scriptname}" "${scriptname}" "${scriptname}"
     ;;
 esac

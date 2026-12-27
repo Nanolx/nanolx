@@ -486,12 +486,12 @@ case ${cmdarg} in
     ;;
 
     * )
-        printf "$(gettext "%s %s (%s)
+        echo "${scriptname} v${version} (${reldate})
+© 2015-2026 Christopher Roy Bratusek <nano@jpberlin.de>
 
-© 2015 - 2026 Christopher Roy Bratušek <nano@jpberlin.de>
+licensed under the GNU General Public License v3 (or newer)"
 
-licensed under the GNU General Public License v3 (or newer)
-
+    printf "$(gettext "
 %s is my personal wrapper script for reprepro with config file support and
 many features. %s expects a configuration file \${HOME}/.config/repokit/%s.conf -
 see /usr/share/nanolx/%s.conf for example configuration.
@@ -528,7 +528,7 @@ scross      .dsc        cross build package using sbuild
 ** source management **
 orig        directory   create orig tarball from source tree
 dist        directory   generate tarballs, checksums and signatures for release distribution
-")\n" ${scriptname} ${version} ${reldate} ${scriptname} ${scriptname} ${scriptname} ${scriptname}
+")\n" ${scriptname} ${scriptname} ${scriptname} ${scriptname}
     ;;
 
 esac
