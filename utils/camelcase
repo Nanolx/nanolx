@@ -33,8 +33,8 @@ case "${opt}" in
 
     "" | * )
         nanolx-help\
-            -l "GNU GPL v3" -n "camelcase" -s $"camelcase transform string"\
-            -o $"-w:test_string-a b|uppercase string elements (Test String A B)"\
-            -o $"-c:test_string-a b|camelcase string (TestStringAB)"
+            -l "GNU GPL v3" -n "camelcase" -s "$(gettext "camelcase transform string")"\
+            -o "$(gettext "-w:test_string-a b|uppercase string elements (Test String A B)")"\
+            -o "$(gettext "-c:test_string-a b|camelcase string (TestStringAB)")"
     ;;
 esac

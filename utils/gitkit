@@ -29,7 +29,7 @@ clone_repositories () {
     host=${2}
     acc=${3}
 
-    echo "Do you want to clone using http or ssh [default]?"
+    printf "$(gettext "Do you want to clone using http or ssh [default]?")\n"
     read -r xfer
 
     if [[ "${host}" == "github" ]]; then
@@ -140,7 +140,7 @@ case ${1} in
     export)
         [[ -z "${2}" ]] && outdir="../$(basename ${PWD})_export" || outdir="${2}"
         if [[ -d "$(get_root)" ]]; then
-            echo "exporting to: ${outdir}"
+            printf "$(gettext "exporting to:%s")\n" "${outdir}"
 
             mkdir -p "${outdir}"
             abs_outdir=$(cd "${outdir}" && pwd)

@@ -66,28 +66,28 @@ _randomfunc() {
 
 _randomfile_help () {
     nanolx-help\
-        -l "GNU GPL v3" -n "randomfile" -s $"run a command on a random file"\
-        -o $"command:|command to run for file"\
-        -o $"--:|end of command"\
-        -o $"files:|list of possible files"\
-        -o $"\tor:|--"\
-        -o $"-z:command|command to run for file, append result without space"\
-        -o $"--:|end of command"\
-        -o $"files:|list of possible files"\
-        -o $"\tor:|--"\
-        -o $"-f:|print first entry of random history"\
-        -o $"-L:|print last entry of random history"\
-        -o $"-i:decimal|print nth entry of random history"\
-        -o $"-l:|print number of entries in random history"\
-        -o $"-c:|clear random history"\
-        -o $"\tor:|--"\
-        -o $"-n:decimal|repeat process n times"\
-        -o $"--:|delimiter"\
-        -o $"files:|for given files and print result"\
-        -o $"\tor:|--"\
-        -o $"-p:|only print result"\
-        -o $"--:|delimiter"\
-        -o $"files:|for given files and print result"
+        -l "GNU GPL v3" -n "randomfile" -s "$(gettext "run a command on a random file")"\
+        -o "$(gettext "command:|command to run for file")"\
+        -o "$(gettext "--:|end of command")"\
+        -o "$(gettext "files:|list of possible files")"\
+        -o "$(gettext "\tor:|--")"\
+        -o "$(gettext "-z:command|command to run for file, append result without space")"\
+        -o "$(gettext "--:|end of command")"\
+        -o "$(gettext "files:|list of possible files")"\
+        -o "$(gettext "\tor:|--")"\
+        -o "$(gettext "-f:|print first entry of random history")"\
+        -o "$(gettext "-L:|print last entry of random history")"\
+        -o "$(gettext "-i:decimal|print nth entry of random history")"\
+        -o "$(gettext "-l:|print number of entries in random history")"\
+        -o "$(gettext "-c:|clear random history")"\
+        -o "$(gettext "\tor:|--")"\
+        -o "$(gettext "-n:decimal|repeat process n times")"\
+        -o "$(gettext "--:|delimiter")"\
+        -o "$(gettext "files:|for given files and print result")"\
+        -o "$(gettext "\tor:|--")"\
+        -o "$(gettext "-p:|only print result")"\
+        -o "$(gettext "--:|delimiter")"\
+        -o "$(gettext "files:|for given files and print result")"
 }
 
 case "$1" in
@@ -99,7 +99,7 @@ case "$1" in
         if [[ -f "${HISTORY_FILE}" ]]; then
             sed -n '1p' "${HISTORY_FILE}"
         else
-            echo $"no 'randomfile' history available" >&2
+            printf "$(gettext "no 'randomfile' history available")\n" >&2
         fi
     ;;
 
@@ -107,7 +107,7 @@ case "$1" in
         if [[ -f "${HISTORY_FILE}" ]]; then
             sed -n '$p' "${HISTORY_FILE}"
         else
-            echo $"no 'randomfile' history available" >&2
+            printf "$(gettext "no 'randomfile' history available")\n" >&2
         fi
     ;;
 
@@ -115,7 +115,7 @@ case "$1" in
         if [[ -f "${HISTORY_FILE}" ]]; then
             sed -n "${2}p" "${HISTORY_FILE}"
         else
-            echo $"no 'randomfile' history available" >&2
+            printf "$(gettext "no 'randomfile' history available")\n" >&2
         fi
     ;;
 
@@ -123,7 +123,7 @@ case "$1" in
         if [[ -f "${HISTORY_FILE}" ]]; then
             wc -l < "${HISTORY_FILE}"
         else
-            echo $"no 'randomfile' history available" >&2
+            printf "$(gettext "no 'randomfile' history available")\n" >&2
         fi
     ;;
 

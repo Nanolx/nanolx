@@ -90,12 +90,12 @@ is_mail () {
     local domain="${1#*@}"
 
     if ! is_valid_address "${address}"; then
-        echo "$(gettext "invalid address:") ${address}"
+        printf "$(gettext "invalid address: %s")\n" "${address}"
         return 1
     fi
 
     if ! is_valid_domain "${domain}"; then
-        echo "$(gettext "domain:") ${domain} $(gettext "unreachable")"
+        printf "$(gettext "domain:%s unreachable")\n" "${domain}"
         return 1
     fi
 

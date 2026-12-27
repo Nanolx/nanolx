@@ -54,7 +54,7 @@ case ${1} in
                             print reset
                         }' | less -r
             else
-                echo "file: ${file} does not exist"
+                printf "$(gettext "file: %s does not exist")\n" "${file}"
             fi
         done
     ;;

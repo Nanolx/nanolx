@@ -167,17 +167,18 @@ case "${@}" in
 
 © 2026 Christopher Roy Bratušek <nano@jpberlin.de>
 
-licensed under the GNU General Public License v3 (or newer)
+licensed under the GNU General Public License v3 (or newer)"
 
+        printf "$(gettext "
 builds hugo website and uploads it to webspace using ftp, requires lftp and
 
-    ${config_dir}/${scriptname}.conf
+    %s.conf
 
 see
 
-    /usr/share/nanolx/${scriptname}.conf
+    /usr/share/nanolx/%s.conf
 
-for example configuration"
+for example configuration")\n" "${configdir}/${scriptname}" "${scriptname}"
     ;;
 
 esac
