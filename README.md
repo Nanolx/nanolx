@@ -230,7 +230,7 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
     1. `apkdump`        grab apk infos using `aapt`
 4. `nanolx-devel-cli`
     1. `gitkit`         various companion functions for `git`
-    2. `nvlist`         util written by `Mistral` which works like `nvmcp`, but prints the URL of the update as well, honours `nvchecker` settings.
+    2. `nvlist`         util written by `Mistral` which works like `nvmcp`, but prints the URL of the update as well, honours `nvchecker` settings. If `systemd` is available on the system, `nvlist` additionally allows to create a `systemd` user timer, which runs `nvchecker` at 07:00 and 19:00 (07:00 PM).
 5. `nanolx-net`
     1. `hugo-push`      simple util to build a `hugo` website and push it to webspace using lftp, uses a configuration file.
 
