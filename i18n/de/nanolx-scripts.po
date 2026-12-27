@@ -7,13 +7,14 @@ msgstr ""
 "Project-Id-Version: Nanolx nanolx-scripts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 19:30+0100\n"
-"PO-Revision-Date: 2026-12-26 19:30+0100\n"
+"PO-Revision-Date: 2026-12-27 12:00+0100\n"
 "Last-Translator: Christopher Roy Bratušek <nano@jpberlin.de>\n"
 "Language-Team: de <de@li.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.10\n"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:119
 #, sh-format
@@ -21,513 +22,522 @@ msgid ""
 "\n"
 "additional apt configuration status:"
 msgstr ""
+"\n"
+"Status zusätzlicher apt Konfiguration:"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:136
 #, sh-format
 msgid "enabling nanolx apt configuration"
-msgstr ""
+msgstr "aktiviere nanolx apt Konfiguration"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:139
 #, sh-format
 msgid "nanolx apt configuration already enabled"
-msgstr ""
+msgstr "nanolx apt Konfiguration bereits aktiviert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:149
 #, sh-format
 msgid "disabling nanolx apt configuration"
-msgstr ""
+msgstr "deaktiviere nanolx apt Konfiguration"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:152
 #, sh-format
 msgid "nanolx apt configuration not enabled"
-msgstr ""
+msgstr "nanolx apt Konfiguration nicht aktiviert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:160
 #, sh-format
 msgid "enabling nanolx apt pinning configuration"
-msgstr ""
+msgstr "aktiviere nanolx apt pinning Konfiguration"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:165
 #, sh-format
 msgid "disabling nanolx apt pinning configuration"
-msgstr ""
+msgstr "deaktiviere nanolx apt pinning Konfiguration"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:168
 #, sh-format
 msgid "nanolx apt pinning not in use"
-msgstr ""
+msgstr "nanolx apt pinning nicht aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:177
 #, sh-format
 msgid "enabling listing new packages after 'apt update'"
-msgstr ""
+msgstr "aktiviere Anzeige neuer Pakete nach 'apt update'"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:180
 #, sh-format
 msgid "listing new packages after 'apt update' already enabled"
-msgstr ""
+msgstr "Anzeige neuer Pakete nach 'apt update' bereits aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:185
 #, sh-format
 msgid "disabling listing new packages after 'apt update'"
-msgstr ""
+msgstr "deaktiviere Anzeige neuer Pakete nach 'apt update'"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:188
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:195
 #, sh-format
 msgid "listing new packages after 'apt update' not enabled"
-msgstr ""
+msgstr "Anzeige neuer Pakete nach 'apt update' nicht aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:196
 #, sh-format
 msgid "use 'nanolx-apt enable-listnew' to enable that feature"
-msgstr ""
+msgstr "'nanolx-apt enable-listnew' verwenden um die Funktion zu aktivieren"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:80
 #, sh-format
 msgid "removing history of newly added packages"
-msgstr ""
+msgstr "lösche Historie der kürzlich hinzugefügten Pakete"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:83
 #, sh-format
 msgid "no history of newly added packages exists"
-msgstr ""
+msgstr "keine Historie kürzlich hinzugefügter Pakete vorhanden"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-backup:68
 #, sh-format
 msgid "Invalid choice"
-msgstr ""
+msgstr "Ungültige Auswahl"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:70
 #, sh-format
 msgid "running Citrix Workspace system compatibility check"
-msgstr ""
+msgstr "führe Citrix Workspace Systemkompatibilitätsprüfung durch"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:72
 #, sh-format
 msgid "see /tmp/logfile.txt for results"
-msgstr ""
+msgstr "siehe /tmp/logfile.txt für Ergebnisse"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:77
 #, sh-format
 msgid ""
 "Citrix tech preview 26.04.0+ works with webkit 4.1, no need to install 4.0"
 msgstr ""
+"Citrix tech preview 26.04.0+ funktioniert mit webkit 4.1, keine "
+"Notwendigkeit 4.0 zu installieren"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:79
 #, sh-format
 msgid "installing webkit bundled with citrix"
-msgstr ""
+msgstr "installiere mit citrix geliefertes webkit"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:86
 #, sh-format
 msgid "uninstalling webkit bundled with citrix"
-msgstr ""
+msgstr "deinstalliere mit citrix geliefertes webkit"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:94
 #, sh-format
 msgid "Citrix webkit not installed, doing nothing"
-msgstr ""
+msgstr "Citrix webkit nicht installiert, keine Änderung"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:100
 #, sh-format
 msgid "already using system's ssl certificates for citrix"
-msgstr ""
+msgstr "Citrix nutzt bereits SSL-Zertifikate des Systems"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:102
 #, sh-format
 msgid "using system's ssl certificates for citrix"
-msgstr ""
+msgstr "Nutze SSL-Zertifikate des Systems für Citrix"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:114
 #, sh-format
 msgid "using citrix' ssl certificates for citrix"
-msgstr ""
+msgstr "nutze Citrix-eigene SSL-Zertifikate"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:119
 #, sh-format
 msgid "already using citrix' ssl certificates for citrix"
-msgstr ""
+msgstr "Citrix nutzt bereits eigene SSL-Zertifikate"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:124
 #, sh-format
 msgid "disable citrix smartcard logging"
-msgstr ""
+msgstr "deaktiviere citrix smartcard logging"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:134
 #, sh-format
 msgid "enable citrix smartcard logging"
-msgstr ""
+msgstr "aktiviere citrix smartcard logging"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:145
 #, sh-format
 msgid "recent Citrix works with pipewire, nothing to do"
-msgstr ""
+msgstr "aktuelles Citrix funktioniert mit pipewire, keine Änderung"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:148
 #, sh-format
 msgid "pulseaudio is installed, doing nothing"
-msgstr ""
+msgstr "pulseaudio ist installiert, keine Änderung"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:150
 #, sh-format
 msgid "installing pulseaudio dummy"
-msgstr ""
+msgstr "installiere pulseaudio dummy"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:159
 #, sh-format
 msgid "removing pulseaudio dummy"
-msgstr ""
+msgstr "entferne pulseaudio dummy"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:162
 #, sh-format
 msgid "pulseaudio dummy not in use, doing nothing"
-msgstr ""
+msgstr "pulseaudio dummy nicht aktiv, keine Änderung"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:167
 #, sh-format
 msgid "enabling teams optimizations"
-msgstr ""
+msgstr "aktiviere Teams Optimierungen"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:174
 #, sh-format
 msgid "disabling teams optimizations"
-msgstr ""
+msgstr "deaktiviere Teams Optimierungen"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:179
 #, sh-format
 msgid "restrict citrix remote access to local system"
-msgstr ""
+msgstr "beschränke citrix remote Zugriff auf das lokale System"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:180
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:194
 #, sh-format
 msgid "see https://return42.github.io/handsOn/citrix/index.html#konfiguration"
 msgstr ""
+"siehe https://return42.github.io/handsOn/citrix/index.html#konfiguration"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:193
 #, sh-format
 msgid "allow citrix remote access to local system"
-msgstr ""
+msgstr "gewähre citrix remote Zugriff auf das lokale System"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:218
 #, sh-format
 msgid "Zoom smart virtual backgrounds not enabled"
-msgstr ""
+msgstr "Zoom smart virtual backgrounds nicht aktiviert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:239
 #, sh-format
 msgid "running zoomvdi-universal-plugin postinstall script"
-msgstr ""
+msgstr "führe zoomvdi-universal-plugin postinstall Skript aus"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:242
 #, sh-format
 msgid "zoomvdi-universal-plugin ist not installed"
-msgstr ""
+msgstr "zoomvdi-universal-plugin ist nicht installiert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:245
 #, sh-format
 msgid "ZoomMedia Plugin active, doing nothing"
-msgstr ""
+msgstr "ZoomMedia Plugin aktiv, keine Änderung"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:252
 #, sh-format
 msgid "running cisco-webex-vdi postinstall script"
-msgstr ""
+msgstr "führe cisco-webex-vdi postinstall Skript aus"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:255
 #, sh-format
 msgid "cisco-webex-vdi ist not installed"
-msgstr ""
+msgstr "cisco-webex-vdi ist nicht installiert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:258
 #, sh-format
 msgid "CiscoTeamsVirtualChannel Plugin active, doing nothing"
-msgstr ""
+msgstr "CiscoTeamsVirtualChannel Plugin aktiv, keine Änderung"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:267
 #, sh-format
 msgid ""
 "citrix channel:                   GCC 11 (linked against modern libraries)"
 msgstr ""
+"citrix Kanal:                     GCC 11 (gegen aktuelle Bibliotheken "
+"gelinkt)"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:269
 #, sh-format
 msgid ""
 "citrix channel:                   GCC 8 (linked against legacy libraries)"
 msgstr ""
+"citrix Kanal:                     GCC 8 (gegen veraltete Bibliotheken "
+"gelinkt)"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:271
 #, sh-format
 msgid "citrix webkit2gtk-4.0 status:     installed"
-msgstr ""
+msgstr "citrix webkit2gtk-4.0 Status:     installiert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:273
 #, sh-format
 msgid "citrix webkit2gtk-4.0 status:     not installed"
-msgstr ""
+msgstr "citrix webkit2gtk-4.0 Status:     nicht installiert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:278
 #, sh-format
 msgid "citrix certificate storage:       system certificates"
-msgstr ""
+msgstr "citrix certificate storage:       System-Zertifikate"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:280
 #, sh-format
 msgid "citrix certificate storage:       citrix stock"
-msgstr ""
+msgstr "citrix certificate storage:       Citrix-Zertifikate"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:284
 #, sh-format
 msgid "citrix telemetry:                 enabled"
-msgstr ""
+msgstr "citrix Telemetrie:                aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:286
 #, sh-format
 msgid "citrix telemetry:                 disabled"
-msgstr ""
+msgstr "citrix Telemetrie:                inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:290
 #, sh-format
 msgid "citrix access to local machine:   allowed"
-msgstr ""
+msgstr "citrix Zugriff auf lokales Gerät:   gewährt"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:292
 #, sh-format
 msgid "citrix access to local machine:   restricted"
-msgstr ""
+msgstr "citrix Zugriff auf lokales Gerät:   beschränkt"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:299
 #, sh-format
 msgid "citrix scd logging:               enabled"
-msgstr ""
+msgstr "citrix scd logging:               aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:301
 #, sh-format
 msgid "citrix scd logging:               disabled"
-msgstr ""
+msgstr "citrix scd logging:               inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:305
 #, sh-format
 msgid "citrix pulseaduio compat hack:    not required"
-msgstr ""
+msgstr "citrix pulseaduio compat hack:    nicht notwendig"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:307
 #, sh-format
 msgid "citrix pulseaudio compat hack:    enabled"
-msgstr ""
+msgstr "citrix pulseaudio compat hack:    aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:309
 #, sh-format
 msgid "citrix pulseaudio compat hack:    disabled"
-msgstr ""
+msgstr "citrix pulseaudio compat hack:    inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:314
 #, sh-format
 msgid "zoom vdi plugin:                  installed, not active"
-msgstr ""
+msgstr "zoom vdi plugin:                  installiert, inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:316
 #, sh-format
 msgid "zoom vdi plugin:                  not installed"
-msgstr ""
+msgstr "zoom vdi plugin:                  nicht installiert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:319
 #, sh-format
 msgid "zoom vdi plugin:                  installed, active"
-msgstr ""
+msgstr "zoom vdi plugin:                  installiert, aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:323
 #, sh-format
 msgid "zoom smart virtual backgrounds:   enabled"
-msgstr ""
+msgstr "zoom smart virtual backgrounds:   aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:325
 #, sh-format
 msgid "zoom smart virtual backgrounds:   disabled"
-msgstr ""
+msgstr "zoom smart virtual backgrounds:   inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:328
 #, sh-format
 msgid "zoom hardware acceleration (experimental, per user):"
-msgstr ""
+msgstr "zoom Hardware-Beschleunigung (experimentell, je Benutzer):"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:340
 #, sh-format
 msgid "webex vdi plugin:                 installed, not active"
-msgstr ""
+msgstr "webex vdi plugin:                 installiert, inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:342
 #, sh-format
 msgid "webex vdi plugin:                 not installed"
-msgstr ""
+msgstr "webex vdi plugin:                 nicht installiert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:345
 #, sh-format
 msgid "webex vdi plugin:                 installed, active"
-msgstr ""
+msgstr "webex vdi plugin:                 installiert, aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:349
 #, sh-format
 msgid "teams vdi:                        installed, active"
-msgstr ""
+msgstr "teams vdi:                        installiert, aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:351
 #, sh-format
 msgid "teams vdi:                        installed, inactive"
-msgstr ""
+msgstr "teams vdi:                        installiert, inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-gtksettings-kde:212
 #, sh-format
 msgid "read settings from KDE for Gtk:"
-msgstr ""
+msgstr "lese KDE-Einstellungen für Gtk:"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-gtksettings-kde:215
 #, sh-format
 msgid "applying KDE settings to GTK:"
-msgstr ""
+msgstr "wende KDE-Einstellungen auf Gtk an:"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:55
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:65
 #, sh-format
 msgid "not installed"
-msgstr ""
+msgstr "nicht installiert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:148
 #, sh-format
 msgid "installing Microsoft Core Fonts"
-msgstr ""
+msgstr "installiere Microsoft Core Fonts"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:158
 #, sh-format
 msgid "updating font cache"
-msgstr ""
+msgstr "aktualisiere Font-Cache"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:192
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:201
 #, sh-format
 msgid "no packages specified, exit."
-msgstr ""
+msgstr "keine Pakete angegeben, Ende."
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:25
 #, sh-format
 msgid "/etc/u2f_keys not found, exiting!"
-msgstr ""
+msgstr "/etc/u2f_keys nicht gefunden, Ende!"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:26
 #, sh-format
 msgid "use pamu2fcfg to create the configuration in /etc/u2fkeys"
-msgstr ""
+msgstr "nutze pamu2fcfg um die Kofiguration in /etc/u2fkeys zu erstellen"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:83
 #, sh-format
 msgid "Yubikey will lock the screen upon removal: enabled"
-msgstr ""
+msgstr "Yubikey sperrt den Bildschirm bei Entfernen: aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:85
 #, sh-format
 msgid "Yubikey will lock the screen upon removal: disabled"
-msgstr ""
+msgstr "Yubikey sperrt den Bildschirm bei Entfernen: inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:94
 #, sh-format
 msgid "Yubikey will lock the screen upon removal already enabled."
-msgstr ""
+msgstr "Yubikey sperrt den Bildschirm bei Entfernen ist bereits aktiv."
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:103
 #, sh-format
 msgid "Yubikey will lock the screen upon removal is not enabled."
-msgstr ""
+msgstr "Yubikey sperrt den Bildschirm bei Entfernen ist nicht aktiv."
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:18
 #, sh-format
 msgid "no folder 'refind' found anywhere in /boot"
-msgstr ""
+msgstr "kein Verzeichnis 'refind' innerhalb /boot gefunden"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:46
 #, sh-format
 msgid "currently active refind theme:"
-msgstr ""
+msgstr "zz. aktives refind Theme:"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:52
 #, sh-format
 msgid "reverting to default refind theme"
-msgstr ""
+msgstr "zurücksetzen auf Standard refind Theme"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:58
 #, sh-format
 msgid "Refind protection configuration already enabled"
-msgstr ""
+msgstr "Refind Schutz-Vorkehrungen bereits aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:61
 #, sh-format
 msgid "installed /etc/apt/apt.conf.d/99-keep-refind"
-msgstr ""
+msgstr "installiere /etc/apt/apt.conf.d/99-keep-refind"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:68
 #, sh-format
 msgid "removed /etc/apt/apt.conf.d/99-keep-refind"
-msgstr ""
+msgstr "entferne /etc/apt/apt.conf.d/99-keep-refind"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:70
 #, sh-format
 msgid "Refind protection configuration not enabled"
-msgstr ""
+msgstr "Refind Schutz-Vorkehrungen nicht aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:76
 #, sh-format
 msgid "liquorix already set as prefered kernel"
-msgstr ""
+msgstr "liquorix bereits als bevorzugter Kernel gesetzt"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:78
 #, sh-format
 msgid "set latest liquorix kernel as default boot choice"
-msgstr ""
+msgstr "setzte jüngsten liquorix Kernel als bevorzugte Bootauswahl"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:86
 #, sh-format
 msgid "set latest Debian kernel as default boot choice"
-msgstr ""
+msgstr "setzte jüngsten Debian Kernel als bevorzugte Bootauswahl"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:90
 #, sh-format
 msgid "Debian already set as prefered kernel"
-msgstr ""
+msgstr "Debian bereits als bevorzugter Kernel gesetzt"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:99
 #, sh-format
 msgid "keep refind after grub update     enabled"
-msgstr ""
+msgstr "Behalte refind nach grub update     aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:101
 #, sh-format
 msgid "keep refind after grub update     disabled"
-msgstr ""
+msgstr "Behalte refind nach grub update     inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:104
 #, sh-format
 msgid "prefered linux kernel             liquorix"
-msgstr ""
+msgstr "Bevorzugter linux kernel                  liquorix"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:106
 #, sh-format
 msgid "prefered linux kernel             debian"
-msgstr ""
+msgstr "Bevorzugter linux kernel                  Debian"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:83
 #, sh-format
 msgid "could not determine package name, stop."
-msgstr ""
+msgstr "Paket-Name konnte nicht ausgelesen werden, Ende."
 
 #: /media/backup/Playground/nanolx/scripts/repokit:86
 #, sh-format
 msgid "could not determine package version, stop."
-msgstr ""
+msgstr "Paket-Version konnte nicht ausgelesen werden, Ende."
 
 #: /media/backup/Playground/nanolx/scripts/repokit:239
 #, sh-format
 msgid "certificate not trusted, aborting ftp push"
-msgstr ""
+msgstr "Zertifikat nicht vertraut, breche ftp push ab"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:293
 #, sh-format
@@ -535,13 +545,16 @@ msgid ""
 "WARNING: FTP hostname check disabled (REPOKIT_FTP_CHECK_HOSTNAME=false); "
 "relying on CA verification + pinned certificate fingerprint only"
 msgstr ""
+"WARNUNG: FTP Hostnamenprüfung deaktiviert "
+"(REPOKIT_FTP_CHECK_HOSTNAME=false); prüfe nur auf CA-Verifizierung + "
+"gespeichertem Zertifikations-Fingerprint"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:297
 #, sh-format
 msgid "set ssl:verify-certificate yes"
-msgstr ""
+msgstr "setze ssl:verify-certificate yes"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:310
 #, sh-format
 msgid "(sudo may ask for password)"
-msgstr ""
+msgstr "(sudo könnte nach Passwort fragen)"
