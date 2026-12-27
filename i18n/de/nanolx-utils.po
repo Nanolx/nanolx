@@ -61,17 +61,19 @@ msgstr "path:Datei:Pfad der Datei ausgeben"
 #: /media/backup/Playground/nanolx/utils/batchrename:27
 #, sh-printf-format
 msgid "cannot create temporary directory in \"%s\""
-msgstr ""
+msgstr "Temporäres Verzeichnis in \"%s\" konnte nicht erstellt werden"
 
 #: /media/backup/Playground/nanolx/utils/batchrename:33
 #, sh-printf-format
 msgid "\\n\\n >> renaming files using temporary directory \"%s\" \\n\\n"
 msgstr ""
+"\\n\\n >> Dateien werden mittels temporärem Verzeichnis \"%s\" umbenannt "
+"\\n\\n"
 
 #: /media/backup/Playground/nanolx/utils/batchrename:73
 #, sh-printf-format
 msgid "\\n\\n >> moving files into destination directory \"%s\" \\n\\n"
-msgstr ""
+msgstr "\\n\\n >> Dateien werden in Zielverzeichnis \"%s\" verschoben \\n\\n"
 
 #: /media/backup/Playground/nanolx/utils/batchrename:83
 msgid "batch rename files in NAME-NNN.SUFFIX scheme"
@@ -124,12 +126,12 @@ msgstr "unbekannter Sortier-Modus:"
 #: /media/backup/Playground/nanolx/utils/batchrename:133
 #, sh-printf-format
 msgid "directory \"%s\" does not exist!"
-msgstr ""
+msgstr "Verzeichnis \"%s\" existiert nicht!"
 
 #: /media/backup/Playground/nanolx/utils/batchrename:136
 #, sh-printf-format
 msgid "directory \"%s\" is not writeable!"
-msgstr ""
+msgstr "Verzeichnis \"%s\" ist nicht schreibbar!"
 
 #: /media/backup/Playground/nanolx/utils/batchrename:141
 #, sh-printf-format
@@ -161,19 +163,19 @@ msgid "-c:test_string-a b|camelcase string (TestStringAB)"
 msgstr "-c:test_text-a b|camelcase Zeichenkette (TestTextAB)"
 
 #: /media/backup/Playground/nanolx/utils/check:93
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "invalid address: %s"
-msgstr "ungültige Adresse:"
+msgstr "ungültige Adresse: %s"
 
 #: /media/backup/Playground/nanolx/utils/check:98
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "domain:%s unreachable"
-msgstr "nicht erreichbar"
+msgstr "Domain:%s nicht erreichbar"
 
 #: /media/backup/Playground/nanolx/utils/check:111
 #, sh-printf-format
 msgid "%s not found, %s will not work."
-msgstr ""
+msgstr "%s nicht gefunden, %s wird nicht funktionieren."
 
 #: /media/backup/Playground/nanolx/utils/check:138
 msgid "additional test functions"
@@ -466,7 +468,7 @@ msgstr ""
 #: /media/backup/Playground/nanolx/utils/gitkit:32
 #, sh-printf-format
 msgid "Do you want to clone using http or ssh [default]?"
-msgstr ""
+msgstr "Mittels http oder ssh klonen [Standard]?"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:110
 #: /media/backup/Playground/nanolx/utils/gitkit:118
@@ -481,7 +483,7 @@ msgstr "Aktuelles Verzeichnis ist kein Git-Repositorium Basis-Verzeichnis"
 #: /media/backup/Playground/nanolx/utils/gitkit:143
 #, sh-printf-format
 msgid "exporting to:%s"
-msgstr ""
+msgstr "exportiere nach:%s"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:179
 #, sh-printf-format
@@ -491,60 +493,60 @@ msgstr "konnte Web-URL nicht auswerten"
 #: /media/backup/Playground/nanolx/utils/gitkit:214
 #, sh-printf-format
 msgid "\\n%s[1] push to upstream\\n"
-msgstr ""
+msgstr "\\n%s[1] zu upstream pushen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:217
 #, sh-printf-format
 msgid "\\n%s[2] push tags to upstream\\n"
-msgstr ""
+msgstr "\\n%s[2] Tags zu upstream pushen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:222
 #, sh-printf-format
 msgid "\\n%s[3] push to mirror\\n"
-msgstr ""
+msgstr "\\n%s[3] zum Spiegel pushen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:224
 #, sh-printf-format
 msgid "%s * mirror: %s\\n"
-msgstr ""
+msgstr "%s * Spiegel: %s\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:235
 #: /media/backup/Playground/nanolx/utils/gitkit:271
 #, sh-printf-format
 msgid "tag %s already exists!"
-msgstr ""
+msgstr "Tag %s existiert bereits!"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:237
 #, sh-printf-format
 msgid "\\n%s[1] create local tag %s\\n"
-msgstr ""
+msgstr "\\n%s[1] lokalen Tag %s erstellen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:240
 #, sh-printf-format
 msgid "\\n%s[2] push tag to remote\\n"
-msgstr ""
+msgstr "\\n%s[2] Tag zu remote pushen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:250
 #: /media/backup/Playground/nanolx/utils/gitkit:266
 #: /media/backup/Playground/nanolx/utils/gitkit:288
 #, sh-printf-format
 msgid "tag %s does not exist!"
-msgstr ""
+msgstr "Tag %s existiert nicht!"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:252
 #, sh-printf-format
 msgid "\\n%s[1] remove local tag %s\\n"
-msgstr ""
+msgstr "\\n%s[1] lokalen Tag %s entfernen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:255
 #, sh-printf-format
 msgid "\\n%s[2] remove remote tag\\n"
-msgstr ""
+msgstr "\\n%s[2] Remote-Tag entfernen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:293
 #, sh-printf-format
 msgid "commit %s does not exist!"
-msgstr ""
+msgstr "Commit %s existiert nicht!"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:305
 msgid "various companion functions for Git"
@@ -657,27 +659,29 @@ msgstr "tagc:tag commit|Tag auf anderen Commit zeigen lassen"
 #: /media/backup/Playground/nanolx/utils/hugo-push:35
 #, sh-printf-format
 msgid "moved legacy configuration %s to %s"
-msgstr ""
+msgstr "alte Konfiguration %s nach %s verschoben"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:72
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "FTP server certificate for %s:"
-msgstr "set ssl:verify-certificate yes"
+msgstr "FTP-Server-Zertifikat für %s:"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:75
 #, sh-printf-format
 msgid ""
 "Trust this certificate for future connections (stored per-user in %s)? [y/N] "
 msgstr ""
+"Dieses Zertifikat für zukünftige Verbindungen vertrauen (pro Benutzer "
+"gespeichert in %s)? [j/N] "
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:78
 msgid "could not extract certificate fingerprint"
-msgstr ""
+msgstr "Zertifikats-Fingerprint konnte nicht extrahiert werden"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:82
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "certificate saved and trusted: %s"
-msgstr "Zertifikat nicht vertraut, breche ftp push ab"
+msgstr "Zertifikat gespeichert und vertraut: %s"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:84
 msgid "certificate not trusted, aborting ftp push"
@@ -686,32 +690,32 @@ msgstr "Zertifikat nicht vertraut, breche ftp push ab"
 #: /media/backup/Playground/nanolx/utils/hugo-push:97
 #, sh-printf-format
 msgid "could not retrieve certificate fingerprint from %s"
-msgstr ""
+msgstr "Zertifikats-Fingerprint von %s konnte nicht abgerufen werden"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:101
 #, sh-printf-format
 msgid "WARNING: certificate fingerprint for %s changed!"
-msgstr ""
+msgstr "WARNUNG: Zertifikats-Fingerprint für %s hat sich geändert!"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:102
 #, sh-printf-format
 msgid "stored:  %s"
-msgstr ""
+msgstr "gespeichert:  %s"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:103
 #, sh-printf-format
 msgid "current: %s"
-msgstr ""
+msgstr "aktuell: %s"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:115
 #, sh-printf-format
 msgid "moved legacy password file %s to %s"
-msgstr ""
+msgstr "alte Passwort-Datei %s nach %s verschoben"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:121
 #, sh-printf-format
 msgid "No GPG encrypted password file (%s) found"
-msgstr ""
+msgstr "Keine GPG-verschlüsselte Passwort-Datei (%s) gefunden"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:138
 #, sh-printf-format
@@ -730,31 +734,31 @@ msgstr "set ssl:verify-certificate yes"
 #: /media/backup/Playground/nanolx/utils/hugo-push:143
 #, sh-printf-format
 msgid "set ssl:ca-file %s"
-msgstr ""
+msgstr "set ssl:ca-file %s"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:144
 #, sh-printf-format
 msgid "set ssl:check-hostname %s"
-msgstr ""
+msgstr "set ssl:check-hostname %s"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:145
 #, sh-printf-format
 msgid "open ftp://%s:%s@%s"
-msgstr ""
+msgstr "open ftp://%s:%s@%s"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:146
 #, sh-printf-format
 msgid "mirror -R -L %s/public/ /%s"
-msgstr ""
+msgstr "mirror -R -L %s/public/ /%s"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:154
 msgid "hugo build failed"
-msgstr ""
+msgstr "hugo build fehlgeschlagen"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:157
 #, sh-printf-format
 msgid "no hugo repository at %s"
-msgstr ""
+msgstr "kein hugo Repository unter %s"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:172
 #, sh-printf-format
@@ -770,6 +774,17 @@ msgid ""
 "\n"
 "for example configuration"
 msgstr ""
+"\n"
+"baut hugo Webseite und lädt sie mittels ftp auf Webspace hoch, benötigt lftp "
+"und\n"
+"\n"
+"    %s.conf\n"
+"\n"
+"siehe\n"
+"\n"
+"    /usr/share/nanolx/%s.conf\n"
+"\n"
+"als Beispiel-Konfiguration"
 
 #: /media/backup/Playground/nanolx/utils/list:35
 msgid "various ls variants"
@@ -855,7 +870,7 @@ msgstr "user:|(optional) zu überprüfender Benutzer (nur für root)"
 #: /media/backup/Playground/nanolx/utils/ngroups:25
 #, sh-printf-format
 msgid "user %s is not part of the following groups:\\n"
-msgstr ""
+msgstr "Benutzer %s ist nicht Teil der folgenden Gruppen:\\n"
 
 #: /media/backup/Playground/nanolx/utils/nseq:18
 msgid "print a sequence of numbers from X to Y of same width"
@@ -1063,12 +1078,12 @@ msgstr "files:Dateien|Dateien deren Suffix korrigiert werden soll"
 #: /media/backup/Playground/nanolx/utils/sufffix:61
 #, sh-printf-format
 msgid "target file \"%s\" already exists, skipping \"%s\""
-msgstr ""
+msgstr "Zieldatei \"%s\" existiert bereits, überspringe \"%s\""
 
 #: /media/backup/Playground/nanolx/utils/sufffix:66
 #, sh-printf-format
 msgid "failed to rename \"%s\""
-msgstr ""
+msgstr "Umbenennen von \"%s\" fehlgeschlagen"
 
 #: /media/backup/Playground/nanolx/utils/systemkit:136
 msgid "device-node"
@@ -1294,7 +1309,7 @@ msgstr "file:|Zu lesende XML-Datei"
 #: /media/backup/Playground/nanolx/utils/xmlpager:57
 #, sh-printf-format
 msgid "file: %s does not exist"
-msgstr ""
+msgstr "Datei: %s existiert nicht"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:93
 #, python-format
@@ -1378,7 +1393,7 @@ msgstr "OK: '%(target)s' bereits sauber"
 #: /media/backup/Playground/nanolx/utils/nvlist:107
 #, python-format
 msgid "timer %(unit)s enabled and started (config: %(config)s)"
-msgstr ""
+msgstr "Timer %(unit)s aktiviert und gestartet (Konfiguration: %(config)s)"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:109
 #, python-format
@@ -1386,48 +1401,51 @@ msgid ""
 "timer %(unit)s: unit files written to %(dir)s, but 'systemctl --user enable "
 "--now' failed: %(err)s"
 msgstr ""
+"Timer %(unit)s: Unit-Dateien nach %(dir)s geschrieben, aber 'systemctl --"
+"user enable --now' fehlgeschlagen: %(err)s"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:117
 #, python-format
 msgid "timer %(unit)s disabled and stopped"
-msgstr ""
+msgstr "Timer %(unit)s deaktiviert und gestoppt"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:119
 #, python-format
 msgid "timer %(unit)s: 'systemctl --user disable --now' failed: %(err)s"
 msgstr ""
+"Timer %(unit)s: 'systemctl --user disable --now' fehlgeschlagen: %(err)s"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:134
 #, python-format
 msgid "timer removed (deleted: %(units)s)"
-msgstr ""
+msgstr "Timer entfernt (gelöscht: %(units)s)"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:136
 #, python-format
 msgid "timer not installed (no unit files found in %(dir)s)"
-msgstr ""
+msgstr "Timer nicht installiert (keine Unit-Dateien in %(dir)s gefunden)"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:143
 #, python-format
 msgid "unit files in %(dir)s: %(state)s"
-msgstr ""
+msgstr "Unit-Dateien in %(dir)s: %(state)s"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:145
 msgid "present"
-msgstr ""
+msgstr "vorhanden"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:145
 msgid "missing"
-msgstr ""
+msgstr "fehlend"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:148
 #, python-format
 msgid "systemd --user is-enabled %(unit)s: %(state)s"
-msgstr ""
+msgstr "systemd --user is-enabled %(unit)s: %(state)s"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:150
 msgid "unknown"
-msgstr ""
+msgstr "unbekannt"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:186
 #, python-format
@@ -1468,11 +1486,13 @@ msgid ""
 "manage the systemd user timer for nvchecker: enable-timer (create+start), "
 "disable-timer, remove-timer, timer-status"
 msgstr ""
+"systemd User-Timer für nvchecker verwalten: enable-timer "
+"(erstellen+starten), disable-timer, remove-timer, timer-status"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:316
 #, python-format
 msgid "systemd is not available on this system, ignoring '%(cmd)s'"
-msgstr ""
+msgstr "systemd ist auf diesem System nicht verfügbar, ignoriere '%(cmd)s'"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:348
 #, python-format

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Nanolx nanolx-scripts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 19:30+0100\n"
-"PO-Revision-Date: 2026-12-27 12:59+0100\n"
+"PO-Revision-Date: 2026-12-27 23:07+0100\n"
 "Last-Translator: Christopher Roy Bratušek <nano@jpberlin.de>\n"
 "Language-Team: de <de@li.org>\n"
 "Language: de\n"
@@ -26,50 +26,50 @@ msgstr ""
 #: /media/backup/Playground/nanolx/scripts/nanolx-skel:11
 #, sh-printf-format
 msgid "%s must be run as root"
-msgstr ""
+msgstr "%s muss als root ausgeführt werden"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:30
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:40
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:29
 #, sh-printf-format
 msgid "SHA256 checksum for %s is wrong"
-msgstr ""
+msgstr "SHA256-Prüfsumme für %s ist falsch"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:33
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:44
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:52
 #, sh-printf-format
 msgid "enabling repo: %s"
-msgstr ""
+msgstr "aktiviere Repo: %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:55
 #, sh-printf-format
 msgid "failed to grab key %s from %s"
-msgstr ""
+msgstr "Schlüssel %s von %s konnte nicht abgerufen werden"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:63
 #, sh-printf-format
 msgid "disabling repo: %s"
-msgstr ""
+msgstr "deaktiviere Repo: %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:92
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:95
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:98
 #, sh-printf-format
 msgid "enabled"
-msgstr ""
+msgstr "aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:92
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:95
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:98
 #, sh-printf-format
 msgid "disabled"
-msgstr ""
+msgstr "inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:108
 #, sh-printf-format
 msgid "%s supports the following repos:"
-msgstr ""
+msgstr "%s unterstützt die folgenden Repos:"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:109
 #, sh-printf-format
@@ -86,6 +86,17 @@ msgid ""
 "mozilla:        + [%s]  + https://support.mozilla.org/en-US/kb/how-install-"
 "mozilla-vpn-linux-computer"
 msgstr ""
+"\n"
+"Debian:         + [%s]  + https://debian.org (volle Suite: stable-"
+">experimental)\n"
+"nanolx:         + [%s]  + https://nanolx.org/photonic/\n"
+"liquorix:       + [%s]  + https://liquorix.net/\n"
+"i2p:            + [%s]  + https://deb.i2p.net/\n"
+"winehq:         + [%s]  + https://gitlab.winehq.org/wine/wine/-/wikis/Debian-"
+"Ubuntu\n"
+"debmultimedia:  + [%s]  + https://deb-multimedia.org/\n"
+"mozilla:        + [%s]  + https://support.mozilla.org/en-US/kb/how-install-"
+"mozilla-vpn-linux-computer"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:125
 #, sh-printf-format
@@ -106,6 +117,13 @@ msgid ""
 "99-list-new    + [%s]   + List newly added packages after 'apt update'\n"
 "pinning        + [%s]   + Nanolx apt pinning configuration"
 msgstr ""
+"\n"
+"99-nanolx      + [%s]   + Nanolx apt Konfiguration\n"
+"99-keep-refind + [%s]   + Behalte refind als Standard-Bootmanager wenn grub/"
+"shim aktualisiert werden\n"
+"99-list-new    + [%s]   + Neu hinzugefügte Pakete nach 'apt update' "
+"auflisten\n"
+"pinning        + [%s]   + Nanolx apt pinning Konfiguration"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:146
 #, sh-printf-format
@@ -130,7 +148,7 @@ msgstr "nanolx apt Konfiguration nicht aktiviert"
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:167
 #, sh-printf-format
 msgid "backing up previous apt pinning to %spinning.nanolx_old"
-msgstr ""
+msgstr "sichere bisheriges apt pinning nach %spinning.nanolx_old"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:170
 #, sh-printf-format
@@ -150,7 +168,7 @@ msgstr "nanolx apt pinning nicht aktiv"
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:181
 #, sh-printf-format
 msgid "restoring previous apt pinning from %spinning.nanolx_old"
-msgstr ""
+msgstr "stelle bisheriges apt pinning aus %spinning.nanolx_old wieder her"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:187
 #, sh-printf-format
@@ -225,11 +243,56 @@ msgid ""
 "enable-pinning   enable nanolx apt pinning\n"
 "disable-pinning  disable nanolx apt pinning\n"
 msgstr ""
+"\n"
+"Hilfsskript für apt-bezogene Aufgaben\n"
+"\n"
+"Aufruf: %s <flag>\n"
+"\n"
+"version          Version ausgeben\n"
+"\n"
+"** Repository-Verwaltung\n"
+"list             verfügbare Repositories und Status auflisten\n"
+"add              [repo1...repo2]\n"
+"remove           [repo1...repo2]\n"
+"\n"
+"** Apt-Konfiguration\n"
+"\n"
+"Nanolx bietet eine optionale, eigene apt-Konfiguration, siehe\n"
+"\n"
+"    %sapt.d/99-nanolx\n"
+"\n"
+"für Details.\n"
+"\n"
+"enable-config    99-nanolx apt Konfiguration aktivieren\n"
+"disable-config   99-nanolx apt Konfiguration deaktivieren\n"
+"\n"
+"** Apt-Hook\n"
+"\n"
+"Nanolx erlaubt einen apt-Hook der neue Pakete nach 'apt update' auflistet\n"
+"\n"
+"enable-listnew   Auflisten neuer Pakete nach 'apt update' aktivieren\n"
+"disable-listnew  Auflisten neuer Pakete nach 'apt update' deaktivieren\n"
+"show-new         neu hinzugefügte Pakete aus 'apt update' auflisten\n"
+"clear-new        Historie neu hinzugefügter Pakete aus 'apt update' löschen\n"
+"\n"
+"** Apt-Pinning\n"
+"\n"
+"Nanolx bietet eine optionale eigene apt pinning Datei, siehe\n"
+"\n"
+"    %sapt.d/pinning\n"
+"\n"
+"für Details, sie stellt grundsätzlich sicher, dass externe Repositories "
+"gegenüber\n"
+"Debian-Repos bevorzugt werden, für Debian unstable > testing > stable > "
+"experimental.\n"
+"\n"
+"enable-pinning   nanolx apt pinning aktivieren\n"
+"disable-pinning  nanolx apt pinning deaktivieren\n"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:57
 #, sh-printf-format
 msgid "  • %s%s%s (%s%s%s)"
-msgstr ""
+msgstr "  • %s%s%s (%s%s%s)"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:79
 #, sh-printf-format
@@ -244,7 +307,7 @@ msgstr "keine Historie kürzlich hinzugefügter Pakete vorhanden"
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:93
 #, sh-printf-format
 msgid "no new packages recorded by nanolx-apt-hook"
-msgstr ""
+msgstr "keine neuen Pakete von nanolx-apt-hook erfasst"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-backup:67
 #, sh-printf-format
@@ -255,28 +318,30 @@ msgstr "Ungültige Auswahl"
 #: /media/backup/Playground/nanolx/scripts/nanolx-backup:202
 #, sh-printf-format
 msgid "No timers created by %s"
-msgstr ""
+msgstr "Keine Timer von %s erstellt"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-backup:82
 #: /media/backup/Playground/nanolx/scripts/nanolx-backup:121
 #, sh-printf-format
 msgid "Source directory: %s does not exist!"
-msgstr ""
+msgstr "Quellverzeichnis: %s existiert nicht!"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-backup:88
 #, sh-printf-format
 msgid "period \"%s\" not supported by systemd, falling back to \"daily\"."
 msgstr ""
+"Periode \"%s\" wird von systemd nicht unterstützt, falle zurück auf "
+"\"daily\"."
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-backup:101
 #, sh-printf-format
 msgid "Toplevel directory: %s for backup does not exist!"
-msgstr ""
+msgstr "Übergeordnetes Verzeichnis: %s für Backup existiert nicht!"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-backup:128
 #, sh-printf-format
 msgid "The UUID %s is incorrect!"
-msgstr ""
+msgstr "Die UUID %s ist fehlerhaft!"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-backup:228
 #, sh-printf-format
@@ -328,6 +393,53 @@ msgid ""
 "    version\n"
 "        print version\n"
 msgstr ""
+"\n"
+"Aufruf   %s [option], wobei [option] eines der folgenden ist:\n"
+"\n"
+"    timed quelle ziel periode\n"
+"        periode ist optional, jeder systemd bekannte Wert (Fallback ist "
+"'daily')\n"
+"\n"
+"        üblicherweise: hourly, daily, weekly, monthly, quarterly oder "
+"yearly\n"
+"\n"
+"        andere: Mon,Wed,Fri       (Backup an diesen Tagen)\n"
+"                \"Mon..Fri 22:00\"  (Backup montags bis freitags um 22:00 "
+"(10:00 PM))\n"
+"                    da diese Periode ein Leerzeichen enthält, quoten\n"
+"                nutze 'systemd-analyze calendar [periode]' zur Validierung\n"
+"\n"
+"    usb quelle uuid\n"
+"        Erstelle eine udev-Regel und einen systemd-Service, der ein rsync "
+"Backup\n"
+"        auslöst sobald das festgelegte Gerät/die Partition verfügbar wird.\n"
+"\n"
+"        Nur die Quelle muss existieren, die UUID wird auf technische "
+"Gültigkeit\n"
+"        geprüft, nicht auf tatsächliche Korrektheit, das Gerät muss zum "
+"Erstellen\n"
+"        der nötigen Trigger also nicht angeschlossen sein.\n"
+"\n"
+"    list\n"
+"        von %s erstellte Timer/USB-Backups auflisten\n"
+"\n"
+"    list-short\n"
+"        von %s erstellte Timer/USB-Backups auflisten (nur Namen)\n"
+"\n"
+"    status\n"
+"        Status der von %s erstellten Timer/USB-Backups anzeigen\n"
+"\n"
+"    enable\n"
+"        Timer auswählen und aktivieren\n"
+"\n"
+"    disable\n"
+"        Timer auswählen und deaktivieren\n"
+"\n"
+"    delete\n"
+"        Timer auswählen, deaktivieren und löschen\n"
+"\n"
+"    version\n"
+"        Version ausgeben\n"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:69
 #, sh-printf-format
@@ -446,6 +558,9 @@ msgid ""
 "Note: you may want to copy %s/config/wfclient.template to\n"
 "existing user's HOME/.ICAClient/wfclient.ini to force apply changes"
 msgstr ""
+"Hinweis: möglicherweise möchten Sie %s/config/wfclient.template in das\n"
+"Verzeichnis HOME/.ICAClient/wfclient.ini bestehender Benutzer kopieren um "
+"Änderungen zu erzwingen"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:192
 #, sh-printf-format
@@ -460,12 +575,12 @@ msgstr "Zoom smart virtual backgrounds nicht aktiviert"
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:223
 #, sh-printf-format
 msgid "Enabling CefGpu in %s"
-msgstr ""
+msgstr "Aktiviere CefGpu in %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:230
 #, sh-printf-format
 msgid "Disableing CefGpu in %s"
-msgstr ""
+msgstr "Deaktiviere CefGpu in %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:238
 #, sh-printf-format
@@ -498,9 +613,9 @@ msgid "CiscoTeamsVirtualChannel Plugin active, doing nothing"
 msgstr "CiscoTeamsVirtualChannel Plugin aktiv, keine Änderung"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:263
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "citrix version:                   %s"
-msgstr "citrix Telemetrie:                inaktiv"
+msgstr "citrix Version:                  %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:266
 #, sh-printf-format
@@ -614,14 +729,14 @@ msgid "zoom hardware acceleration (experimental, per user):"
 msgstr "zoom Hardware-Beschleunigung (experimentell, je Benutzer):"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:331
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "  for user %s:                 enabled"
-msgstr "citrix Telemetrie:                aktiv"
+msgstr "  für Benutzer %s:              aktiviert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:333
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "  for user %s:                 disabled"
-msgstr "citrix Telemetrie:                inaktiv"
+msgstr "  für Benutzer %s:              inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-ctx:339
 #, sh-printf-format
@@ -694,11 +809,61 @@ msgid ""
 "    status              show installation status of citrix, zoom,\n"
 "                        zoom vdi, webex vdi and options nanolx-ctx provides\n"
 msgstr ""
+"\n"
+"Aufruf   %s [option], wobei [option] eines der folgenden ist:\n"
+"\n"
+"    version          Version ausgeben\n"
+"\n"
+"    ** Citrix Optionen\n"
+"    enable-telemetry    (warum?)\n"
+"    disable-telemetry\n"
+"    check               Systemkompatibilität/fehlende Software prüfen\n"
+"    system-certs        SSL-Zertifikate des Systems statt citrix' eigenen "
+"nutzen\n"
+"    citrix-certs        citrix' eigene SSL-Zertifikate statt der System-"
+"Zertifikate nutzen\n"
+"    disable-scdlog      Logging von Smartcard-Nachrichten durch citrix "
+"deaktivieren\n"
+"                        verhindert dass riesige Logdateien erstellt werden\n"
+"    enable-scdlog       Logging von Smartcard-Nachrichten durch citrix "
+"aktivieren\n"
+"    enable-teams        Optimierungen für Microsoft Teams aktivieren\n"
+"    disable-teams       Optimierungen für Microsoft Teams deaktivieren\n"
+"    restrict-local      citrix Remote-Zugriff auf lokales System "
+"beschränken\n"
+"    allow-local         citrix Remote-Zugriff auf lokales System erlauben\n"
+"\n"
+"    ** Für Citrix stable Version die noch mit GCC 8 kompiliert wurde:\n"
+"    load-webkit         citrix' geliefertes webkit nach / installieren\n"
+"    unload-webkit       citrix' geliefertes webkit von / deinstallieren\n"
+"    enable-padummy      Dummy-'pulseaudio'-Skript installieren, damit wir\n"
+"                        citrix zwingen können 'pipewire' statt pulseaudio zu "
+"nutzen\n"
+"    disable-padummy     Dummy-'pulseaudio'-Skript deinstallieren\n"
+"\n"
+"    ** Zoom Optionen\n"
+"    register-zoom       wenn icaclient deinstalliert und neu installiert "
+"wird,\n"
+"                        aber nicht zoom-vdi-plugin, ist es nicht aktiv\n"
+"    zoom-smartvb-on     Zoom smart virtual backgrounds aktivieren\n"
+"    zoom-smartvb-off    Zoom smart virtual backgrounds deaktivieren\n"
+"    zoom-hwaccel-on     Zoom Grafik-/Hardware-Beschleunigung aktivieren\n"
+"    zoom-hwaccel-off    Zoom Grafik-/Hardware-Beschleunigung deaktivieren\n"
+"\n"
+"    ** Webex Optionen\n"
+"    register-webex      wenn icaclient deinstalliert und neu installiert "
+"wird,\n"
+"                        aber nicht cisco-webex-vdi, ist es nicht aktiv\n"
+"\n"
+"    ** Allgemein\n"
+"    status              Installationsstatus von citrix, zoom,\n"
+"                        zoom vdi, webex vdi und den Optionen anzeigen die "
+"nanolx-ctx bietet\n"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-gtksettings-kde:11
 #, sh-printf-format
 msgid "%s must not be run as root"
-msgstr ""
+msgstr "%s darf nicht als root ausgeführt werden"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-gtksettings-kde:22
 #, sh-printf-format
@@ -712,6 +877,14 @@ msgid ""
 "cursor style:       %s\n"
 "cursor size:        %s"
 msgstr ""
+"Farbschema:         %s\n"
+"Gtk-Theme:          %s\n"
+"Icon-Theme:         %s\n"
+"Schriftart:         %s\n"
+"Feste Schriftart:   %s\n"
+"Werkzeugleistenstil: %s\n"
+"Zeigerstil:         %s\n"
+"Zeigergröße:        %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-gtksettings-kde:211
 #, sh-printf-format
@@ -739,17 +912,32 @@ msgid ""
 "    root         apply current user's settings to root\n"
 "    version      print version"
 msgstr ""
+"\n"
+"Dieses Skript liest KDEs Theme-, Icon-, Schrift- und Werkzeugleisten-"
+"Einstellungen\n"
+"aus und erstellt Gtk3 (mittels ini-Datei) und Gtk4 (mittels gsettings) "
+"Konfiguration,\n"
+"so genau wie möglich. Beachte dass Adwaita-Apps einige Einstellungen "
+"ignorieren können.\n"
+"\n"
+"Zusätzlich können diese Einstellungen auch auf root angewendet werden.\n"
+"\n"
+"Aufruf:\n"
+"    <leer>       Werte von KDE auf Gtk3/Gtk4 anwenden\n"
+"    test         nur sehen was passieren würde; dry-run\n"
+"    root         Einstellungen des aktuellen Benutzers auf root anwenden\n"
+"    version      Version ausgeben"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:33
 #, sh-printf-format
 msgid "SHA256 checksum for %s is correct"
-msgstr ""
+msgstr "SHA256-Prüfsumme für %s ist korrekt"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:51
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:61
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "installed"
-msgstr "nicht installiert"
+msgstr "installiert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:54
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:64
@@ -760,17 +948,17 @@ msgstr "nicht installiert"
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:87
 #, sh-printf-format
 msgid "\\nPackage %s (%s) already downloaded, verifying"
-msgstr ""
+msgstr "\\nPaket %s (%s) bereits heruntergeladen, verifiziere"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:89
 #, sh-printf-format
 msgid "\\nDownloading %s: (%s)"
-msgstr ""
+msgstr "\\nLade %s herunter: (%s)"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:110
 #, sh-printf-format
 msgid "not installing %s due to wrong SHA256 checksum"
-msgstr ""
+msgstr "installiere %s aufgrund falscher SHA256-Prüfsumme nicht"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:147
 #, sh-printf-format
@@ -785,7 +973,7 @@ msgstr "aktualisiere Font-Cache"
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:179
 #, sh-printf-format
 msgid "package %s unknown"
-msgstr ""
+msgstr "Paket %s unbekannt"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:191
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:200
@@ -796,12 +984,12 @@ msgstr "keine Pakete angegeben, Ende."
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:237
 #, sh-printf-format
 msgid "%s supports the following packages (local version/latest version)"
-msgstr ""
+msgstr "%s unterstützt die folgenden Pakete (lokale Version/neueste Version)"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:252
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "removing downloaded packages from %s"
-msgstr "lösche Historie der kürzlich hinzugefügten Pakete"
+msgstr "entferne heruntergeladene Pakete aus %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:266
 #, sh-printf-format
@@ -814,6 +1002,13 @@ msgid ""
 "    clear          clear temporary download directory\n"
 "    version        print version"
 msgstr ""
+"\n"
+"Aufruf:\n"
+"    list           verfügbare Pakete und deren Status auflisten\n"
+"    download       gewünschtes Paket nur herunterladen\n"
+"    install        gewünschtes Paket herunterladen und installieren\n"
+"    clear          temporäres Download-Verzeichnis leeren\n"
+"    version        Version ausgeben"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:24
 #, sh-printf-format
@@ -828,32 +1023,32 @@ msgstr "nutze pamu2fcfg um die Kofiguration in /etc/u2fkeys zu erstellen"
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:35
 #, sh-printf-format
 msgid "skip: Yubikey already enabled in: /etc/pam.d/%s"
-msgstr ""
+msgstr "überspringe: Yubikey in /etc/pam.d/%s bereits aktiviert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:44
 #, sh-printf-format
 msgid "Enabling Yubikey in: /etc/pam.d/%s"
-msgstr ""
+msgstr "Aktiviere Yubikey in: /etc/pam.d/%s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:64
 #, sh-printf-format
 msgid "skip: Yubikey not enabled in: /etc/pam.d/%s"
-msgstr ""
+msgstr "überspringe: Yubikey in /etc/pam.d/%s nicht aktiviert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:68
 #, sh-printf-format
 msgid "Disabling Yubikey in: /etc/pam.d/%s"
-msgstr ""
+msgstr "Deaktiviere Yubikey in: /etc/pam.d/%s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:76
 #, sh-printf-format
 msgid "Yubikey in /etc/pam.d/%s:\\t enabled"
-msgstr ""
+msgstr "Yubikey in /etc/pam.d/%s:\\t aktiviert"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:78
 #, sh-printf-format
 msgid "Yubikey in /etc/pam.d/%s:\\t disabled"
-msgstr ""
+msgstr "Yubikey in /etc/pam.d/%s:\\t inaktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-pam-yubikey:82
 #, sh-printf-format
@@ -895,6 +1090,23 @@ msgid ""
 "    disable-lock-on-remove  don't lock screen when removing Yubikey\n"
 "    version                 print version"
 msgstr ""
+"\n"
+"Dieses Skript aktiviert passwortloses Anmelden, sudo und Bildschirmsperre "
+"für die\n"
+"folgenden PAM-Module:\n"
+"\n"
+"    %s\n"
+"\n"
+"solange ein dem System bekannter Yubikey eingesteckt ist.\n"
+"\n"
+"Optionen:\n"
+"    enable                  passwortloses Anmelden aktivieren\n"
+"    disable                 passwortloses Anmelden deaktivieren\n"
+"    check                   Status des passwortlosen Anmeldens prüfen\n"
+"    enable-lock-on-remove   Bildschirm sperren beim Entfernen des Yubikeys\n"
+"    disable-lock-on-remove  Bildschirm nicht sperren beim Entfernen des "
+"Yubikeys\n"
+"    version                 Version ausgeben"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:18
 #, sh-printf-format
@@ -902,14 +1114,14 @@ msgid "no folder 'refind' with refind.conf found under /boot or /efi"
 msgstr "kein Verzeichnis 'refind' innerhalb /boot oder /efi gefunden"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:36
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "setting default refind theme: %s"
-msgstr "zurücksetzen auf Standard refind Theme"
+msgstr "setze Standard refind Theme: %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:40
 #, sh-printf-format
 msgid "skip: theme not found: %s"
-msgstr ""
+msgstr "überspringe: Theme nicht gefunden: %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:46
 #, sh-printf-format
@@ -964,7 +1176,7 @@ msgstr "Debian bereits als bevorzugter Kernel gesetzt"
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:96
 #, sh-printf-format
 msgid "default bootmanager               %s"
-msgstr ""
+msgstr "Standard-Bootmanager             %s"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:99
 #, sh-printf-format
@@ -1006,17 +1218,33 @@ msgid ""
 "    status                          print some information\n"
 "    version                         print version"
 msgstr ""
+"\n"
+"Aufruf:\n"
+"    list-themes                     installierte Themes auflisten\n"
+"    set-theme           [theme]     Theme festlegen\n"
+"    get-theme                       aktives Theme ausgeben\n"
+"    default-theme                   auf Standard-Theme zurücksetzen\n"
+"    enable-keep-refind              refind behalten wenn grub/refind/shim "
+"aktualisiert werden\n"
+"    disable-keep-refind             refind nicht als Standard-Bootloader "
+"behalten\n"
+"    liquorix-default                neuesten liquorix Kernel als bevorzugte "
+"Bootwahl setzen\n"
+"    debian-default                  neuesten upstream Kernel als bevorzugte "
+"Bootwahl setzen\n"
+"    status                          einige Informationen ausgeben\n"
+"    version                         Version ausgeben"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-skel:30
 #: /media/backup/Playground/nanolx/scripts/nanolx-skel:32
 #, sh-printf-format
 msgid "%s:  enabled"
-msgstr ""
+msgstr "%s:  aktiv"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-skel:43
 #, sh-printf-format
 msgid "Updating %s (%s)"
-msgstr ""
+msgstr "Aktualisiere %s (%s)"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-skel:71
 #, sh-printf-format
@@ -1029,16 +1257,24 @@ msgid ""
 "    force-update    force update skel files for existing users\n"
 "    version         show version"
 msgstr ""
+"\n"
+"Aufruf:\n"
+"    enable          '/usr/share/nanolx/skel' statt '/etc/skel' nutzen\n"
+"    disable         originales '/etc/skel' nutzen\n"
+"    check           prüfen ob %s aktiv ist\n"
+"    force-update    skel-Dateien für bestehende Benutzer zwangsweise "
+"aktualisieren\n"
+"    version         Version ausgeben"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:40
 #, sh-printf-format
 msgid "moved legacy configuration %s to %s"
-msgstr ""
+msgstr "alte Konfiguration %s nach %s verschoben"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:42
 #, sh-printf-format
 msgid "no %s exists (see /usr/share/nanolx/%s.conf for example)"
-msgstr ""
+msgstr "kein %s vorhanden (siehe /usr/share/nanolx/%s.conf als Beispiel)"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:47
 #, sh-printf-format
@@ -1046,6 +1282,8 @@ msgid ""
 "debian packaging scripts already exist in %s\\nyou may want to use %s "
 "release instead."
 msgstr ""
+"Debian-Paketierungs-Skripte existieren bereits in %s\\nmöglicherweise "
+"möchten Sie stattdessen %s release verwenden."
 
 #: /media/backup/Playground/nanolx/scripts/repokit:82
 msgid "could not determine package name, stop."
@@ -1058,43 +1296,45 @@ msgstr "Paket-Version konnte nicht ausgelesen werden, Ende."
 #: /media/backup/Playground/nanolx/scripts/repokit:93
 #, sh-printf-format
 msgid "no packaging scripts for %s found"
-msgstr ""
+msgstr "keine Paketierungs-Skripte für %s gefunden"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:106
 #: /media/backup/Playground/nanolx/scripts/repokit:143
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "No debian packagings scripts in %s, stop."
-msgstr "Paket-Version konnte nicht ausgelesen werden, Ende."
+msgstr "Keine debian packaging Skripte in %s, Ende."
 
 #: /media/backup/Playground/nanolx/scripts/repokit:223
 #, sh-printf-format
 msgid "not retrieve certificate from %s"
-msgstr ""
+msgstr "Zertifikat von %s konnte nicht abgerufen werden"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:224
 #, sh-printf-format
 msgid "could not retrieve certificate info from %s"
-msgstr ""
+msgstr "Zertifikats-Informationen von %s konnten nicht abgerufen werden"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:226
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "FTP server certificate for %s:"
-msgstr "setze ssl:verify-certificate yes"
+msgstr "FTP-Server-Zertifikat für %s:"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:229
 #, sh-printf-format
 msgid ""
 "Trust this certificate for future connections (stored per-user in %s)? [y/N] "
 msgstr ""
+"Dieses Zertifikat für zukünftige Verbindungen vertrauen (pro Benutzer "
+"gespeichert in %s)? [j/N] "
 
 #: /media/backup/Playground/nanolx/scripts/repokit:232
 msgid "could not extract certificate fingerprint"
-msgstr ""
+msgstr "Zertifikats-Fingerprint konnte nicht extrahiert werden"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:236
-#, fuzzy, sh-printf-format
+#, sh-printf-format
 msgid "certificate saved and trusted: %s"
-msgstr "Zertifikat nicht vertraut, breche ftp push ab"
+msgstr "Zertifikat gespeichert und vertraut: %s"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:238
 msgid "certificate not trusted, aborting ftp push"
@@ -1103,32 +1343,32 @@ msgstr "Zertifikat nicht vertraut, breche ftp push ab"
 #: /media/backup/Playground/nanolx/scripts/repokit:251
 #, sh-printf-format
 msgid "could not retrieve certificate fingerprint from %s"
-msgstr ""
+msgstr "Zertifikats-Fingerprint von %s konnte nicht abgerufen werden"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:255
 #, sh-printf-format
 msgid "WARNING: certificate fingerprint for %s changed!"
-msgstr ""
+msgstr "WARNUNG: Zertifikats-Fingerprint für %s hat sich geändert!"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:256
 #, sh-printf-format
 msgid "stored:  %s"
-msgstr ""
+msgstr "gespeichert:  %s"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:257
 #, sh-printf-format
 msgid "current: %s"
-msgstr ""
+msgstr "aktuell: %s"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:269
 #, sh-printf-format
 msgid "moved legacy password file %s to %s"
-msgstr ""
+msgstr "alte Passwort-Datei %s nach %s verschoben"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:275
 #, sh-printf-format
 msgid "No GPG encrypted password file (%s) found"
-msgstr ""
+msgstr "Keine GPG-verschlüsselte Passwort-Datei (%s) gefunden"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:292
 #, sh-printf-format
@@ -1138,7 +1378,7 @@ msgid ""
 msgstr ""
 "WARNUNG: FTP Hostnamenprüfung deaktiviert "
 "(REPOKIT_FTP_CHECK_HOSTNAME=false); prüfe nur auf CA-Verifizierung + "
-"gespeichertem Zertifikations-Fingerprint"
+"gespeichertem Zertifikats-Fingerprint"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:296
 #, sh-printf-format
@@ -1148,27 +1388,27 @@ msgstr "setze ssl:verify-certificate yes"
 #: /media/backup/Playground/nanolx/scripts/repokit:297
 #, sh-printf-format
 msgid "set ssl:ca-file %s"
-msgstr ""
+msgstr "set ssl:ca-file %s"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:298
 #, sh-printf-format
 msgid "set ssl:check-hostname %s"
-msgstr ""
+msgstr "set ssl:check-hostname %s"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:299
 #, sh-printf-format
 msgid "open ftp://%s:%s@%s"
-msgstr ""
+msgstr "open ftp://%s:%s@%s"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:301
 #, sh-printf-format
 msgid "mirror -R -L --delete %s/%s/ /%s/%s/"
-msgstr ""
+msgstr "mirror -R -L --delete %s/%s/ /%s/%s/"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:308
 #, sh-printf-format
 msgid "user %s doesn't have sub UIDs/sub GIDs, adding"
-msgstr ""
+msgstr "Benutzer %s hat keine sub UIDs/sub GIDs, füge hinzu"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:309
 #, sh-printf-format
@@ -1182,6 +1422,9 @@ msgid ""
 "see /usr/share/nanolx/config.pl for example file and\n"
 "https://wiki.debian.org/sbuild#Setup for more information"
 msgstr ""
+"keine sbuild Konfigurationsdatei unter %s/.config/sbuild/config.pl gefunden\n"
+"siehe /usr/share/nanolx/config.pl als Beispieldatei und\n"
+"https://wiki.debian.org/sbuild#Setup für weitere Informationen"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:344
 #, sh-printf-format
@@ -1201,7 +1444,7 @@ msgstr "   -> Suite: "
 #: /media/backup/Playground/nanolx/scripts/repokit:402
 #, sh-printf-format
 msgid "%s is not a .dsc file"
-msgstr ""
+msgstr "%s ist keine .dsc-Datei"
 
 #: /media/backup/Playground/nanolx/scripts/repokit:494
 #, sh-format, sh-printf-format
@@ -1248,3 +1491,46 @@ msgid ""
 "dist        directory   generate tarballs, checksums and signatures for "
 "release distribution\n"
 msgstr ""
+"\n"
+"%s ist mein persönliches Wrapper-Skript für reprepro mit "
+"Konfigurationsdatei\n"
+"und vielen Features. %s erwartet eine Konfigurationsdatei ${HOME}/.config/"
+"repokit/%s.conf -\n"
+"siehe /usr/share/nanolx/%s.conf als Beispiel-Konfiguration.\n"
+"\n"
+"Optionen\n"
+"Option      Parameter   Beschreibung\n"
+"\n"
+"version     ---         Version ausgeben\n"
+"\n"
+"** Paketierungs-Skripte **\n"
+"prepare     license     Paketierungs-Skripte für neues Paket vorbereiten\n"
+"get         ---         Paketierungs-Skripte für aktuelles Paket holen "
+"(falls vorhanden)\n"
+"release     ---         neuen Release zu debian/changelog hinzufügen\n"
+"put         ---         Paketierungs-Skripte des aktuellen Pakets ins git "
+"Repo pushen\n"
+"\n"
+"** Paket-Bau **\n"
+"build       ---         Paket mittels dpkg-buildpackage bauen\n"
+"clean       ---         Paket-Bauverzeichnis aufräumen\n"
+"\n"
+"** Paket-Verwaltung **\n"
+"add         .changes    Paket zum Repository hinzufügen\n"
+"remove      package     Paket aus Repository entfernen\n"
+"ftp         ---         lokales apt Repo mittels lftp auf remote pushen\n"
+"                        (Server-Zertifikat wird pro Benutzer verifiziert; "
+"bei erster Nutzung\n"
+"                         wird um Vertrauen gebeten, gespeichert in\n"
+"                         ${HOME}/.config/repokit/ftp-certs/)\n"
+"\n"
+"** Cross-Building **\n"
+"screate     ---         Tarball für sbuild erstellen\n"
+"supdate     ---         Tarball für sbuild aktualisieren\n"
+"slist       ---         verfügbare unshare chroots auflisten\n"
+"scross     .dsc        Paket mittels sbuild cross bauen\n"
+"\n"
+"** Quellcode-Verwaltung **\n"
+"orig        directory   orig-Tarball aus Quellbaum erstellen\n"
+"dist        directory   Tarballs, Prüfsummen und Signaturen für Release-"
+"Distribution erzeugen\n"
