@@ -15,6 +15,7 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
         - imported from BashStyle-NG:
           - infrastructure for handling translations for scripts and utils
       - made all scripts not imported from BashStyle-NG translatable, aswell
+      - added german translation to all scripts and utilities
 
     [nanolx-base]
       - bundle the correct bashstyle-ng_vendor.ini configuration
