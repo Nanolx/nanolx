@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Nanolx nanolx-scripts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 19:30+0100\n"
-"PO-Revision-Date: 2026-12-27 12:00+0100\n"
+"PO-Revision-Date: 2026-12-27 12:59+0100\n"
 "Last-Translator: Christopher Roy Bratušek <nano@jpberlin.de>\n"
 "Language-Team: de <de@li.org>\n"
 "Language: de\n"
@@ -449,77 +449,77 @@ msgstr "Yubikey sperrt den Bildschirm bei Entfernen ist bereits aktiv."
 msgid "Yubikey will lock the screen upon removal is not enabled."
 msgstr "Yubikey sperrt den Bildschirm bei Entfernen ist nicht aktiv."
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:18
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:19
 #, sh-format
-msgid "no folder 'refind' found anywhere in /boot"
-msgstr "kein Verzeichnis 'refind' innerhalb /boot gefunden"
+msgid "no folder 'refind' with refind.conf found under /boot or /efi"
+msgstr "kein Verzeichnis 'refind' innerhalb /boot oder /efi gefunden"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:46
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:47
 #, sh-format
 msgid "currently active refind theme:"
 msgstr "zz. aktives refind Theme:"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:52
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:53
 #, sh-format
 msgid "reverting to default refind theme"
 msgstr "zurücksetzen auf Standard refind Theme"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:58
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:59
 #, sh-format
 msgid "Refind protection configuration already enabled"
 msgstr "Refind Schutz-Vorkehrungen bereits aktiv"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:61
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:62
 #, sh-format
 msgid "installed /etc/apt/apt.conf.d/99-keep-refind"
 msgstr "installiere /etc/apt/apt.conf.d/99-keep-refind"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:68
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:69
 #, sh-format
 msgid "removed /etc/apt/apt.conf.d/99-keep-refind"
 msgstr "entferne /etc/apt/apt.conf.d/99-keep-refind"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:70
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:71
 #, sh-format
 msgid "Refind protection configuration not enabled"
 msgstr "Refind Schutz-Vorkehrungen nicht aktiv"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:76
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:77
 #, sh-format
 msgid "liquorix already set as prefered kernel"
 msgstr "liquorix bereits als bevorzugter Kernel gesetzt"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:78
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:79
 #, sh-format
 msgid "set latest liquorix kernel as default boot choice"
 msgstr "setzte jüngsten liquorix Kernel als bevorzugte Bootauswahl"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:86
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:87
 #, sh-format
 msgid "set latest Debian kernel as default boot choice"
 msgstr "setzte jüngsten Debian Kernel als bevorzugte Bootauswahl"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:90
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:91
 #, sh-format
 msgid "Debian already set as prefered kernel"
 msgstr "Debian bereits als bevorzugter Kernel gesetzt"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:99
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:100
 #, sh-format
 msgid "keep refind after grub update     enabled"
 msgstr "Behalte refind nach grub update     aktiv"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:101
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:102
 #, sh-format
 msgid "keep refind after grub update     disabled"
 msgstr "Behalte refind nach grub update     inaktiv"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:104
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:105
 #, sh-format
 msgid "prefered linux kernel             liquorix"
 msgstr "Bevorzugter linux kernel                  liquorix"
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:106
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:107
 #, sh-format
 msgid "prefered linux kernel             debian"
 msgstr "Bevorzugter linux kernel                  Debian"
@@ -558,3 +558,18 @@ msgstr "setze ssl:verify-certificate yes"
 #, sh-format
 msgid "(sudo may ask for password)"
 msgstr "(sudo könnte nach Passwort fragen)"
+
+#: /media/backup/Playground/nanolx/scripts/repokit:345
+#, sh-format
+msgid "unknown"
+msgstr "unbekannt"
+
+#: /media/backup/Playground/nanolx/scripts/repokit:367
+#, sh-format
+msgid "   -> Architectures: "
+msgstr "   -> Architekturen: "
+
+#: /media/backup/Playground/nanolx/scripts/repokit:369
+#, sh-format
+msgid "   -> Suite: "
+msgstr "   -> Suite: "

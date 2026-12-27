@@ -40,7 +40,7 @@ elif [[ -f "${legacy_config_file}" ]]; then
         mv "${legacy_config_file}" "${config_file}"
         echo "$(eval_gettext "moved legacy configuration ${legacy_config_file} to ${config_file}")"
         source "${config_file}"
-else    error "no ${config_file} exists (see /usr/share/nanolx/${scriptname}.conf for example)"
+else    error "$(eval_gettext "no ${config_file} exists (see /usr/share/nanolx/${scriptname}.conf for example)")"
 fi
 
 debhelper_prepare () {
@@ -221,8 +221,8 @@ ftp_trust_cert_interactive () {
     mkdir -p "${ftp_cert_dir}"
 
     local cert info
-    cert=$(ftp_get_cert) || error "could not retrieve certificate from ${REPOKIT_FTP_SRV}"
-    info=$(ftp_get_cert_info) || error "could not retrieve certificate info from ${REPOKIT_FTP_SRV}"
+    cert=$(ftp_get_cert) || error "$(eval_gettext "not retrieve certificate from ${REPOKIT_FTP_SRV}")"
+    info=$(ftp_get_cert_info) || error "$(eval_gettext "could not retrieve certificate info from ${REPOKIT_FTP_SRV}")"
 
     echo "$(eval_gettext "FTP server certificate for ${REPOKIT_FTP_SRV}:")"
     echo "${info}"
@@ -342,7 +342,7 @@ sbuild_get_arch () {
     local archs=()
     mapfile -t archs < <(tar --wildcards -O -xf "${1}" './var/lib/dpkg/arch' 2>/dev/null)
     if [[ ${#archs[@]} -eq 0 ]]; then
-        echo "unknown"
+        echo "$(eval_gettext "unknown")"
     elif [[ -z "${archs[@]:1}" ]]; then
         echo "${archs[0]}"
     else
@@ -364,9 +364,9 @@ sbuild_list () {
         ((i++))
         echo ""
         echo "[${i}] $(basename "${tarball}")"
-        echo -n "   -> Architectures: "
+        echo -n "$(eval_gettext "   -> Architectures: ")"
         sbuild_get_arch "${tarball}"
-        echo -n "   -> Suite: "
+        echo -n "$(eval_gettext "   -> Suite: ")"
         sbuild_get_suite "${tarball}"
         echo ""
     done
@@ -400,7 +400,7 @@ sbuild_cross () {
                 "${1}"
         done
     else
-        echo "${1} is not a .dsc file"
+        echo "$(eval_gettext "${1} is not a .dsc file")"
     fi
 }
 
@@ -487,7 +487,7 @@ case ${cmdarg} in
     ;;
 
     * )
-        echo "${scriptname} ${version} (${reldate})
+        echo "$(eval_gettext "${scriptname} ${version} (${reldate})
 
 © 2015 - 2026 Christopher Roy Bratušek <nano@jpberlin.de>
 
@@ -529,7 +529,7 @@ scross      .dsc        cross build package using sbuild
 ** source management **
 orig        directory   create orig tarball from source tree
 dist        directory   generate tarballs, checksums and signatures for release distribution
-"
+")"
     ;;
 
 esac

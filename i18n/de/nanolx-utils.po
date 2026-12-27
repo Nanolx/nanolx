@@ -1368,25 +1368,79 @@ msgstr "Fehler: '%(target)s/' ist kein Verzeichnis"
 msgid "OK: '%(target)s' already clean"
 msgstr "OK: '%(target)s' bereits sauber"
 
-#: /media/backup/Playground/nanolx/utils/nvlist:74
+#: /media/backup/Playground/nanolx/utils/nvlist:107
+#, python-format
+msgid "timer %(unit)s enabled and started (config: %(config)s)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:109
+#, python-format
+msgid ""
+"timer %(unit)s: unit files written to %(dir)s, but 'systemctl --user enable "
+"--now' failed: %(err)s"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:117
+#, python-format
+msgid "timer %(unit)s disabled and stopped"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:119
+#, python-format
+msgid "timer %(unit)s: 'systemctl --user disable --now' failed: %(err)s"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:134
+#, python-format
+msgid "timer removed (deleted: %(units)s)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:136
+#, python-format
+msgid "timer not installed (no unit files found in %(dir)s)"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:143
+#, python-format
+msgid "unit files in %(dir)s: %(state)s"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:145
+msgid "present"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:145
+msgid "missing"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:148
+#, python-format
+msgid "systemd --user is-enabled %(unit)s: %(state)s"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:150
+msgid "unknown"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:186
 #, python-format
 msgid "nvlist: cannot parse %(file)s: %(err)s"
 msgstr "nvlist: kann %(file)s nicht parsen: %(err)s"
 
-#: /media/backup/Playground/nanolx/utils/nvlist:173
+#: /media/backup/Playground/nanolx/utils/nvlist:285
 msgid "List new versions (like nvcmp) including the web link."
 msgstr "Führe neue Versionen (wie nvcmp) einschließlich des Weblinks auf."
 
-#: /media/backup/Playground/nanolx/utils/nvlist:177
+#: /media/backup/Playground/nanolx/utils/nvlist:289
 #, python-format
 msgid "nvchecker configuration file [default: %(default)s]"
 msgstr "nvchecker Konfigurationsdatei [Standard: %(default)s]"
 
-#: /media/backup/Playground/nanolx/utils/nvlist:181
+#: /media/backup/Playground/nanolx/utils/nvlist:293
 msgid "output a JSON array of {name, oldver, newver, url}"
 msgstr "gibt ein JSON-Array mit den Elementen {name, oldver, newver, url} aus"
 
-#: /media/backup/Playground/nanolx/utils/nvlist:185
+#: /media/backup/Playground/nanolx/utils/nvlist:297
 msgid ""
 "print the time of the last update (mtime of the newver file) as 'last "
 "update: hour:minute:second day.month.year'"
@@ -1394,7 +1448,7 @@ msgstr ""
 "die Uhrzeit der letzten Aktualisierung (mtime der Datei newver) im Format "
 "„Letzte Aktualisierung: Stunde:Minute:Sekunde Tag.Monat.Jahr“ ausgeben"
 
-#: /media/backup/Playground/nanolx/utils/nvlist:190
+#: /media/backup/Playground/nanolx/utils/nvlist:302
 msgid ""
 "colorize old version red, new version green, link yellow (default: auto, "
 "only on a terminal and unless NO_COLOR is set)"
@@ -1402,12 +1456,23 @@ msgstr ""
 "alte Version rot, neue Version grün, Link gelb (Standard: automatisch, nur "
 "im Terminal und sofern NO_COLOR nicht gesetzt ist)"
 
-#: /media/backup/Playground/nanolx/utils/nvlist:211
+#: /media/backup/Playground/nanolx/utils/nvlist:308
+msgid ""
+"manage the systemd user timer for nvchecker: enable-timer (create+start), "
+"disable-timer, remove-timer, timer-status"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:316
+#, python-format
+msgid "systemd is not available on this system, ignoring '%(cmd)s'"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/utils/nvlist:348
 #, python-format
 msgid "last update: %(stamp)s"
 msgstr "letzte Aktualisierung: %(stamp)s"
 
-#: /media/backup/Playground/nanolx/utils/nvlist:213
+#: /media/backup/Playground/nanolx/utils/nvlist:350
 msgid "last update: never (newver file does not exist)"
 msgstr "letzte Aktualisierung: nie (newver Datei existiert nicht)"
 
