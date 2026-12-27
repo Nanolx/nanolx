@@ -264,6 +264,7 @@ generate_pot () {
                 --package-name="Nanolx" --package-version="${version}" \
                 --copyright-holder="Christopher Roy Bratušek <nano@jpberlin.de>" \
                 --msgid-bugs-address="nano@jpberlin.de" \
+                --keyword=error \
                 "${util_sources[@]}" 2>/dev/null \
                 || { echo "xgettext failed for utils (is gettext installed?)" >&2; exit 1; }
             if (( ${#py_sources[@]} > 0 )); then
@@ -276,6 +277,7 @@ generate_pot () {
                 --package-name="Nanolx" --package-version="${version}" \
                 --copyright-holder="Christopher Roy Bratušek <nano@jpberlin.de>" \
                 --msgid-bugs-address="nano@jpberlin.de" \
+                --keyword=error \
                 "${CWD}"/scripts/* 2>/dev/null \
                 || { echo "xgettext failed for scripts (is gettext installed?)" >&2; exit 1; }
         fi
