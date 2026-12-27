@@ -64,6 +64,8 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
         - version and other information is no longer provided by scripts calling
           'nanolx-help' but hardcoded into it; version gets updated upon install
         - removed obsolete BashStyle-NG variables from all utilities' help calls
+      - change 'fastfetch' configuration to use a raw logo instead of 'chafa'
+        backend, fixes displaying Nanolx logo in the Linux console and 'kmscon'
 
     [nanolx-admin]
       - utilities imported from BashStyle-NG (version 11.6):

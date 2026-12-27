@@ -64,6 +64,7 @@ SCRIPTS_CONF=(citrix_hdx_config.json
  yubikey-lock.rules)
 BRANDING_FILES=(branding.css
 favicon.ico
+logo-large-ascii.txt
 logo-large.png
 logo.png)
 ETC_FILES=(issue
