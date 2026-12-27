@@ -9,13 +9,14 @@ msgstr ""
 "Project-Id-Version: Nanolx nanolx-utils\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 19:30+0100\n"
-"PO-Revision-Date: 2026-12-26 19:30+0100\n"
+"PO-Revision-Date: 2026-12-27 11:21+0100\n"
 "Last-Translator: Christopher Roy Bratušek <nano@jpberlin.de>\n"
 "Language-Team: de <de@li.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.10\n"
 
 #: /media/backup/Playground/nanolx/utils/apkdump:39
 #, sh-format
@@ -123,12 +124,12 @@ msgstr "prefix:MyPictures2016|Namensteil des NNN-NAME.SUFFIX-Schemas"
 #: /media/backup/Playground/nanolx/utils/batchrename:112
 #, sh-format
 msgid "unknown sort mode:"
-msgstr ""
+msgstr "unbekannter Sortier-Modus:"
 
 #: /media/backup/Playground/nanolx/utils/batchrename:142
 #, sh-format
 msgid "prefix must not contain slashes!"
-msgstr ""
+msgstr "Präfix darf keine Schrägstriche enthalten!"
 
 #: /media/backup/Playground/nanolx/utils/box:18
 #, sh-format
@@ -165,12 +166,12 @@ msgstr "ungültige Adresse:"
 #: /media/backup/Playground/nanolx/utils/check:99
 #, sh-format
 msgid "domain:"
-msgstr ""
+msgstr "Domäne:"
 
 #: /media/backup/Playground/nanolx/utils/check:99
 #, sh-format
 msgid "unreachable"
-msgstr ""
+msgstr "nicht erreichbar"
 
 #: /media/backup/Playground/nanolx/utils/check:139
 #, sh-format
@@ -679,7 +680,7 @@ msgstr "tagc:tag commit|Tag auf anderen Commit zeigen lassen"
 #: /media/backup/Playground/nanolx/utils/hugo-push:85
 #, sh-format
 msgid "certificate not trusted, aborting ftp push"
-msgstr ""
+msgstr "Zertifikat nicht vertraut, breche ftp push ab"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:139
 #, sh-format
@@ -687,11 +688,13 @@ msgid ""
 "WARNING: FTP hostname check disabled (HUGO_FTP_CHECK_HOSTNAME=false); "
 "relying on CA verification + pinned certificate fingerprint only"
 msgstr ""
+"WARNUNG: FTP Hostnamenprüfung deaktiviert (HUGO_FTP_CHECK_HOSTNAME=false); "
+"prüfe nur auf CA-Verifizierung + gespeichertem Zertifikations-Fingerprint"
 
 #: /media/backup/Playground/nanolx/utils/hugo-push:143
 #, sh-format
 msgid "set ssl:verify-certificate yes"
-msgstr ""
+msgstr "set ssl:verify-certificate yes"
 
 #: /media/backup/Playground/nanolx/utils/list:36
 #, sh-format
@@ -1018,32 +1021,32 @@ msgstr "files:Dateien|Dateien deren Suffix korrigiert werden soll"
 #: /media/backup/Playground/nanolx/utils/systemkit:137
 #, sh-format
 msgid "device-node"
-msgstr ""
+msgstr "Geräte-Knoten"
 
 #: /media/backup/Playground/nanolx/utils/systemkit:138
 #, sh-format
 msgid "type"
-msgstr ""
+msgstr "Typ"
 
 #: /media/backup/Playground/nanolx/utils/systemkit:139
 #, sh-format
 msgid "mount"
-msgstr ""
+msgstr "Mount"
 
 #: /media/backup/Playground/nanolx/utils/systemkit:140
 #, sh-format
 msgid "used"
-msgstr ""
+msgstr "benutzt"
 
 #: /media/backup/Playground/nanolx/utils/systemkit:141
 #, sh-format
 msgid "free"
-msgstr ""
+msgstr "frei"
 
 #: /media/backup/Playground/nanolx/utils/systemkit:142
 #, sh-format
 msgid "total"
-msgstr ""
+msgstr "Gesamt"
 
 #: /media/backup/Playground/nanolx/utils/systemkit:144
 #, sh-format
@@ -1290,40 +1293,43 @@ msgstr "file:|Zu lesende XML-Datei"
 #, python-format
 msgid "WARNING: '%(name)s' is a reserved Windows name (left unchanged)"
 msgstr ""
+"WARNUNG: '%(name)s' ist ein von Windows reservierter Name (keine Änderung)"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:103
 #, python-format
 msgid "WARNING: '%(path)s' would be empty after cleaning -> skipped"
-msgstr ""
+msgstr "WARNUNG: '%(path)s' wäre nach Bereinigung leer -> übersprungen"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:109
 #, python-format
 msgid "SKIPPED (target exists): '%(path)s' -> '%(target)s'"
-msgstr ""
+msgstr "ÜBERSPRUNGEN (Ziel existiert): '%(path)s' -> '%(target)s'"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:113
 #, python-format
 msgid "WOULD RENAME: '%(path)s' -> '%(target)s'"
-msgstr ""
+msgstr "WÜRDE UMBENANNT: '%(path)s' -> '%(target)s'"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:116
 #, python-format
 msgid "RENAMED: '%(path)s' -> '%(target)s'"
-msgstr ""
+msgstr "UMBENANNT: '%(path)s' -> '%(target)s'"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:133
 msgid "would be renamed"
-msgstr ""
+msgstr "würde umbenannt"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:133
 msgid "renamed"
-msgstr ""
+msgstr "umbenannt"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:134
 #, python-format
 msgid ""
 "Summary: %(changed)d %(verb)s, %(skipped)d skipped, %(clean)d already clean"
 msgstr ""
+"Zusammenfassung: %(changed)d %(verb)s, %(skipped)d übersprungen, %(clean)d "
+"bereits sauber"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:145
 msgid ""
@@ -1331,72 +1337,79 @@ msgid ""
 "all entries inside the directory recursively; without / only the given path "
 "itself is renamed."
 msgstr ""
+"Datei- und Verzeichnisnamen für die Windows-Kompatibilität bereinigen. Ein "
+"abschließendes / löscht rekursiv alle Einträge im Verzeichnis; ohne / wird "
+"nur der angegebene Pfad selbst umbenannt."
 
 #: /media/backup/Playground/nanolx/utils/cleannames:150
 msgid "only show what would be renamed"
-msgstr ""
+msgstr "nur anzeigen, was umbenannt würde"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:151
 msgid "path to clean; append / to clean its contents"
-msgstr ""
+msgstr "Pfad zum Bereinigen; / anhängen, um den Inhalt zu bereinigen"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:159
 msgid "path must not be empty"
-msgstr ""
+msgstr "Pfad darf nicht leer sein"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:162
 #, python-format
 msgid "Error: '%(target)s' not found"
-msgstr ""
+msgstr "Fehler: '%(target)s' nicht gefunden"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:166
 #, python-format
 msgid "Error: '%(target)s/' is not a directory"
-msgstr ""
+msgstr "Fehler: '%(target)s/' ist kein Verzeichnis"
 
 #: /media/backup/Playground/nanolx/utils/cleannames:171
 #, python-format
 msgid "OK: '%(target)s' already clean"
-msgstr ""
+msgstr "OK: '%(target)s' bereits sauber"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:74
 #, python-format
 msgid "nvlist: cannot parse %(file)s: %(err)s"
-msgstr ""
+msgstr "nvlist: kann %(file)s nicht parsen: %(err)s"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:173
 msgid "List new versions (like nvcmp) including the web link."
-msgstr ""
+msgstr "Führe neue Versionen (wie nvcmp) einschließlich des Weblinks auf."
 
 #: /media/backup/Playground/nanolx/utils/nvlist:177
 #, python-format
 msgid "nvchecker configuration file [default: %(default)s]"
-msgstr ""
+msgstr "nvchecker Konfigurationsdatei [Standard: %(default)s]"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:181
 msgid "output a JSON array of {name, oldver, newver, url}"
-msgstr ""
+msgstr "gibt ein JSON-Array mit den Elementen {name, oldver, newver, url} aus"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:185
 msgid ""
 "print the time of the last update (mtime of the newver file) as 'last "
 "update: hour:minute:second day.month.year'"
 msgstr ""
+"die Uhrzeit der letzten Aktualisierung (mtime der Datei newver) im Format "
+"„Letzte Aktualisierung: Stunde:Minute:Sekunde Tag.Monat.Jahr“ ausgeben"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:190
 msgid ""
 "colorize old version red, new version green, link yellow (default: auto, "
 "only on a terminal and unless NO_COLOR is set)"
 msgstr ""
+"alte Version rot, neue Version grün, Link gelb (Standard: automatisch, nur "
+"im Terminal und sofern NO_COLOR nicht gesetzt ist)"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:211
 #, python-format
 msgid "last update: %(stamp)s"
-msgstr ""
+msgstr "letzte Aktualisierung: %(stamp)s"
 
 #: /media/backup/Playground/nanolx/utils/nvlist:213
 msgid "last update: never (newver file does not exist)"
-msgstr ""
+msgstr "letzte Aktualisierung: nie (newver Datei existiert nicht)"
 
 #, sh-format
 #~ msgid "convert arabic number to roman"
