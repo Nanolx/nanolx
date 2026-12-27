@@ -3,7 +3,7 @@
 nvlist \- list new software versions (like nvcmp) including the web link
 .SH SYNOPSIS
 .B nvlist
-[\fB\-c\fR \fIFILE\fR] [\fB\-j\fR] [\fB\-\-last\-update\fR] [\fB\-\-color\fR=\fIauto|always|never\fR]
+[\fB\-c\fR \fIFILE\fR] [\fB\-j\fR] [\fB\-\-last\-update\fR] [\fB\-\-color\fR=\fIauto|always|never\fR] [\fICOMMAND\fR]
 .SH DESCRIPTION
 .B nvlist
 compares the nvchecker newver file with the oldver file and prints every
@@ -26,6 +26,37 @@ configuration file (supported sources include github, gitea, git, gitlab,
 bitbucket, pypi, aur, cratesio, repology and sources with a
 .B url
 option such as regex/htmlparser/jq/httpheader).
+.SH COMMANDS
+The following commands manage a systemd user timer that runs
+.B nvchecker
+at 07:00 and 19:00 and notifies about available updates. They are only
+available (and only shown in \fB\-\-help\fR) when systemd is present;
+otherwise they are ignored.
+.TP
+.B enable-timer
+Create
+.I ~/.config/systemd/user/nvchecker.service
+and
+.IR ~/.config/systemd/user/nvchecker.timer .
+The service unit is generated with the configuration file actually in use
+(at creation time; \fB\-c\fR or the default
+.IR ~/.config/nvchecker/nvchecker.toml ).
+Then runs
+.BR "systemctl --user daemon-reload"
+and
+.BR "systemctl --user enable --now nvchecker.timer".
+.TP
+.B disable-timer
+Run
+.BR "systemctl --user disable --now nvchecker.timer".
+.TP
+.B remove-timer
+Disable the timer and delete both unit files, then
+.BR "systemctl --user daemon-reload".
+.TP
+.B timer-status
+Show whether the unit files exist and the output of
+.BR "systemctl --user is-enabled nvchecker.timer".
 .SH OPTIONS
 .TP
 .BR \-c ", " \-\-file " \fIFILE\fR"

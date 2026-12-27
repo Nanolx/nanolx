@@ -16,12 +16,21 @@ override with -c). If that file (or the `newver` key) does not exist, the
 nvchecker standard data location is used:
     $XDG_DATA_HOME/nvchecker/newver.json   (default ~/.local/share/nvchecker/newver.json)
     $XDG_DATA_HOME/nvchecker/oldver.json   (default ~/.local/share/nvchecker/oldver.json)
+
+Additionally a systemd user timer for nvchecker can be managed:
+    nvlist enable-timer     create ~/.config/systemd/user/nvchecker.{service,timer}
+                            (with the config file actually in use) and enable+start the timer
+    nvlist disable-timer    disable+stop the timer
+    nvlist remove-timer     remove the timer unit files
+    nvlist timer-status     show whether the timer is installed/enabled
 """
 
 import argparse
 import gettext
 import json
 import os
+import shutil
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -37,6 +46,109 @@ def default_config_file() -> Path:
 def default_data_dir() -> Path:
     xdg = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
     return Path(xdg) / "nvchecker"
+
+
+SYSTEMD_USER_DIR = Path(os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")) / "systemd" / "user"
+SERVICE_UNIT = "nvchecker.service"
+TIMER_UNIT = "nvchecker.timer"
+
+SERVICE_TEMPLATE = """[Unit]
+Description=nvchecker update check
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/bin:/bin
+ExecStart=/bin/bash -lc 'nvchecker -c {config} 2>/dev/null && updates=$(nvcmp -c {config} 2>/dev/null); if [ -n "$updates" ]; then notify-send -u normal -i system-software-update -a "nvchecker" "Updates available" "$updates"; fi'
+"""
+
+TIMER_TEMPLATE = """[Unit]
+Description=Run nvchecker at 07:00 and 19:00
+
+[Timer]
+OnCalendar=*-*-* 07:00:00
+OnCalendar=*-*-* 19:00:00
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
+"""
+
+
+def have_systemd() -> bool:
+    return shutil.which("systemctl") is not None and os.path.isdir("/run/systemd/system")
+
+
+def config_arg_for_unit(config_file: Path) -> str:
+    """Config file path as used in the service unit, relative to $HOME as %h/... if possible."""
+    p = Path(os.path.expanduser(str(config_file)))
+    if not p.is_absolute():
+        p = Path(os.getcwd()) / p
+    home = Path(os.path.expanduser("~"))
+    try:
+        return "%h/" + str(p.relative_to(home))
+    except ValueError:
+        return str(p)
+
+
+def systemctl_user(*args: str, check: bool = False) -> subprocess.CompletedProcess:
+    return subprocess.run(["systemctl", "--user", *args], check=check,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+
+def enable_timer(config_file: Path) -> None:
+    config = config_arg_for_unit(config_file)
+    SYSTEMD_USER_DIR.mkdir(parents=True, exist_ok=True)
+    (SYSTEMD_USER_DIR / SERVICE_UNIT).write_text(SERVICE_TEMPLATE.format(config=config), encoding="utf-8")
+    (SYSTEMD_USER_DIR / TIMER_UNIT).write_text(TIMER_TEMPLATE, encoding="utf-8")
+    systemctl_user("daemon-reload")
+    r = systemctl_user("enable", "--now", TIMER_UNIT)
+    if r.returncode == 0:
+        print(_("timer %(unit)s enabled and started (config: %(config)s)") % {"unit": TIMER_UNIT, "config": config})
+    else:
+        print(_("timer %(unit)s: unit files written to %(dir)s, but 'systemctl --user enable --now' failed: %(err)s")
+              % {"unit": TIMER_UNIT, "dir": SYSTEMD_USER_DIR, "err": r.stderr.strip()}, file=sys.stderr)
+        sys.exit(1)
+
+
+def disable_timer() -> None:
+    r = systemctl_user("disable", "--now", TIMER_UNIT)
+    if r.returncode == 0:
+        print(_("timer %(unit)s disabled and stopped") % {"unit": TIMER_UNIT})
+    else:
+        print(_("timer %(unit)s: 'systemctl --user disable --now' failed: %(err)s")
+              % {"unit": TIMER_UNIT, "err": r.stderr.strip()}, file=sys.stderr)
+        sys.exit(1)
+
+
+def remove_timer() -> None:
+    systemctl_user("disable", "--now", TIMER_UNIT)
+    removed = []
+    for unit in (SERVICE_UNIT, TIMER_UNIT):
+        f = SYSTEMD_USER_DIR / unit
+        if f.exists():
+            f.unlink()
+            removed.append(unit)
+    systemctl_user("daemon-reload")
+    if removed:
+        print(_("timer removed (deleted: %(units)s)") % {"units": ", ".join(removed)})
+    else:
+        print(_("timer not installed (no unit files found in %(dir)s)") % {"dir": SYSTEMD_USER_DIR})
+
+
+def timer_status() -> None:
+    service = SYSTEMD_USER_DIR / SERVICE_UNIT
+    timer = SYSTEMD_USER_DIR / TIMER_UNIT
+    installed = service.exists() and timer.exists()
+    print(_("unit files in %(dir)s: %(state)s") % {
+        "dir": SYSTEMD_USER_DIR,
+        "state": _("present") if installed else _("missing"),
+    })
+    r = systemctl_user("is-enabled", TIMER_UNIT)
+    print(_("systemd --user is-enabled %(unit)s: %(state)s") % {
+        "unit": TIMER_UNIT,
+        "state": r.stdout.strip() or _("unknown"),
+    })
 
 
 def load_toml(path: Path):
@@ -190,7 +302,32 @@ def main() -> None:
         help=_("colorize old version red, new version green, link yellow (default: auto, "
              "only on a terminal and unless NO_COLOR is set)"),
     )
+    timer_cmds = ("enable-timer", "disable-timer", "remove-timer", "timer-status")
+    parser.add_argument(
+        "command", nargs="?", choices=timer_cmds,
+        help=_("manage the systemd user timer for nvchecker: "
+             "enable-timer (create+start), disable-timer, remove-timer, timer-status")
+        if have_systemd() else argparse.SUPPRESS,
+    )
     args = parser.parse_args()
+
+    if args.command is not None:
+        if not have_systemd():
+            print(_("systemd is not available on this system, ignoring '%(cmd)s'")
+                  % {"cmd": args.command}, file=sys.stderr)
+            return
+        if args.command == "enable-timer":
+            enable_timer(args.file)
+            return
+        if args.command == "disable-timer":
+            disable_timer()
+            return
+        if args.command == "remove-timer":
+            remove_timer()
+            return
+        if args.command == "timer-status":
+            timer_status()
+            return
 
     if args.color == "always":
         use_color = True

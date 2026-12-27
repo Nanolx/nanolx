@@ -7,6 +7,11 @@ _nvlist() {
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
     opts="-c --file -j --json --last-update --color -h --help"
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        cmds="enable-timer disable-timer remove-timer timer-status"
+    else
+        cmds=""
+    fi
 
     case "${prev}" in
         -c|--file)
@@ -19,7 +24,11 @@ _nvlist() {
             ;;
     esac
 
-    COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+    if [[ "${cur}" == -* ]]; then
+        COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+    else
+        COMPREPLY=( $(compgen -W "${cmds}" -- "${cur}") )
+    fi
 }
 
 complete -F _nvlist nvlist

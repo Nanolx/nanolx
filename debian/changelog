@@ -90,6 +90,13 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
         - tagc: fix renamed tag losing its description
       - nvlist
         - add '--last-update' whichs prints when 'nvchecker' was run last
+        - add '--enable-timer' which creates a systemd user unit/timer to run
+          'nvchecker' at 07:00 and 19:00 (07:00 PM)
+        - add '--disable-timer' to disable said timer
+        - add '--remove-timer' to remove said timer
+        - add '--timer-status' to check status of said timer
+        - if systemd isn't installed they do nothing, the remaining functions
+          of 'nvlist' work on any system as expected
         - minor change to the 'nvlist' completion
 
     [nanolx-apt-tools]
