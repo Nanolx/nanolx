@@ -3,7 +3,7 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
   * New upstream release
     [general]
       - make script changes by Mistral
-        code review:
+        - code review:
           - enable `set -euo pipefail`
           - build generated files in a temporary directory instead of polluting
             the source tree
@@ -61,8 +61,8 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
           a-fA-F are no longer misinterpreted as numbers
         - randomfile: fix `-z` being a no-op
         - nanolx-help
-          - version no longer parsed from /usr/lib/os-release; rendered from
-            utils/nanolx-help.in by make like the other .in files
+          - version and other information is no longer provided by scripts calling
+            'nanolx-help' but hardcoded into it; version gets updated upon install
           - removed obsolete BashStyle-NG variables from all utilities' help calls
 
     [nanolx-admin]
