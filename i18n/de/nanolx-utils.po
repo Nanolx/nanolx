@@ -161,15 +161,13 @@ msgid "-c:test_string-a b|camelcase string (TestStringAB)"
 msgstr "-c:test_text-a b|camelcase Zeichenkette (TestTextAB)"
 
 #: /media/backup/Playground/nanolx/utils/check:93
-msgid "invalid address:"
+#, fuzzy, sh-printf-format
+msgid "invalid address: %s"
 msgstr "ungültige Adresse:"
 
 #: /media/backup/Playground/nanolx/utils/check:98
-msgid "domain:"
-msgstr "Domäne:"
-
-#: /media/backup/Playground/nanolx/utils/check:98
-msgid "unreachable"
+#, fuzzy, sh-printf-format
+msgid "domain:%s unreachable"
 msgstr "nicht erreichbar"
 
 #: /media/backup/Playground/nanolx/utils/check:111
@@ -465,6 +463,11 @@ msgid "directory:|(optional) find empty files in directory (or current)"
 msgstr ""
 "directory:|(optional) Leere Dateien im Verzeichnis finden (oder aktuelles)"
 
+#: /media/backup/Playground/nanolx/utils/gitkit:32
+#, sh-printf-format
+msgid "Do you want to clone using http or ssh [default]?"
+msgstr ""
+
 #: /media/backup/Playground/nanolx/utils/gitkit:110
 #: /media/backup/Playground/nanolx/utils/gitkit:118
 #: /media/backup/Playground/nanolx/utils/gitkit:126
@@ -474,6 +477,11 @@ msgstr ""
 #, sh-printf-format
 msgid "current directory is not the root of a git repository"
 msgstr "Aktuelles Verzeichnis ist kein Git-Repositorium Basis-Verzeichnis"
+
+#: /media/backup/Playground/nanolx/utils/gitkit:143
+#, sh-printf-format
+msgid "exporting to:%s"
+msgstr ""
 
 #: /media/backup/Playground/nanolx/utils/gitkit:179
 #, sh-printf-format
@@ -748,6 +756,21 @@ msgstr ""
 msgid "no hugo repository at %s"
 msgstr ""
 
+#: /media/backup/Playground/nanolx/utils/hugo-push:172
+#, sh-printf-format
+msgid ""
+"\n"
+"builds hugo website and uploads it to webspace using ftp, requires lftp and\n"
+"\n"
+"    %s.conf\n"
+"\n"
+"see\n"
+"\n"
+"    /usr/share/nanolx/%s.conf\n"
+"\n"
+"for example configuration"
+msgstr ""
+
 #: /media/backup/Playground/nanolx/utils/list:35
 msgid "various ls variants"
 msgstr "Verschiedene ls-Varianten"
@@ -1001,6 +1024,7 @@ msgstr "-p:|Nur Ergebnis ausgeben"
 #: /media/backup/Playground/nanolx/utils/randomfile:110
 #: /media/backup/Playground/nanolx/utils/randomfile:118
 #: /media/backup/Playground/nanolx/utils/randomfile:126
+#, sh-printf-format
 msgid "no 'randomfile' history available"
 msgstr "Keine Zufalls-Historie vorhanden"
 
@@ -1267,6 +1291,11 @@ msgstr "Pager für XML-Dateien mit hervorgehobenem Text"
 msgid "file:|xml file to read"
 msgstr "file:|Zu lesende XML-Datei"
 
+#: /media/backup/Playground/nanolx/utils/xmlpager:57
+#, sh-printf-format
+msgid "file: %s does not exist"
+msgstr ""
+
 #: /media/backup/Playground/nanolx/utils/cleannames:93
 #, python-format
 msgid "WARNING: '%(name)s' is a reserved Windows name (left unchanged)"
@@ -1453,6 +1482,9 @@ msgstr "letzte Aktualisierung: %(stamp)s"
 #: /media/backup/Playground/nanolx/utils/nvlist:350
 msgid "last update: never (newver file does not exist)"
 msgstr "letzte Aktualisierung: nie (newver Datei existiert nicht)"
+
+#~ msgid "domain:"
+#~ msgstr "Domäne:"
 
 #, sh-format
 #~ msgid "convert arabic number to roman"
