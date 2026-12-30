@@ -2,8 +2,8 @@
 
 export TEXTDOMAIN="nanolx-scripts"
 
-version="3.1.1"
-reldate="2026/10/13"
+version="3.2.0"
+reldate="2026/12/30"
 
 scriptname=$(basename ${0})
 
@@ -12,6 +12,7 @@ if (( EUID != 0 )); then
     exit 1
 fi
 
+nanolx_conf=/etc/nanolx.conf
 confd="/usr/share/nanolx/"
 source ${confd}${scriptname}.conf
 
@@ -20,6 +21,20 @@ source ${confd}${scriptname}.conf
 apt_confd="/etc/apt/apt.conf.d/"
 apt_prefd="/etc/apt/preferences.d/"
 apt_srcd="/etc/apt/sources.list.d/"
+
+if [ -f ${apt_confd}99-list-new ]; then
+    printf "$(gettext "old 99-list-new apt hook found, migrating to new apt hook")\n"
+    sed -e 's/apt_show_new.*/apt_show_new=true/' -i "${nanolx_conf}"
+    rm -f ${apt_confd}99-list-new
+fi
+
+# malformed ${nanolx_conf}
+if ! grep -q "apt_show_new" "${nanolx_conf}"; then
+    echo "apt_show_new=false" >> "${nanolx_conf}"
+fi
+if ! grep -q "apt_regen_liquorix" "${nanolx_conf}"; then
+    echo "apt_regen_liquorix=false" >> "${nanolx_conf}"
+fi
 
 manage_repos_int () {
     if [[ "${mode}" = "add" ]]; then
@@ -94,6 +109,9 @@ is_enabled () {
         99* )
             [ -e ${apt_confd}${1} ] && printf "$(gettext "enabled")\n" || printf "$(gettext "disabled")\n"
         ;;
+        apt_* )
+            grep -q "${1}=true" "${nanolx_conf}" && printf "$(gettext "enabled")\n" || printf "$(gettext "disabled")\n"
+        ;;
         pinning )
             [ -e ${apt_prefd}${1} ] && printf "$(gettext "enabled")\n" || printf "$(gettext "disabled")\n"
         ;;
@@ -107,13 +125,13 @@ case ${user_opt} in
     list )
         printf "$(gettext "%s supports the following repos:")\n" ${scriptname}
         printf "$(gettext "
-Debian:         + [%s]  + https://debian.org (full suite: stable->experimental)
-nanolx:         + [%s]  + https://nanolx.org/photonic/
-liquorix:       + [%s]  + https://liquorix.net/
-i2p:            + [%s]  + https://deb.i2p.net/
-winehq:         + [%s]  + https://gitlab.winehq.org/wine/wine/-/wikis/Debian-Ubuntu
-debmultimedia:  + [%s]  + https://deb-multimedia.org/
-mozilla:        + [%s]  + https://support.mozilla.org/en-US/kb/how-install-mozilla-vpn-linux-computer")\n" \
+Debian:           + [%s]  + https://debian.org (full suite: stable->experimental)
+nanolx:           + [%s]  + https://nanolx.org/photonic/
+liquorix:         + [%s]  + https://liquorix.net/
+i2p:              + [%s]  + https://deb.i2p.net/
+winehq:           + [%s]  + https://gitlab.winehq.org/wine/wine/-/wikis/Debian-Ubuntu
+debmultimedia:    + [%s]  + https://deb-multimedia.org/
+mozilla:          + [%s]  + https://support.mozilla.org/en-US/kb/how-install-mozilla-vpn-linux-computer")\n" \
     "$(is_enabled debian.sources)" \
     "$(is_enabled nanolx.sources)" \
     "$(is_enabled liquorix.sources)" \
@@ -125,13 +143,15 @@ mozilla:        + [%s]  + https://support.mozilla.org/en-US/kb/how-install-mozil
         printf "$(gettext "
 additional apt configuration status:")\n"
         printf "$(gettext "
-99-nanolx      + [%s]   + Nanolx apt configuration
-99-keep-refind + [%s]   + Keep refind as default bootmanager when grub/shim are updated
-99-list-new    + [%s]   + List newly added packages after 'apt update'
-pinning        + [%s]   + Nanolx apt pinning configuration")\n" \
+99-nanolx        + [%s]   + Nanolx apt configuration
+hook-keep-refind + [%s]   + Keep refind as default bootmanager when grub/shim are updated
+hook-list-new    + [%s]   + List newly added packages after 'apt update'
+hook-liquorix    + [%s]   + force regenerate liquorix' kernel initramfs when systemd and the-like are updated
+pinning          + [%s]   + Nanolx apt pinning configuration")\n" \
     "$(is_enabled 99-nanolx)" \
-    "$(is_enabled 99-keep-refind)" \
-    "$(is_enabled 99-list-new)" \
+    "$(is_enabled apt_keep_refind)" \
+    "$(is_enabled apt_show_new)" \
+    "$(is_enabled apt_regen_liquorix)" \
     "$(is_enabled pinning)" | column -t -s"+"
     ;;
     add ) manage_repos "add" "${@}" ;;
@@ -183,19 +203,35 @@ pinning        + [%s]   + Nanolx apt pinning configuration")\n" \
         fi
     ;;
     enable-listnew )
-        if [ ! -f ${apt_confd}99-list-new ]; then
-            printf "$(gettext "enabling listing new packages after 'apt update'")\n"
-            cp ${confd}apt.d/99-list-new ${apt_confd}99-list-new
-        else
+        if grep -q "apt_show_new=true" "${nanolx_conf}"; then
             printf "$(gettext "listing new packages after 'apt update' already enabled")\n"
+        else
+            sed -e 's/apt_show_new.*/apt_show_new=true/' -i "${nanolx_conf}"
+            printf "$(gettext "rEFInd stay-alive apt hook enabled")\n"
         fi
     ;;
     disable-listnew )
-        if [ -f ${apt_confd}99-list-new ]; then
+        if grep -q "apt_show_new=true" "${nanolx_conf}"; then
             printf "$(gettext "disabling listing new packages after 'apt update'")\n"
-            rm ${apt_confd}99-list-new
+            sed -e 's/apt_show_new.*/apt_show_new=false/' -i "${nanolx_conf}"
         else
             printf "$(gettext "listing new packages after 'apt update' not enabled")\n"
+        fi
+    ;;
+    enable-liquorix-regen )
+        if grep -q "apt_regen_liquorix=true" "${nanolx_conf}"; then
+            printf "$(gettext "forced regen of liquorix initramfs already enabled")\n"
+        else
+            sed -e 's/apt_regen_liquorix.*/apt_regen_liquorix=true/' -i "${nanolx_conf}"
+            printf "$(gettext "orced regen of liquorix initramfs enabled")\n"
+        fi
+    ;;
+    disable-liquorix-regen )
+        if grep -q "apt_regen_liquorix=true" "${nanolx_conf}"; then
+            printf "$(gettext "disabling forced regen of liquorix initramfs")\n"
+            sed -e 's/apt_regen_liquorix.*/apt_regen_liquorix=false/' -i "${nanolx_conf}"
+        else
+            printf "$(gettext "forced regen of liquorix initramfs not enabled")\n"
         fi
     ;;
     show-new )
@@ -249,6 +285,14 @@ enable-listnew   enabling listing new packages after 'apt update'
 disable-listnew  disabling listing new packages after 'apt update'
 show-new         list newly added packages from 'apt update'
 clear-new        clear history of newly added packages from 'apt update'
+
+Nanolx allows adding an apt hook which force-updates liquorix kernels
+initramfs when specific packages, like cryptsetup or systemd have been
+updated; in certain cases those updates don't trigger initramfs-updates
+for liquorix kernels, which may cause issues.
+
+enable-liquorix-regen   enable force-update of liquorix kernel initramfs
+disable-liquorix-regen  disable force-update of liquorix kernel initramfs
 
 ** Apt pinning
 
