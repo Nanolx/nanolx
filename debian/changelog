@@ -109,6 +109,11 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
           like cryptsetup or systemd have been updated; in certain cases those updates
           don't trigger initramfs-updates for liquorix kernels, which may cause issues.
         - updated man page and completion
+      - nanolx-apt-hook revised
+        - merged keep-refind-hook and list-new-hook into one new, fully working hook
+        - add third possible hook for liquorix kernel initramfs update
+        - you can specify what to do by letting 'nanolx-refind' or 'nanolx-apt' enable
+          or disable the three possible actions, or by editing /etc/nanolx.conf manually
 
     [nanolx-apt-tools]
       - repokit 2.0.0
