@@ -1,0 +1,6 @@
+DPkg::Pre-Install-Pkgs { "/usr/sbin/nanolx-apt-hook pending"; };
+APT::Update::Pre-Invoke { "/usr/sbin/nanolx-apt-hook pre"; };
+APT::Update::Post-Invoke { "/usr/sbin/nanolx-apt-hook post"; };
+APT::Install::Post-Invoke-Success { "/usr/sbin/nanolx-apt-hook refind"; };
+APT::Install::Post-Invoke-Success { "/usr/sbin/nanolx-apt-hook liquorix"; };
+APT::Install::Post-Invoke-Success { "/usr/sbin/nanolx-apt-hook pending-delete"; };

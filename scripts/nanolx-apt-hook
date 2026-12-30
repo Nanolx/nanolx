@@ -2,8 +2,8 @@
 
 export TEXTDOMAIN="nanolx-scripts"
 
-version="0.2.1"
-reldate="2026/10/24"
+version="0.3.0"
+reldate="2026/12/30"
 
 scriptname=$(basename ${0})
 
@@ -12,10 +12,13 @@ if (( EUID != 0 )); then
     exit 1
 fi
 
+CFGFILE=/etc/nanolx.conf
+
 TEMPDIR="/var/cache/nanolx"
 LOGFILE="${TEMPDIR}/new_packages.log"
 NEWLIST="${TEMPDIR}/package_list_new.txt"
 OLDLIST="${TEMPDIR}/package_list_old.txt"
+PENDING="${TEMPDIR}/pending_packages.txt"
 
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -25,8 +28,10 @@ RESET='\033[0m'
 
 case "${1}" in
     pre)
-        mkdir -p "${TEMPDIR}"
-        apt-cache pkgnames 2>/dev/null | sort > "${OLDLIST}"
+        if grep "apt_show_new=true" "${CFGFILE}"; then
+            mkdir -p "${TEMPDIR}"
+            apt-cache pkgnames 2>/dev/null | sort > "${OLDLIST}"
+        fi
     ;;
     post)
         if [ -f "${OLDLIST}" ]; then
@@ -92,5 +97,26 @@ case "${1}" in
         else
             printf "$(gettext "no new packages recorded by nanolx-apt-hook")\n"
         fi
+    ;;
+    liquorix )
+        if grep "apt_regen_liquorix=true" "${CFGFILE}"; then
+            grep -Eiq '(systemd|udev|cryptsetup|plymouth|dmsetup|lvm2|busybox|kmod|initramfs-tools|dracut|liquorix-image)[a-z0-9.-]*_.*\.deb' "${PENDING}" || true
+            for vmlinuz in /boot/vmlinuz-*liquorix*; do
+                kver="${vmlinuz#/boot/vmlinuz-}"
+                update-initramfs -u -k "${kver}"
+            done
+        fi
+    ;;
+    refind )
+        if grep "apt_keep_refind=true" "${CFGFILE}"; then
+            grep -Eiq '(grub|shim|refind)[a-z0-9.-]*_.*\.deb' "${PENDING}" || true
+            /usr/bin/efibootmgr -v | grep -q 'rEFInd' && /usr/sbin/refind-mkdefault || true
+        fi
+    ;;
+    pending )
+        cat >> "${PENDING}"
+    ;;
+    pending-delete )
+        rm -f "${PENDING}"
     ;;
 esac
