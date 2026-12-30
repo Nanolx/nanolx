@@ -2,8 +2,8 @@
 
 export TEXTDOMAIN="nanolx-scripts"
 
-version="0.1.0"
-reldate="2026/09/17"
+version="0.1.1"
+reldate="2026/12/30"
 
 scriptname=$(basename ${0})
 
@@ -12,15 +12,25 @@ if (( EUID != 0 )); then
     exit 1
 fi
 
-# any refind dir (under /boot or /efi) that actually contains a refind.conf; first match wins
 refind_base=$(find /boot /efi -type d -name 'refind' -exec test -f {}/refind.conf \; -print 2>/dev/null | head -n 1)
 if [ ! -d "${refind_base}" ]; then
     printf "$(gettext "no folder 'refind' with refind.conf found under /boot or /efi")\n"
     exit 1
 fi
 
-refind_apt_conf=/usr/share/nanolx/apt.d/99-keep-refind
+nanolx_conf=/etc/nanolx.conf
 refindconf=${refind_base}/refind.conf
+
+if [ -f /etc/apt/apt.conf.d/99-keep-refind ]; then
+    printf "$(gettext "old 99-keep-refind apt hook found, migrating to new apt hook")\n"
+    sed -e 's/apt_keep_refind.*/apt_keep_refind=true/' -i "${nanolx_conf}"
+    rm -f /etc/apt/apt.conf.d/99-keep-refind
+fi
+
+# malformed ${nanolx_conf}
+if ! grep -q "apt_keep_refind" "${nanolx_conf}"; then
+    echo "apt_keep_refind=false" >> "${nanolx_conf}"
+fi
 
 _default_bootmanager () {
     efibootmgr | awk '/BootOrder:/ {split($2, order, ","); target="^Boot"order[1]} target && $0 ~ target {sub(/^Boot[0-9A-Fa-f]+\*?[[:space:]]*/, ""); split($0, name, "\t"); print name[1]}'
@@ -54,20 +64,20 @@ case ${1} in
     ;;
 
     enable-keep-refind )
-        if [ -f /etc/apt/apt.conf.d/99-keep-refind ]; then
-            printf "$(gettext "Refind protection configuration already enabled")\n"
+        if grep -q "apt_keep_refind=true" "${nanolx_conf}"; then
+            printf "$(gettext "rEFInd stay-alive apt hook already enabled")\n"
         else
-            cp ${refind_apt_conf} /etc/apt/apt.conf.d/
-            printf "$(gettext "installed /etc/apt/apt.conf.d/99-keep-refind")\n"
+            sed -e 's/apt_keep_refind.*/apt_keep_refind=true/' -i "${nanolx_conf}"
+            printf "$(gettext "rEFInd stay-alive apt hook enabled")\n"
         fi
     ;;
 
     disable-keep-refind )
-        if [ -f /etc/apt/apt.conf.d/99-keep-refind ]; then
-            rm /etc/apt/apt.conf.d/99-keep-refind
-            printf "$(gettext "removed /etc/apt/apt.conf.d/99-keep-refind")\n"
+        if grep -q "apt_keep_refind=false" "${nanolx_conf}"; then
+            printf "$(gettext "rEFInd stay-alive apt hook not enabled")\n"
         else
-            printf "$(gettext "Refind protection configuration not enabled")\n"
+            sed -e 's/apt_keep_refind.*/apt_keep_refind=false/' -i "${nanolx_conf}"
+            printf "$(gettext "rEFInd stay-alive apt hook disabled")\n"
         fi
     ;;
 
@@ -95,7 +105,7 @@ case ${1} in
         echo "${scriptname} status report"
         printf "$(gettext "default bootmanager               %s")\n" $(_default_bootmanager)
         echo "current refind theme              $(gawk -F'/' '/include.*themes/{print $2}' "${refindconf}")"
-        if [ -f /etc/apt/apt.conf.d/99-keep-refind ]; then
+        if grep -q "apt_keep_refind=true" "${nanolx_conf}"; then
             printf "$(gettext "keep refind after grub update     enabled")\n"
         else
             printf "$(gettext "keep refind after grub update     disabled")\n"
