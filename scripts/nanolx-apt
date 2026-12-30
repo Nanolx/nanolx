@@ -235,7 +235,7 @@ pinning          + [%s]   + Nanolx apt pinning configuration")\n" \
         fi
     ;;
     show-new )
-        if [ -f ${apt_confd}99-list-new ]; then
+        if grep -q "apt_show_new=true" "${nanolx_conf}"; then
             nanolx-apt-hook show
         else
             printf "$(gettext "listing new packages after 'apt update' not enabled")\n"
