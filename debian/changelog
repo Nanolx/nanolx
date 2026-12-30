@@ -18,6 +18,7 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
       - added german translation to all scripts and utilities
 
     [nanolx-base]
+      - new /etc/nanolx.conf, currently used for specifying what nanolx-apt-hook should do
       - bundle the correct bashstyle-ng_vendor.ini configuration
       - new utility cleannames (private shell script, reviewed and ported to Python by Mistral)
         - cleans up file or directory names for Windows compatibility
@@ -101,6 +102,14 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
           of 'nvlist' work on any system as expected
         - minor change to the 'nvlist' completion
 
+    [nanolx-apt-sources]
+      - nanolx-apt 3.2.0
+        - auto-migrate from old apt hook '99-list-new' to new general apt hook
+        - add ability to force update liquorix kernel initramfs when specific packages,
+          like cryptsetup or systemd have been updated; in certain cases those updates
+          don't trigger initramfs-updates for liquorix kernels, which may cause issues.
+        - updated man page and completion
+
     [nanolx-apt-tools]
       - repokit 2.0.0
         - code review by Mistral
@@ -133,6 +142,10 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
           the hostname comparison while CA verification and fingerprint pinning
           stay active
         - pass FTP password via stdin pipe to lftp instead of command line
+
+    [nanolx-themes]
+      - nanolx-refind 0.1.1
+        - auto-migrate from old apt hook '99-keep-refind' to new general apt hook
 
 nanolx (1:5.0.9.20261223-1nano) unstable; urgency=low
 

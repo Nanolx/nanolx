@@ -2,6 +2,7 @@ etc/bashstyle-ng_vendor.ini
 etc/issue
 etc/issue.net
 etc/motd
+etc/nanolx.conf
 etc/fastfetch/config.jsonc
 etc/kmscon/kmscon.conf
 etc/xdg/kcm-about-distrorc
