@@ -24,7 +24,8 @@ APP_LANGUAGES="de"
 LOCALEDIR="${PREFIX}/share/locale"
 I18N_DOMAINS=(nanolx-utils nanolx-scripts)
 
-dirs=(/etc/dracut.conf.d/
+dirs=(/etc/apt/apt.conf.d/
+ /etc/dracut.conf.d/
  /etc/fastfetch/
  /etc/kmscon/
  /etc/xdg/
@@ -69,7 +70,8 @@ logo-large.png
 logo.png)
 ETC_FILES=(issue
 issue.net
-motd)
+motd
+nanolx.conf)
 DIST_FILES=(Nanolx.knsv
  pulseaudio-dummy)
 SKEL_CONF=(bash_logout
@@ -85,9 +87,7 @@ APT_SOURCES=(debian
  mozilla
  nanolx
  winehq)
-APT_CONF=(99-keep-refind
- 99-list-new
- 99-nanolx
+APT_CONF=(99-nanolx
  pinning)
 
 create_dirs () {
@@ -202,6 +202,7 @@ install_apt () {
     for conf in "${APT_CONF[@]}"; do
         install data "${CWD}/apt/${conf}" share/nanolx/apt.d/
     done
+    install data "${CWD}/apt/99-nanolx-hooks" /etc/apt/apt.conf.d/
 }
 
 install_dist () {
