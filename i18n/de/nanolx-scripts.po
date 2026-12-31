@@ -133,7 +133,7 @@ msgstr ""
 "hook-list-new    + [%s]   + Neu hinzugefügte Pakete nach 'apt update' "
 "auflisten\n"
 "hook-liquorix    + [%s]   + Erneuerung der initramfs für liquorix' Kernel "
-"erzwingen, wenn systemd u. a. aktualisiert werden\r\n"
+"erzwingen, wenn systemd u. a. aktualisiert werden\n"
 "pinning        + [%s]   + Nanolx apt pinning Konfiguration"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:166
@@ -340,11 +340,6 @@ msgstr ""
 "\n"
 "enable-pinning   nanolx apt pinning aktivieren\n"
 "disable-pinning  nanolx apt pinning deaktivieren\n"
-
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:62
-#, sh-printf-format
-msgid "  • %s%s%s (%s%s%s)"
-msgstr "  • %s%s%s (%s%s%s)"
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:84
 #, sh-printf-format
@@ -1586,6 +1581,10 @@ msgstr ""
 "orig        directory   orig-Tarball aus Quellbaum erstellen\n"
 "dist        directory   Tarballs, Prüfsummen und Signaturen für Release-"
 "Distribution erzeugen\n"
+
+#, sh-printf-format
+#~ msgid "  • %s%s%s (%s%s%s)"
+#~ msgstr "  • %s%s%s (%s%s%s)"
 
 #, sh-printf-format
 #~ msgid "enabling listing new packages after 'apt update'"

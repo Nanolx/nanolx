@@ -261,11 +261,6 @@ msgid ""
 "disable-pinning  disable nanolx apt pinning\n"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:62
-#, sh-printf-format
-msgid "  • %s%s%s (%s%s%s)"
-msgstr ""
-
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:84
 #, sh-printf-format
 msgid "removing history of newly added packages"
