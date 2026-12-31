@@ -186,9 +186,9 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
 
 ## Utilities
 
-`Nanolx` includes a set of general shell utilities, all ship their own manpage (`man <scriptname>`) and bash completion.
+`Nanolx` includes a set of general shell utilities, all ship their own manpage (`man <utils>`) and bash completion.
 
-**Note:** These have been part of `BashStyle-NG` until version 11.6, but moved to `Nanolx` as of version `BashStyle-NG` 11.7, respectively `Nanolx` 5.1.0.
+**Note:** These have been part of `BashStyle-NG` until version 11.6, but moved to `Nanolx` as of `BashStyle-NG` version 11.7, respectively `Nanolx` 5.1.0.
 
 1. `nanolx-base`
      1. `basefile`      variant of `basename` for files
@@ -266,20 +266,25 @@ The package `nanolx-themes` installs the following themes and effects, which are
 Here's a preview of the default `Nanolx` settings fully applied:
 
 [![Nanolx Screenshot 01](screenshots/nanolx_preview_01.png "Plasma with Dolphin, Aurora Launcher and KDevelop (rendered via kde-thumbnail-bloom)"){width=500}](screenshots/nanolx_preview_01.png)
+
 *Plasma with Dolphin, Aurora Launcher and KDevelop (rendered via kde-thumbnail-bloom)*
 
 [![Nanolx Screenshot 02](screenshots/nanolx_preview_02.png "Plasma with Yakuake, Dolphin, Synaptic and KDevelop (all rendered via kde-thumbnail-bloom)"){width=500}](screenshots/nanolx_preview_02.png)
-*Plasma with Yakuake, Dolphin, Synaptic and KDevelop (all rendered via kde-thumbnail-bloom)*
+
+*Plasma with Yakuake open and Dolphin, Synaptic and KDevelop (all rendered via kde-thumbnail-bloom)*
 
 [![Nanolx Screenshot 03](screenshots/nanolx_preview_03.png "Yakuake showing Nanolx fastfech configuration, prompt is Equinox from BashStyle-NG"){width=500}](screenshots/nanolx_preview_03.png)
+
 *Yakuake showing Nanolx fastfech configuration, prompt is Equinox from BashStyle-NG*
 
 [![Nanolx Screenshot 04](screenshots/nanolx_preview_04.png "Nanolx branding for Cockpit"){width=500}](screenshots/nanolx_preview_04.png)
+
 *Nanolx branding for Cockpit*
 
 The following only applies, when `Nanolx` is installed through apt repository on `Debian GNU/Linux`, for manual installation no system branding is changed.
 
 [![Nanolx Screenshot 05](screenshots/nanolx_preview_05.png "Nanolx branding in KDE Infocenter"){width=500}](screenshots/nanolx_preview_05.png)
+
 *Nanolx branding in KDE Infocenter*
 
 ## Citrix
