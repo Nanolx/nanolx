@@ -59,7 +59,7 @@ case "${1}" in
                             '
                         )
                         {
-                            printf "$(gettext "  • %s%s%s (%s%s%s)")\n" ${GREEN} ${pkg} ${RESET} ${CYAN} ${VERSION} ${RESET}
+                            echo -e "${GREEN} ${pkg} ${RESET} ${CYAN} ${VERSION} ${RESET}"
                             echo -e "    ${BLUE}↳${RESET} ${DESC}"
                             echo ""
                         } | tee >(ansifilter >> "${LOGTMP}")
