@@ -260,12 +260,20 @@ The package `nanolx-themes` installs the following themes and effects, which are
 18. `plasma-matrix-rain-wallpaper`: Provides a Matrix-esque "code rainfall" background wallpaper for Plasma 6, with some fun custommizations.
 19. `plymouth-theme-debian-mac-style`: Debian Mac style Plymouth theme
 20. `sddm-theme-pixel-rainyroom`: Pixel Rainy Room sddm theme
+21. `kde-macesque-taskmanager`: A macOS-flavored task manager applet for KDE Plasma,
+22. `kde-thumbnail-bloom`: Whenever an inactive window disappears behind another one, Thumbnail Bloom shrinks it into a thumbnail and slides that thumbnail to the nearest free spot on the same screen, so nothing is ever completely hidden
 
 Here's a preview of the default `Nanolx` settings fully applied:
 
-[![Nanolx Screenshot 01](screenshots/nanolx_preview_01.png){width=500}](screenshots/nanolx_preview_01.png)
+[![Nanolx Screenshot 01](screenshots/nanolx_preview_01.png "Plasma with Dolphin, Aurora Launcher and KDevelop (rendered via kde-thumbnail-bloom)"){width=500}](screenshots/nanolx_preview_01.png)
 
-[![Nanolx Screenshot 02](screenshots/nanolx_preview_02.png){width=500}](screenshots/nanolx_preview_02.png)
+[![Nanolx Screenshot 02](screenshots/nanolx_preview_02.png "Plasma with Yakuake, Dolphin, Synaptic and KDevelop (all rendered via kde-thumbnail-bloom)"){width=500}](screenshots/nanolx_preview_02.png)
+
+[![Nanolx Screenshot 03](screenshots/nanolx_preview_03.png "Yuakake showing Nanolx fastfech configuration, prompt is Equinox from BashStyle-NG"){width=500}](screenshots/nanolx_preview_03.png)
+
+[![Nanolx Screenshot 04](screenshots/nanolx_preview_04.png "Nanolx branding for Cockpit "){width=500}](screenshots/nanolx_preview_04.png)
+
+[![Nanolx Screenshot 05](screenshots/nanolx_preview_05.png "Nanolx branding in KDE Infocenter"){width=500}](screenshots/nanolx_preview_05.png)
 
 ## Citrix
 
