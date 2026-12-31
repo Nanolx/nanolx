@@ -28,7 +28,7 @@ RESET='\033[0m'
 
 case "${1}" in
     pre)
-        if grep "apt_show_new=true" "${CFGFILE}"; then
+        if grep -q "apt_show_new=true" "${CFGFILE}"; then
             mkdir -p "${TEMPDIR}"
             apt-cache pkgnames 2>/dev/null | sort > "${OLDLIST}"
         fi
