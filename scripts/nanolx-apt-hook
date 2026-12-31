@@ -99,7 +99,7 @@ case "${1}" in
         fi
     ;;
     liquorix )
-        if grep "apt_regen_liquorix=true" "${CFGFILE}"; then
+        if grep -q "apt_regen_liquorix=true" "${CFGFILE}"; then
             grep -Eiq '(systemd|udev|cryptsetup|plymouth|dmsetup|lvm2|busybox|kmod|initramfs-tools|dracut|liquorix-image)[a-z0-9.-]*_.*\.deb' "${PENDING}" || true
             for vmlinuz in /boot/vmlinuz-*liquorix*; do
                 kver="${vmlinuz#/boot/vmlinuz-}"
@@ -108,7 +108,7 @@ case "${1}" in
         fi
     ;;
     refind )
-        if grep "apt_keep_refind=true" "${CFGFILE}"; then
+        if grep -q "apt_keep_refind=true" "${CFGFILE}"; then
             grep -Eiq '(grub|shim|refind)[a-z0-9.-]*_.*\.deb' "${PENDING}" || true
             /usr/bin/efibootmgr -v | grep -q 'rEFInd' && /usr/sbin/refind-mkdefault || true
         fi
