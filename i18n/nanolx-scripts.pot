@@ -27,155 +27,185 @@ msgstr ""
 msgid "%s must be run as root"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:30
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:40
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:26
+#, sh-printf-format
+msgid "old 99-list-new apt hook found, migrating to new apt hook"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:45
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:55
 #: /media/backup/Playground/nanolx/scripts/nanolx-orbit:29
 #, sh-printf-format
 msgid "SHA256 checksum for %s is wrong"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:33
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:44
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:52
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:48
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:59
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:67
 #, sh-printf-format
 msgid "enabling repo: %s"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:55
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:70
 #, sh-printf-format
 msgid "failed to grab key %s from %s"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:63
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:78
 #, sh-printf-format
 msgid "disabling repo: %s"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:92
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:95
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:98
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:107
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:110
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:113
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:116
 #, sh-printf-format
 msgid "enabled"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:92
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:95
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:98
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:107
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:110
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:113
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:116
 #, sh-printf-format
 msgid "disabled"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:108
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:126
 #, sh-printf-format
 msgid "%s supports the following repos:"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:109
-#, sh-printf-format
-msgid ""
-"\n"
-"Debian:         + [%s]  + https://debian.org (full suite: stable-"
-">experimental)\n"
-"nanolx:         + [%s]  + https://nanolx.org/photonic/\n"
-"liquorix:       + [%s]  + https://liquorix.net/\n"
-"i2p:            + [%s]  + https://deb.i2p.net/\n"
-"winehq:         + [%s]  + https://gitlab.winehq.org/wine/wine/-/wikis/Debian-"
-"Ubuntu\n"
-"debmultimedia:  + [%s]  + https://deb-multimedia.org/\n"
-"mozilla:        + [%s]  + https://support.mozilla.org/en-US/kb/how-install-"
-"mozilla-vpn-linux-computer"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:125
-#, sh-printf-format
-msgid ""
-"\n"
-"additional apt configuration status:"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-apt:127
 #, sh-printf-format
 msgid ""
 "\n"
-"99-nanolx      + [%s]   + Nanolx apt configuration\n"
-"99-keep-refind + [%s]   + Keep refind as default bootmanager when grub/shim "
-"are updated\n"
-"99-list-new    + [%s]   + List newly added packages after 'apt update'\n"
-"pinning        + [%s]   + Nanolx apt pinning configuration"
+"Debian:           + [%s]  + https://debian.org (full suite: stable-"
+">experimental)\n"
+"nanolx:           + [%s]  + https://nanolx.org/photonic/\n"
+"liquorix:         + [%s]  + https://liquorix.net/\n"
+"i2p:              + [%s]  + https://deb.i2p.net/\n"
+"winehq:           + [%s]  + https://gitlab.winehq.org/wine/wine/-/wikis/"
+"Debian-Ubuntu\n"
+"debmultimedia:    + [%s]  + https://deb-multimedia.org/\n"
+"mozilla:          + [%s]  + https://support.mozilla.org/en-US/kb/how-install-"
+"mozilla-vpn-linux-computer"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:146
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:143
+#, sh-printf-format
+msgid ""
+"\n"
+"additional apt configuration status:"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:145
+#, sh-printf-format
+msgid ""
+"\n"
+"99-nanolx        + [%s]   + Nanolx apt configuration\n"
+"hook-keep-refind + [%s]   + Keep refind as default bootmanager when grub/"
+"shim are updated\n"
+"hook-list-new    + [%s]   + List newly added packages after 'apt update'\n"
+"hook-liquorix    + [%s]   + force regenerate liquorix' kernel initramfs when "
+"systemd and the-like are updated\n"
+"pinning          + [%s]   + Nanolx apt pinning configuration"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:166
 #, sh-printf-format
 msgid "enabling nanolx apt configuration"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:149
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:169
 #, sh-printf-format
 msgid "nanolx apt configuration already enabled"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:159
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:179
 #, sh-printf-format
 msgid "disabling nanolx apt configuration"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:162
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:182
 #, sh-printf-format
 msgid "nanolx apt configuration not enabled"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:167
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:187
 #, sh-printf-format
 msgid "backing up previous apt pinning to %spinning.nanolx_old"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:170
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:190
 #, sh-printf-format
 msgid "enabling nanolx apt pinning configuration"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:175
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:195
 #, sh-printf-format
 msgid "disabling nanolx apt pinning configuration"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:178
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:198
 #, sh-printf-format
 msgid "nanolx apt pinning not in use"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:181
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:201
 #, sh-printf-format
 msgid "restoring previous apt pinning from %spinning.nanolx_old"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:187
-#, sh-printf-format
-msgid "enabling listing new packages after 'apt update'"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:190
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:207
 #, sh-printf-format
 msgid "listing new packages after 'apt update' already enabled"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:195
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:210
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:71
+#, sh-printf-format
+msgid "rEFInd stay-alive apt hook enabled"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:215
 #, sh-printf-format
 msgid "disabling listing new packages after 'apt update'"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:198
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:205
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:218
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:241
 #, sh-printf-format
 msgid "listing new packages after 'apt update' not enabled"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:206
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:223
+#, sh-printf-format
+msgid "forced regen of liquorix initramfs already enabled"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:226
+#, sh-printf-format
+msgid "orced regen of liquorix initramfs enabled"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:231
+#, sh-printf-format
+msgid "disabling forced regen of liquorix initramfs"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:234
+#, sh-printf-format
+msgid "forced regen of liquorix initramfs not enabled"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:242
 #, sh-printf-format
 msgid "use 'nanolx-apt enable-listnew' to enable that feature"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt:221
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt:257
 #, sh-printf-format
 msgid ""
 "\n"
@@ -210,6 +240,14 @@ msgid ""
 "show-new         list newly added packages from 'apt update'\n"
 "clear-new        clear history of newly added packages from 'apt update'\n"
 "\n"
+"Nanolx allows adding an apt hook which force-updates liquorix kernels\n"
+"initramfs when specific packages, like cryptsetup or systemd have been\n"
+"updated; in certain cases those updates don't trigger initramfs-updates\n"
+"for liquorix kernels, which may cause issues.\n"
+"\n"
+"enable-liquorix-regen   enable force-update of liquorix kernel initramfs\n"
+"disable-liquorix-regen  disable force-update of liquorix kernel initramfs\n"
+"\n"
 "** Apt pinning\n"
 "\n"
 "Nanolx features an optional custom apt pinning file, see\n"
@@ -223,22 +261,22 @@ msgid ""
 "disable-pinning  disable nanolx apt pinning\n"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:57
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:62
 #, sh-printf-format
 msgid "  • %s%s%s (%s%s%s)"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:79
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:84
 #, sh-printf-format
 msgid "removing history of newly added packages"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:82
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:87
 #, sh-printf-format
 msgid "no history of newly added packages exists"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:93
+#: /media/backup/Playground/nanolx/scripts/nanolx-apt-hook:98
 #, sh-printf-format
 msgid "no new packages recorded by nanolx-apt-hook"
 msgstr ""
@@ -886,97 +924,97 @@ msgid ""
 "    version                 print version"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:18
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:17
 #, sh-printf-format
 msgid "no folder 'refind' with refind.conf found under /boot or /efi"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:36
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:25
 #, sh-printf-format
-msgid "setting default refind theme: %s"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:40
-#, sh-printf-format
-msgid "skip: theme not found: %s"
+msgid "old 99-keep-refind apt hook found, migrating to new apt hook"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:46
 #, sh-printf-format
+msgid "setting default refind theme: %s"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:50
+#, sh-printf-format
+msgid "skip: theme not found: %s"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:56
+#, sh-printf-format
 msgid "currently active refind theme:"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:52
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:62
 #, sh-printf-format
 msgid "reverting to default refind theme"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:58
-#, sh-printf-format
-msgid "Refind protection configuration already enabled"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:61
-#, sh-printf-format
-msgid "installed /etc/apt/apt.conf.d/99-keep-refind"
-msgstr ""
-
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:68
 #, sh-printf-format
-msgid "removed /etc/apt/apt.conf.d/99-keep-refind"
+msgid "rEFInd stay-alive apt hook already enabled"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:70
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:77
 #, sh-printf-format
-msgid "Refind protection configuration not enabled"
+msgid "rEFInd stay-alive apt hook not enabled"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:76
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:80
 #, sh-printf-format
-msgid "liquorix already set as prefered kernel"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:78
-#, sh-printf-format
-msgid "set latest liquorix kernel as default boot choice"
+msgid "rEFInd stay-alive apt hook disabled"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:86
 #, sh-printf-format
-msgid "set latest Debian kernel as default boot choice"
+msgid "liquorix already set as prefered kernel"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:90
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:88
 #, sh-printf-format
-msgid "Debian already set as prefered kernel"
+msgid "set latest liquorix kernel as default boot choice"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:96
 #, sh-printf-format
-msgid "default bootmanager               %s"
+msgid "set latest Debian kernel as default boot choice"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:99
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:100
 #, sh-printf-format
-msgid "keep refind after grub update     enabled"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:101
-#, sh-printf-format
-msgid "keep refind after grub update     disabled"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:104
-#, sh-printf-format
-msgid "prefered linux kernel             liquorix"
+msgid "Debian already set as prefered kernel"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/scripts/nanolx-refind:106
 #, sh-printf-format
+msgid "default bootmanager               %s"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:109
+#, sh-printf-format
+msgid "keep refind after grub update     enabled"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:111
+#, sh-printf-format
+msgid "keep refind after grub update     disabled"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:114
+#, sh-printf-format
+msgid "prefered linux kernel             liquorix"
+msgstr ""
+
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:116
+#, sh-printf-format
 msgid "prefered linux kernel             debian"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/nanolx-refind:120
+#: /media/backup/Playground/nanolx/scripts/nanolx-refind:130
 #, sh-printf-format
 msgid ""
 "\n"
