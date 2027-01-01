@@ -1,6 +1,6 @@
-etc/apt/apt.conf.d/99-nanolx-hook
+etc/apt/apt.conf.d/99-nanolx-hooks
 usr/sbin/nanolx-apt
-usr/sbin/nanolx-apt-hooks
+usr/sbin/nanolx-apt-hook
 usr/share/man/man1/nanolx-apt.1.gz
 usr/share/nanolx/nanolx-apt.conf
 usr/share/nanolx/apt.d/99-nanolx
