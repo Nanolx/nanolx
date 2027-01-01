@@ -293,12 +293,12 @@ ftp_push () {
     fi
 
     {
-        printf "$(gettext "set ssl:verify-certificate yes")\n"
-        printf "$(gettext "set ssl:ca-file %s")\n" ${ca_bundle}
-        printf "$(gettext "set ssl:check-hostname %s")\n" ${check_hostname}
-        printf "$(gettext "open ftp://%s:%s@%s")\n" ${REPOKIT_FTP_USR} ${REPOKIT_FTP_PW} ${REPOKIT_FTP_SRV}
+        echo "set ssl:verify-certificate yes"
+        echo "set ssl:ca-file ${ca_bundle}"
+        echo "set ssl:check-hostname ${check_hostname}"
+        echo "open ftp://${REPOKIT_FTP_USR}:${REPOKIT_FTP_PW}@${REPOKIT_FTP_SRV}"
         for dir in pool dists logs; do
-            printf "$(gettext "mirror -R -L --delete %s/%s/ /%s/%s/")\n" ${REPOKIT_PATH} ${dir} ${REPOKIT_FTP_DIR} ${dir}
+            echo "mirror -R -L --delete ${REPOKIT_PATH}/${dir}/ /${REPOKIT_FTP_DIR}/${dir}/"
         done
     } | lftp
 }
