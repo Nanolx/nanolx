@@ -5,3 +5,5 @@
 
 override_dh_auto_install:
 	make DESTDIR=$(CURDIR)/debian/tmp PREFIX=/usr install-full
+	# uninstaller information not required for package builds
+	rm -f $(CURDIR)/debian/tmp/usr/share/nanolx/installed-files
