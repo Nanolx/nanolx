@@ -1160,31 +1160,6 @@ msgid ""
 "relying on CA verification + pinned certificate fingerprint only"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/scripts/repokit:296
-#, sh-printf-format
-msgid "set ssl:verify-certificate yes"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/repokit:297
-#, sh-printf-format
-msgid "set ssl:ca-file %s"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/repokit:298
-#, sh-printf-format
-msgid "set ssl:check-hostname %s"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/repokit:299
-#, sh-printf-format
-msgid "open ftp://%s:%s@%s"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/scripts/repokit:301
-#, sh-printf-format
-msgid "mirror -R -L --delete %s/%s/ /%s/%s/"
-msgstr ""
-
 #: /media/backup/Playground/nanolx/scripts/repokit:308
 #, sh-printf-format
 msgid "user %s doesn't have sub UIDs/sub GIDs, adding"

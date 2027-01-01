@@ -703,31 +703,6 @@ msgid ""
 "relying on CA verification + pinned certificate fingerprint only"
 msgstr ""
 
-#: /media/backup/Playground/nanolx/utils/hugo-push:142
-#, sh-printf-format
-msgid "set ssl:verify-certificate yes"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/utils/hugo-push:143
-#, sh-printf-format
-msgid "set ssl:ca-file %s"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/utils/hugo-push:144
-#, sh-printf-format
-msgid "set ssl:check-hostname %s"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/utils/hugo-push:145
-#, sh-printf-format
-msgid "open ftp://%s:%s@%s"
-msgstr ""
-
-#: /media/backup/Playground/nanolx/utils/hugo-push:146
-#, sh-printf-format
-msgid "mirror -R -L %s/public/ /%s"
-msgstr ""
-
 #: /media/backup/Playground/nanolx/utils/hugo-push:154
 msgid "hugo build failed"
 msgstr ""

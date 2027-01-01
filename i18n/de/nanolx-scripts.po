@@ -1427,31 +1427,6 @@ msgstr ""
 "(REPOKIT_FTP_CHECK_HOSTNAME=false); prüfe nur auf CA-Verifizierung + "
 "gespeichertem Zertifikats-Fingerprint"
 
-#: /media/backup/Playground/nanolx/scripts/repokit:296
-#, sh-printf-format
-msgid "set ssl:verify-certificate yes"
-msgstr "setze ssl:verify-certificate yes"
-
-#: /media/backup/Playground/nanolx/scripts/repokit:297
-#, sh-printf-format
-msgid "set ssl:ca-file %s"
-msgstr "set ssl:ca-file %s"
-
-#: /media/backup/Playground/nanolx/scripts/repokit:298
-#, sh-printf-format
-msgid "set ssl:check-hostname %s"
-msgstr "set ssl:check-hostname %s"
-
-#: /media/backup/Playground/nanolx/scripts/repokit:299
-#, sh-printf-format
-msgid "open ftp://%s:%s@%s"
-msgstr "open ftp://%s:%s@%s"
-
-#: /media/backup/Playground/nanolx/scripts/repokit:301
-#, sh-printf-format
-msgid "mirror -R -L --delete %s/%s/ /%s/%s/"
-msgstr "mirror -R -L --delete %s/%s/ /%s/%s/"
-
 #: /media/backup/Playground/nanolx/scripts/repokit:308
 #, sh-printf-format
 msgid "user %s doesn't have sub UIDs/sub GIDs, adding"
@@ -1581,23 +1556,3 @@ msgstr ""
 "orig        directory   orig-Tarball aus Quellbaum erstellen\n"
 "dist        directory   Tarballs, Prüfsummen und Signaturen für Release-"
 "Distribution erzeugen\n"
-
-#, sh-printf-format
-#~ msgid "  • %s%s%s (%s%s%s)"
-#~ msgstr "  • %s%s%s (%s%s%s)"
-
-#, sh-printf-format
-#~ msgid "enabling listing new packages after 'apt update'"
-#~ msgstr "aktiviere Anzeige neuer Pakete nach 'apt update'"
-
-#, sh-printf-format
-#~ msgid "installed /etc/apt/apt.conf.d/99-keep-refind"
-#~ msgstr "installiere /etc/apt/apt.conf.d/99-keep-refind"
-
-#, sh-printf-format
-#~ msgid "removed /etc/apt/apt.conf.d/99-keep-refind"
-#~ msgstr "entferne /etc/apt/apt.conf.d/99-keep-refind"
-
-#, sh-printf-format
-#~ msgid "Refind protection configuration not enabled"
-#~ msgstr "Refind Schutz-Vorkehrungen nicht aktiv"
