@@ -478,7 +478,7 @@ Depends:
  djvulibre-bin,
  gnucash,
  okular,
- qreator,
+ qtqr | zint-qt,
  qrencode,
  pdfgrep
 Suggests:

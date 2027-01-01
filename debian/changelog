@@ -151,6 +151,10 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
         - add '--delete' to 'lftp' options to make it work like 'rsync', removing
           remote files, that are no longer existant locally
 
+    [nanolx-office]
+      - drop dependency on qreator, as it's no longer maintained
+      - add dependency on qtqr or zint-qt
+
     [nanolx-themes]
       - nanolx-refind 0.1.1
         - auto-migrate from old apt hook '99-keep-refind' to new general apt hook
