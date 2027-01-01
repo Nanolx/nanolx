@@ -16,3 +16,12 @@ scripts:
 
 updateconf:
 	./make updateconf
+
+utils:
+	./make utils
+
+pot:
+	./make pot
+
+po:
+	./make po
