@@ -143,7 +143,7 @@ ftp_push () {
         echo "set ssl:ca-file ${ca_bundle}"
         echo "set ssl:check-hostname ${check_hostname}"
         echo "open ftp://${HUGO_FTP_USR}:${HUGO_FTP_PW}@${HUGO_FTP_SRV}"
-        echo "mirror -R -L --delete ${HUGO_PATH}/public/ /${HUGO_FTP_DIR}"
+        echo "mirror -R -L ${HUGO_PATH}/public/ /${HUGO_FTP_DIR}"
     } | lftp
 }
 
