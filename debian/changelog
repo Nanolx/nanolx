@@ -1,4 +1,4 @@
-nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
+nanolx (1:5.1.0.20270101-1nano) unstable; urgency=low
 
   * New upstream release
     [general]
@@ -158,6 +158,8 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
     [nanolx-themes]
       - nanolx-refind 0.1.1
         - auto-migrate from old apt hook '99-keep-refind' to new general apt hook
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Fri, 01 Jan 2027 21:41:39 +0100
 
 nanolx (1:5.0.9.20261223-1nano) unstable; urgency=low
 

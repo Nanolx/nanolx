@@ -24,9 +24,9 @@ While I'm not actively looking for donations, a tip is always welcome.
 
 see [debian/changelog](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/changelog?ref_type=heads) for changes
 
-- Version:      5.0.9
-- Release:      20261223
-- Codename:     Equinox
+- Version:      5.1.0
+- Release:      20270101
+- Codename:     Solstice
 
 ## Git repository access
 
