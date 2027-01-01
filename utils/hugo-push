@@ -139,11 +139,11 @@ ftp_push () {
     fi
 
     {
-        printf "$(gettext "set ssl:verify-certificate yes")\n"
-        printf "$(gettext "set ssl:ca-file %s")\n" ${ca_bundle}
-        printf "$(gettext "set ssl:check-hostname %s")\n" ${check_hostname}
-        printf "$(gettext "open ftp://%s:%s@%s")\n" ${HUGO_FTP_USR} ${HUGO_FTP_PW} ${HUGO_FTP_SRV}
-        printf "$(gettext "mirror -R -L %s/public/ /%s")\n" ${HUGO_PATH} ${HUGO_FTP_DIR}
+        echo "set ssl:verify-certificate yes"
+        echo "set ssl:ca-file ${ca_bundle}"
+        echo "set ssl:check-hostname ${check_hostname}"
+        echo "open ftp://${HUGO_FTP_USR}:${HUGO_FTP_PW}@${HUGO_FTP_SRV}"
+        echo "mirror -R -L --delete ${HUGO_PATH}/public/ /${HUGO_FTP_DIR}"
     } | lftp
 }
 
