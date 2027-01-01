@@ -147,6 +147,9 @@ nanolx (1:5.1.0.202701dd-1nano) unstable; urgency=low
           the hostname comparison while CA verification and fingerprint pinning
           stay active
         - pass FTP password via stdin pipe to lftp instead of command line
+      - hugo-push
+        - add '--delete' to 'lftp' options to make it work like 'rsync', removing
+          remote files, that are no longer existant locally
 
     [nanolx-themes]
       - nanolx-refind 0.1.1
