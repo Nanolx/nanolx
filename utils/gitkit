@@ -211,17 +211,17 @@ case ${1} in
     ;;
 
     push)
-        printf "$(gettext "\n%s[1] push to upstream\n")\n" ${eblue}
+        printf "$(gettext "\n%b[1] push to upstream\n")\n" ${eblue}
         git push
 
-        printf "$(gettext "\n%s[2] push tags to upstream\n")\n" ${ecyan}
+        printf "$(gettext "\n%b[2] push tags to upstream\n")\n" ${ecyan}
         git push --tag
 
         git_root="$(get_root)"
         if [ -f "${git_root}/.git_mirror" ]; then
-            printf "$(gettext "\n%s[3] push to mirror\n")\n" ${emagenta}
+            printf "$(gettext "\n%b[3] push to mirror\n")\n" ${emagenta}
             for repo in "$(cat ${git_root}/.git_mirror)"; do
-                printf "$(gettext "%s * mirror: %s\n")\n" ${eyellow} ${repo}
+                printf "$(gettext "%b * mirror: %s\n")\n" ${eyellow} ${repo}
                 git push --mirror "${repo}"
             done
         fi

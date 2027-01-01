@@ -484,23 +484,19 @@ msgid "couldn't parse web location"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/utils/gitkit:214
-#, sh-printf-format
-msgid "\\n%s[1] push to upstream\\n"
+msgid "\\n%b[1] push to upstream\\n"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/utils/gitkit:217
-#, sh-printf-format
-msgid "\\n%s[2] push tags to upstream\\n"
+msgid "\\n%b[2] push tags to upstream\\n"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/utils/gitkit:222
-#, sh-printf-format
-msgid "\\n%s[3] push to mirror\\n"
+msgid "\\n%b[3] push to mirror\\n"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/utils/gitkit:224
-#, sh-printf-format
-msgid "%s * mirror: %s\\n"
+msgid "%b * mirror: %s\\n"
 msgstr ""
 
 #: /media/backup/Playground/nanolx/utils/gitkit:235

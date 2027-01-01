@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Nanolx nanolx-utils\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 19:30+0100\n"
-"PO-Revision-Date: 2026-12-27 11:21+0100\n"
+"PO-Revision-Date: 2027-01-01 15:28+0100\n"
 "Last-Translator: Christopher Roy Bratušek <nano@jpberlin.de>\n"
 "Language-Team: de <de@li.org>\n"
 "Language: de\n"
@@ -491,24 +491,20 @@ msgid "couldn't parse web location"
 msgstr "konnte Web-URL nicht auswerten"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:214
-#, sh-printf-format
-msgid "\\n%s[1] push to upstream\\n"
-msgstr "\\n%s[1] zu upstream pushen\\n"
+msgid "\\n%b[1] push to upstream\\n"
+msgstr "\\n%b[1] zu upstream pushen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:217
-#, sh-printf-format
-msgid "\\n%s[2] push tags to upstream\\n"
-msgstr "\\n%s[2] Tags zu upstream pushen\\n"
+msgid "\\n%b[2] push tags to upstream\\n"
+msgstr "\\n%b[2] Tags zu upstream pushen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:222
-#, sh-printf-format
-msgid "\\n%s[3] push to mirror\\n"
-msgstr "\\n%s[3] zum Spiegel pushen\\n"
+msgid "\\n%b[3] push to mirror\\n"
+msgstr "\\n%b[3] zum Spiegel pushen\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:224
-#, sh-printf-format
-msgid "%s * mirror: %s\\n"
-msgstr "%s * Spiegel: %s\\n"
+msgid "%b * mirror: %s\\n"
+msgstr "%b * Spiegel: %s\\n"
 
 #: /media/backup/Playground/nanolx/utils/gitkit:235
 #: /media/backup/Playground/nanolx/utils/gitkit:271
