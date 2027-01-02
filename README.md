@@ -196,7 +196,7 @@ refer to [debian/control](https://gitlab.com/Nanolx/nanolx/-/blob/master/debian/
      3. `box`           create a boxes around text
      4. `camelcase`     camelcase transform string
      5. `check`         additional test functions (like check if value is integer, float or boolean true/false)
-     6. `cleannames`    cleans up file or directory names for Windows compatibility, cleans up file for directory names when those aren't correct UTF-8 (e.g.: japanese filenames get scrambled by some unpacking tools)
+     6. `cleannames`    cleans up file or directory names for Windows compatibility, cleans up file for directory names when those aren't correct UTF-8 (e.g.: japanese filenames get scrambled by some unpacking tools); originally private shell script, reviewed and ported to `Python` by `Mistral`.
      7. `convasc`       convert ascii char to numerical equivalents
      8. `convbin`       convert binaries to other numerical equivalents
      9. `convdec`       convert decimals to other numerical equivalents
