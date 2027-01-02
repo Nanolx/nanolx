@@ -317,3 +317,7 @@ Additional options for `Webex`
 * register `Webex` VDI plugin if it got unregistered for some reason
 
 and checking the status of all above and Citrix itself.
+
+## Disclaimer
+
+`Nanolx` is mostly written by hand (note that the first release was in 2014, and for the utilities imported from `BashStyle-NG`: the first release of `BashStyle-NG` dropped 2007, both long before the advent of AI), starting with version 5.0.9 however, `Mistral` was used for assistance (most notable migrating all old-style translatable strings in shell scripts to new-style syntax, or mass-generating manpages/completion files for all utilities, bug hunting/code review). If `Mistral` was used further than just assisting, it's explicitely mentioned in the README or changelog accordingly, see `nvlist` [script](#scripts) above, or the improved certificate checks in `repokit`/`hugo-push` as examples.
